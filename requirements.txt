@@ -16,7 +16,6 @@ httpx==0.28.1
 # AI summaries
 google-genai==3.6.1
 python-dotenv==1.2.4
-textstat==0.7.13
 
 # Notebooks and testing
 ipykernel==7.4.0

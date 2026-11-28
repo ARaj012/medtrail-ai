@@ -1,0 +1,348 @@
+{
+ "summaries": [
+  {
+   "id": "A-patient-en",
+   "patient": "patient_A_diabetes",
+   "audience": "patient",
+   "language": "en",
+   "method": "gemini",
+   "status": "passed_after_retry",
+   "attempts": 2,
+   "rejected_problems": [
+    "date (2006, 3, 6) is not in the cited facts"
+   ],
+   "rejected_categories": [
+    "date not in cited facts"
+   ],
+   "shown": {
+    "grounding_passed": true,
+    "supported_sentences": "20/20",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 60.7,
+    "problems_now": [],
+    "sentences": 20,
+    "words": 400,
+    "words_per_sentence": 20.0,
+    "flesch_reading_ease": 64.2,
+    "flesch_kincaid_grade": 8.7
+   },
+   "template": {
+    "grounding_passed": true,
+    "supported_sentences": "18/18",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 53.6,
+    "problems_now": [],
+    "sentences": 19,
+    "words": 331,
+    "words_per_sentence": 17.4,
+    "flesch_reading_ease": 61.6,
+    "flesch_kincaid_grade": 8.5
+   }
+  },
+  {
+   "id": "A-patient-hi",
+   "patient": "patient_A_diabetes",
+   "audience": "patient",
+   "language": "hi",
+   "method": "gemini",
+   "status": "passed",
+   "attempts": 1,
+   "rejected_problems": [],
+   "rejected_categories": [],
+   "shown": {
+    "grounding_passed": true,
+    "supported_sentences": "15/15",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 58.9,
+    "problems_now": [],
+    "sentences": 15,
+    "words": 412,
+    "words_per_sentence": 27.5,
+    "english_word_share": 11.7
+   },
+   "template": {
+    "grounding_passed": true,
+    "supported_sentences": "18/18",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 53.6,
+    "problems_now": [],
+    "sentences": 19,
+    "words": 323,
+    "words_per_sentence": 17.0,
+    "english_word_share": 13.0
+   }
+  },
+  {
+   "id": "A-doctor-en",
+   "patient": "patient_A_diabetes",
+   "audience": "doctor",
+   "language": "en",
+   "method": "gemini",
+   "status": "passed_after_retry",
+   "attempts": 2,
+   "rejected_problems": [
+    "cites a profile fact in section 'Source reports'; profile facts belong in: Patient and records; 7. Missing or unverified information"
+   ],
+   "rejected_categories": [
+    "fact in the wrong section / layout"
+   ],
+   "shown": {
+    "grounding_passed": true,
+    "supported_sentences": "40/40",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 96.5,
+    "problems_now": [],
+    "sentences": 40,
+    "words": 812,
+    "words_per_sentence": 20.3,
+    "flesch_reading_ease": 52.6,
+    "flesch_kincaid_grade": 10.2
+   },
+   "template": {
+    "grounding_passed": true,
+    "supported_sentences": "47/47",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 89.5,
+    "problems_now": [],
+    "sentences": 53,
+    "words": 565,
+    "words_per_sentence": 10.7,
+    "flesch_reading_ease": 45.3,
+    "flesch_kincaid_grade": 9.2
+   }
+  },
+  {
+   "id": "B-patient-en",
+   "patient": "patient_B_kidney",
+   "audience": "patient",
+   "language": "en",
+   "method": "gemini",
+   "status": "passed",
+   "attempts": 1,
+   "rejected_problems": [],
+   "rejected_categories": [],
+   "shown": {
+    "grounding_passed": true,
+    "supported_sentences": "14/14",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 57.6,
+    "problems_now": [],
+    "sentences": 14,
+    "words": 401,
+    "words_per_sentence": 28.6,
+    "flesch_reading_ease": 51.9,
+    "flesch_kincaid_grade": 12.5
+   },
+   "template": {
+    "grounding_passed": true,
+    "supported_sentences": "19/19",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 57.6,
+    "problems_now": [],
+    "sentences": 20,
+    "words": 388,
+    "words_per_sentence": 19.4,
+    "flesch_reading_ease": 59.3,
+    "flesch_kincaid_grade": 9.3
+   }
+  },
+  {
+   "id": "B-patient-hi",
+   "patient": "patient_B_kidney",
+   "audience": "patient",
+   "language": "hi",
+   "method": "gemini",
+   "status": "passed_after_retry",
+   "attempts": 2,
+   "rejected_problems": [
+    "date (1995, 8, 19) is not in the cited facts"
+   ],
+   "rejected_categories": [
+    "date not in cited facts"
+   ],
+   "shown": {
+    "grounding_passed": true,
+    "supported_sentences": "15/15",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 66.1,
+    "problems_now": [],
+    "sentences": 15,
+    "words": 504,
+    "words_per_sentence": 33.6,
+    "english_word_share": 15.7
+   },
+   "template": {
+    "grounding_passed": true,
+    "supported_sentences": "19/19",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 57.6,
+    "problems_now": [],
+    "sentences": 20,
+    "words": 384,
+    "words_per_sentence": 19.2,
+    "english_word_share": 18.5
+   }
+  },
+  {
+   "id": "B-doctor-en",
+   "patient": "patient_B_kidney",
+   "audience": "doctor",
+   "language": "en",
+   "method": "gemini",
+   "status": "passed",
+   "attempts": 1,
+   "rejected_problems": [],
+   "rejected_categories": [],
+   "shown": {
+    "grounding_passed": true,
+    "supported_sentences": "33/33",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 76.7,
+    "problems_now": [],
+    "sentences": 33,
+    "words": 650,
+    "words_per_sentence": 19.7,
+    "flesch_reading_ease": 45.6,
+    "flesch_kincaid_grade": 11.3
+   },
+   "template": {
+    "grounding_passed": true,
+    "supported_sentences": "53/53",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 91.7,
+    "problems_now": [],
+    "sentences": 59,
+    "words": 665,
+    "words_per_sentence": 11.3,
+    "flesch_reading_ease": 46.0,
+    "flesch_kincaid_grade": 9.3
+   }
+  },
+  {
+   "id": "C-patient-en",
+   "patient": "patient_C_liver",
+   "audience": "patient",
+   "language": "en",
+   "method": "gemini",
+   "status": "passed",
+   "attempts": 1,
+   "rejected_problems": [],
+   "rejected_categories": [],
+   "shown": {
+    "grounding_passed": true,
+    "supported_sentences": "19/19",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 55.4,
+    "problems_now": [],
+    "sentences": 19,
+    "words": 450,
+    "words_per_sentence": 23.7,
+    "flesch_reading_ease": 55.1,
+    "flesch_kincaid_grade": 10.9
+   },
+   "template": {
+    "grounding_passed": true,
+    "supported_sentences": "17/17",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 48.6,
+    "problems_now": [],
+    "sentences": 18,
+    "words": 333,
+    "words_per_sentence": 18.5,
+    "flesch_reading_ease": 52.1,
+    "flesch_kincaid_grade": 10.1
+   }
+  },
+  {
+   "id": "C-patient-hi",
+   "patient": "patient_C_liver",
+   "audience": "patient",
+   "language": "hi",
+   "method": "gemini",
+   "status": "passed_after_retry",
+   "attempts": 2,
+   "rejected_problems": [
+    "contains letters from another script (ARABIC): مںی"
+   ],
+   "rejected_categories": [
+    "script / language (digits, Urdu letters, English in Hindi)"
+   ],
+   "shown": {
+    "grounding_passed": true,
+    "supported_sentences": "15/15",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 37.8,
+    "problems_now": [],
+    "sentences": 15,
+    "words": 443,
+    "words_per_sentence": 29.5,
+    "english_word_share": 17.6
+   },
+   "template": {
+    "grounding_passed": true,
+    "supported_sentences": "17/17",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 48.6,
+    "problems_now": [],
+    "sentences": 18,
+    "words": 326,
+    "words_per_sentence": 18.1,
+    "english_word_share": 22.1
+   }
+  },
+  {
+   "id": "C-doctor-en",
+   "patient": "patient_C_liver",
+   "audience": "doctor",
+   "language": "en",
+   "method": "gemini",
+   "status": "passed",
+   "attempts": 1,
+   "rejected_problems": [],
+   "rejected_categories": [],
+   "shown": {
+    "grounding_passed": true,
+    "supported_sentences": "58/58",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 100.0,
+    "problems_now": [],
+    "sentences": 58,
+    "words": 1005,
+    "words_per_sentence": 17.3,
+    "flesch_reading_ease": 46.5,
+    "flesch_kincaid_grade": 10.2
+   },
+   "template": {
+    "grounding_passed": true,
+    "supported_sentences": "52/52",
+    "supported_percent": 100.0,
+    "required_cited_percent": 100.0,
+    "facts_cited_percent": 82.7,
+    "problems_now": [],
+    "sentences": 58,
+    "words": 630,
+    "words_per_sentence": 10.9,
+    "flesch_reading_ease": 49.8,
+    "flesch_kincaid_grade": 8.7
+   }
+  }
+ ],
+ "human": null
+}
