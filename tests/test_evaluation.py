@@ -45,6 +45,7 @@ def test_real_problem_messages_get_the_right_category():
         "did not say a result is above/below range"
     assert category("contains letters from another script (ARABIC): یم").startswith("script")
     assert category("the answer was not complete, valid JSON (...)") == "unreadable answer (broken JSON)"
+    assert category("trend wording: says 'went up from 128.5 to 126.3', but ...") == "trend wording contradicts the values"
     assert category("cites a data_note fact in section 'X'; data_note facts belong in: 7.") == \
         "fact in the wrong section / layout"
 

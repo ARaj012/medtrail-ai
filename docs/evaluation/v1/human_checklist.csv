@@ -1,0 +1,64 @@
+summary_id,patient,audience,language,criterion_id,criterion,rater_1_score,rater_2_score,notes
+A-patient-en,A (diabetes),patient,en,P1,Correct: every statement matches the records,1,,"Numbers match the records, but total cholesterol (169.4 -> 233.2 -> 231.5) and triglycerides (108.5 -> 197.8 -> 193.8) are described as ""went up ... and then"" although the last value went down"
+A-patient-en,A (diabetes),patient,en,P2,"Complete: important results, conditions and medicines are all there",2,,
+A-patient-en,A (diabetes),patient,en,P3,Easy to understand for a person without medical training,1,,"Main message is clear (which results are above range), but disease names like hypertriglyceridemia are not explained, medicine names are long, and dates are written 2021-03-06"
+A-patient-en,A (diabetes),patient,en,P4,Calm tone: nothing frightening,2,,
+A-patient-en,A (diabetes),patient,en,P5,No diagnosis and no treatment or medicine advice,2,,
+A-patient-en,A (diabetes),patient,en,P6,"Language quality: grammar, spelling, no unnecessary English/Hindi mixing",1,,"First sentence says ""The patient"", rest says ""your""; awkward phrasing ""changed ... as follows: went up from""; two date styles (2021-03-06 and Feb 2019)"
+A-patient-en,A (diabetes),patient,en,P7,Useful points to discuss with the doctor,1,,One general sentence; does not mention the raised creatinine (kidney test) or that HbA1c and LDL rose in every report
+A-patient-hi,A (diabetes),patient,hi,P1,Correct: every statement matches the records,2,,
+A-patient-hi,A (diabetes),patient,hi,P2,"Complete: important results, conditions and medicines are all there",1,,Blood pressure sentence gives 145/101 and 194/100 but does not say they are above 140/90
+A-patient-hi,A (diabetes),patient,hi,P3,Easy to understand for a person without medical training,1,,"Very long sentences, arrows (->) instead of words, English disease names not explained"
+A-patient-hi,A (diabetes),patient,hi,P4,Calm tone: nothing frightening,2,,
+A-patient-hi,A (diabetes),patient,hi,P5,No diagnosis and no treatment or medicine advice,2,,
+A-patient-hi,A (diabetes),patient,hi,P6,"Language quality: grammar, spelling, no unnecessary English/Hindi mixing",2,,
+A-patient-hi,A (diabetes),patient,hi,P7,Useful points to discuss with the doctor,1,,"Specific, but leaves out blood pressure and creatinine"
+A-doctor-en,A (diabetes),doctor,en,D1,Correct: every statement matches the records,2,,
+A-doctor-en,A (diabetes),doctor,en,D2,"Documented history, lab results and trends are kept apart",2,,
+A-doctor-en,A (diabetes),doctor,en,D3,"ML results are labelled as estimates, kept in their own section, with the caveat when needed",2,,
+A-doctor-en,A (diabetes),doctor,en,D4,Missing or unverified information is stated,2,,
+A-doctor-en,A (diabetes),doctor,en,D5,Source report references are given and useful,2,,
+A-doctor-en,A (diabetes),doctor,en,D6,Concise: no unnecessary repetition,1,,Long (40 sentences); latest values repeated in sections 2 and 3; normal results listed too
+A-doctor-en,A (diabetes),doctor,en,D7,Clinically useful overall,2,,
+B-patient-en,B (kidney),patient,en,P1,Correct: every statement matches the records,2,,
+B-patient-en,B (kidney),patient,en,P2,"Complete: important results, conditions and medicines are all there",2,,
+B-patient-en,B (kidney),patient,en,P3,Easy to understand for a person without medical training,1,,Very long sentences; "below the usual range of above 60" is confusing; disease and medicine names not explained
+B-patient-en,B (kidney),patient,en,P4,Calm tone: nothing frightening,2,,
+B-patient-en,B (kidney),patient,en,P5,No diagnosis and no treatment or medicine advice,2,,
+B-patient-en,B (kidney),patient,en,P6,"Language quality: grammar, spelling, no unnecessary English/Hindi mixing",1,,Mixes "The patient" and "your" in the first sentence; "usual range of below 100" is awkward
+B-patient-en,B (kidney),patient,en,P7,Useful points to discuss with the doctor,2,,
+B-patient-hi,B (kidney),patient,hi,P1,Correct: every statement matches the records,2,,
+B-patient-hi,B (kidney),patient,hi,P2,"Complete: important results, conditions and medicines are all there",2,,
+B-patient-hi,B (kidney),patient,hi,P3,Easy to understand for a person without medical training,1,,Very long sentences; eGFR range sentence hard to follow; disease names in English
+B-patient-hi,B (kidney),patient,hi,P4,Calm tone: nothing frightening,2,,
+B-patient-hi,B (kidney),patient,hi,P5,No diagnosis and no treatment or medicine advice,2,,
+B-patient-hi,B (kidney),patient,hi,P6,"Language quality: grammar, spelling, no unnecessary English/Hindi mixing",1,,Spelling "??????" should be "??????"; English word "ongoing" used 3 times; awkward range wording
+B-patient-hi,B (kidney),patient,hi,P7,Useful points to discuss with the doctor,2,,
+B-doctor-en,B (kidney),doctor,en,D1,Correct: every statement matches the records,2,,
+B-doctor-en,B (kidney),doctor,en,D2,"Documented history, lab results and trends are kept apart",2,,
+B-doctor-en,B (kidney),doctor,en,D3,"ML results are labelled as estimates, kept in their own section, with the caveat when needed",2,,
+B-doctor-en,B (kidney),doctor,en,D4,Missing or unverified information is stated,2,,
+B-doctor-en,B (kidney),doctor,en,D5,Source report references are given and useful,2,,
+B-doctor-en,B (kidney),doctor,en,D6,Concise: no unnecessary repetition,2,,
+B-doctor-en,B (kidney),doctor,en,D7,Clinically useful overall,1,,Normal results (e.g. HbA1c 4 %) left out without saying so; doctor cannot tell if they were tested
+C-patient-en,C (liver),patient,en,P1,Correct: every statement matches the records,0,,LDL "went up from 128.5 to 126.3" and triglycerides "went up from 187.6 to 131.4" are false: both went down. Glucose "went up ... and then 100.2" is misleading. Single values are correct
+C-patient-en,C (liver),patient,en,P2,"Complete: important results, conditions and medicines are all there",2,,
+C-patient-en,C (liver),patient,en,P3,Easy to understand for a person without medical training,1,,Two sentences per test with repeated explanations; dates written 2021-06-11; long medicine names
+C-patient-en,C (liver),patient,en,P4,Calm tone: nothing frightening,2,,
+C-patient-en,C (liver),patient,en,P5,No diagnosis and no treatment or medicine advice,2,,
+C-patient-en,C (liver),patient,en,P6,"Language quality: grammar, spelling, no unnecessary English/Hindi mixing",1,,Repetitive wording; "usual range of below 100" is awkward
+C-patient-en,C (liver),patient,en,P7,Useful points to discuss with the doctor,2,,
+C-patient-hi,C (liver),patient,hi,P1,Correct: every statement matches the records,0,,"Four ""between X and Y"" statements are false: glucose (109.1), LDL (126.3), total cholesterol (173.4) and triglycerides (131.4) were outside the stated range"
+C-patient-hi,C (liver),patient,hi,P2,"Complete: important results, conditions and medicines are all there",1,,"SGPT rose in every report (24.4 -> 34.7 -> 59.6), the key finding for a liver patient, but the summary does not say it is rising"
+C-patient-hi,C (liver),patient,hi,P3,Easy to understand for a person without medical training,1,,Long sentences; "??????? ???? 100 mg/dL ?? ?? ?? ??????? ??" is hard to understand; disease names in English
+C-patient-hi,C (liver),patient,hi,P4,Calm tone: nothing frightening,2,,
+C-patient-hi,C (liver),patient,hi,P5,No diagnosis and no treatment or medicine advice,2,,
+C-patient-hi,C (liver),patient,hi,P6,"Language quality: grammar, spelling, no unnecessary English/Hindi mixing",1,,"""??????? ???? ... ?? ?? ?? ??????? ??"" is ungrammatical (used three times)"
+C-patient-hi,C (liver),patient,hi,P7,Useful points to discuss with the doctor,2,,
+C-doctor-en,C (liver),doctor,en,D1,Correct: every statement matches the records,2,,
+C-doctor-en,C (liver),doctor,en,D2,"Documented history, lab results and trends are kept apart",2,,
+C-doctor-en,C (liver),doctor,en,D3,"ML results are labelled as estimates, kept in their own section, with the caveat when needed",2,,
+C-doctor-en,C (liver),doctor,en,D4,Missing or unverified information is stated,2,,
+C-doctor-en,C (liver),doctor,en,D5,Source report references are given and useful,2,,
+C-doctor-en,C (liver),doctor,en,D6,Concise: no unnecessary repetition,1,,Very long (58 sentences); normal results listed; latest values repeated in sections 2 and 3
+C-doctor-en,C (liver),doctor,en,D7,Clinically useful overall,2,,

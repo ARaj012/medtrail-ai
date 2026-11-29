@@ -28,7 +28,7 @@ from src.summaries.templates import PLAIN, TEXT, key_tests, render, template_sum
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = ROOT / "datasets" / "processed" / "summaries"
-PROMPT_VERSION = "2026-11-27.5"         # change this when the prompts change, so old cached answers are not reused
+PROMPT_VERSION = "2026-11-29.6"         # change this when the prompts change, so old cached answers are not reused
 MAX_ATTEMPTS = 2                        # first answer + one retry
 
 PATIENT_KINDS = {"profile", "source_report", "documented", "medication", "allergy", "lab_observation",
@@ -62,11 +62,14 @@ Rules:
    (no differences, percentages, averages, counts or unit conversions).
 3. Do not add any diagnosis, condition, cause, test, medicine or number that is not in the cited facts.
    Do not explain test names with numbers (for example, do not write "over 3 months").
-4. Never give treatment or medicine advice: never tell anyone to start, stop, take or change a medicine or dose.
-5. Write all numbers with the digits 0-9, also in Hindi.
-6. Mention a report id (like A-R10) only if it belongs to a fact the sentence cites.
-7. Use the section titles exactly as given, in the given order.
-8. Answer with JSON only, in this shape:
+4. Describe every step of a change correctly. If a value went up and then down, say so
+   ("went up from 84.4 to 105.9 and then down to 101.6"). Never write "went up" for a step that went down,
+   and never say the values stayed "between X and Y" unless every value was between X and Y.
+5. Never give treatment or medicine advice: never tell anyone to start, stop, take or change a medicine or dose.
+6. Write all numbers with the digits 0-9, also in Hindi.
+7. Mention a report id (like A-R10) only if it belongs to a fact the sentence cites.
+8. Use the section titles exactly as given, in the given order.
+9. Answer with JSON only, in this shape:
    {"sections": [{"title": "...", "sentences": [{"text": "...", "fact_ids": ["F01"]}]}]}"""
 
 PATIENT_TASK = {
@@ -243,7 +246,7 @@ def ai_summary(analysis, facts, audience, language="en", generate=None, use_cach
     if use_cache:
         cached = _cache_read(key, cache_dir)
         if cached:
-            check = check_summary(cached["summary"], ai_facts, audience, layout, required, key_names)
+            check = check_summary(cached["summary"], ai_facts, audience, layout, required, key_names, language)
             if check["passed"]:                       # re-checked, never trusted blindly
                 return {**cached, "from_cache": True, "check": check}
 
@@ -259,7 +262,7 @@ def ai_summary(analysis, facts, audience, language="en", generate=None, use_cach
             continue
         except GeminiUnavailable as error:
             return {"status": "unavailable", "reason": str(error), "attempts": attempt - 1, "problems": problems}
-        check = check_summary(answer, ai_facts, audience, layout, required, key_names)
+        check = check_summary(answer, ai_facts, audience, layout, required, key_names, language)
         if check["passed"]:
             record = {"status": "passed" if attempt == 1 else "passed_after_retry", "attempts": attempt,
                       "model": model_name(), "prompt_version": PROMPT_VERSION, "summary": answer,
@@ -285,7 +288,7 @@ def summaries(analysis, language="en", use_ai=True, generate=None, use_cache=Tru
         lang = language if audience == "patient" else "en"
         fallback = template[f"{audience}_summary"]
         template_check = check_summary(fallback, facts, audience, layout_for(audience, lang),
-                                       required_fact_ids(facts, audience, key_names), key_names)
+                                       required_fact_ids(facts, audience, key_names), key_names, lang)
         if use_ai:
             ai = ai_summary(analysis, facts, audience, lang, generate, use_cache, cache_dir)
         else:

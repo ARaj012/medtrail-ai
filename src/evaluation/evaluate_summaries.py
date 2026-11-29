@@ -73,6 +73,7 @@ CATEGORIES = [
     ("date not in cited facts", r"^date .* not in the cited facts"),
     ("report id not in cited facts", r"^report .* not in the cited facts"),
     ("time span not in facts", r"time span"),
+    ("trend wording contradicts the values", r"^trend wording"),
     ("condition not in cited facts", r"^mentions '"),
     ("unknown fact id / uncited claim", r"unknown fact ids|without citing any fact|does not cite its facts"),
     ("said 'within range' for out-of-range results", r"within range or normal"),
@@ -83,7 +84,8 @@ CATEGORIES = [
     ("ML caveat missing (already documented)", r"not meaningful"),
     ("medicine advice", r"medicine advice"),
     ("frightening word", r"frightening"),
-    ("script / language (digits, Urdu letters, English in Hindi)", r"Devanagari digits|another script|English word"),
+    ("script / language (digits, Urdu letters, English in Hindi)",
+     r"Devanagari digits|another script|English word|Devanagari\) letters"),
     ("wrong answer structure", r"structure"),
 ]
 
@@ -133,7 +135,7 @@ def measure(summary, facts, audience, language, key_names):
     required = required_fact_ids(facts, audience, key_names)
     cited = {f for s in summary["sections"] for x in s["sentences"] for f in x["fact_ids"]}
     allowed = {f["id"] for f in facts}
-    check = check_summary(summary, facts, audience, layout_for(audience, language), required, key_names)
+    check = check_summary(summary, facts, audience, layout_for(audience, language), required, key_names, language)
     return {
         "grounding_passed": check["passed"],
         "supported_sentences": f"{check['supported']}/{check['sentences']}",
@@ -359,6 +361,9 @@ def write_report(rows, human, path, ai=None):
     else:
         md += ["Not filled in yet: two raters score `docs/evaluation/human_checklist.csv` while reading "
                "`docs/evaluation/review_pack.md`, then this script is run again.", ""]
+    if (path.parent / "v1" / "summary_evaluation.md").exists():
+        md += ["The human checklist and the AI review of the **previous version** of the summaries (before the "
+               "trend-wording check was added) are in `docs/evaluation/v1/summary_evaluation.md`.", ""]
     md += ["## 5. Independent AI review (not a human evaluation)", ""]
     if ai and ai["criteria"]:
         md += [f"The same checklist was scored by **{ai['reviewer']}**, using the records in "

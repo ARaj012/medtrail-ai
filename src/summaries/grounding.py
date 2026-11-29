@@ -98,6 +98,69 @@ FRIGHTENING = ["dangerous", "alarming", "life-threatening", "fatal", "deadly", "
 FRIGHTENING = [nfc(w) for w in FRIGHTENING]
 
 
+# ----------------------------------------------------------------------------- trend wording
+# Does the wording of a change match the arithmetic of the values? (Found by the evaluation: Gemini wrote
+# "went up from 128.5 to 126.3" and "stayed between 105.7 and 100.2" although 109.1 was in between.)
+_N = r"(?<![\w.\-/])(\d+(?:\.\d+)?)(?![\w\-/]|\.\d)"
+_UNIT = r"(?:\s*(?:mg/dL|g/dL|U/L|mmol/L|mg/g|mL/min/1\.73\s?m2|%))?"
+_UP = r"went up|gone up|going up|rose|increased|climbed"
+_DOWN = r"went down|gone down|going down|fell|decreased|dropped|declined"
+FROM_TO_RE = re.compile(
+    rf"\b(?P<verb>{_UP}|{_DOWN})\s+from\s+{_N}{_UNIT}\s+to\s+{_N}{_UNIT}"
+    rf"(?:\s*,?\s*(?:and\s+)?then\s+(?:(?P<then>{_UP}|{_DOWN}|up|down|back up|back down)\s+)?(?:to\s+)?{_N})?", re.I)
+BETWEEN_RE = [re.compile(rf"\bbetween\s+{_N}{_UNIT}\s+and\s+{_N}", re.I),
+              re.compile(rf"\branged\s+from\s+{_N}{_UNIT}\s+to\s+{_N}", re.I),
+              re.compile(nfc(rf"{_N}{_UNIT}\s*से\s*{_N}{_UNIT}\s*(?:के\s*)?(?:बीच|दरम्यान)"))]
+SERIES_RE = [re.compile(rf"{_N}{_UNIT}(?:\s*(?:->|→)\s*{_N}{_UNIT})+"),
+             re.compile(nfc(rf"{_N}{_UNIT}\s*से\s*{_N}{_UNIT}\s*,?\s*(?:और\s*)?फिर\s*{_N}"))]
+RISING_WORDS = re.compile(nfc(rf"\b(?:rising|increasing|{_UP})\b|बढ़ रह|बढ़ता|बढ़ती|बढ़ा(?! हुआ)|बढ़ी|बढ़ गय"), re.I)
+FALLING_WORDS = re.compile(nfc(rf"\b(?:falling|decreasing|declining|{_DOWN})\b|गिर रह|गिरा|गिरी|घट रह|घटता|घटती|घटा(?! हुआ)|घटी|कम हो रह"), re.I)
+
+
+def _is_up(word):
+    return bool(re.fullmatch(rf"{_UP}|up|back up", word.lower()))
+
+
+def trend_wording_problems(text, facts):
+    """Problems where the words describing a change contradict the numbers in the same sentence."""
+    problems = []
+    for m in FROM_TO_RE.finditer(text):
+        a, b, c = float(m.group(2)), float(m.group(3)), m.group(5)
+        up = _is_up(m.group("verb"))
+        if (up and b <= a) or (not up and b >= a):
+            problems.append(f"trend wording: says '{m.group('verb')} from {a:g} to {b:g}', but {b:g} is "
+                            f"{'not higher' if up else 'not lower'} than {a:g}")
+        if c is not None:
+            c = float(c)
+            then_up = _is_up(m.group("then")) if m.group("then") else up
+            if c != b and (c > b) != then_up:
+                said = f"then {m.group('then')}" if m.group("then") else f"'{m.group('verb')} ... and then' (still {'up' if up else 'down'})"
+                problems.append(f"trend wording: says {said} to {c:g}, but it went {'up' if c > b else 'down'} "
+                                f"from {b:g} to {c:g}; write e.g. 'and then {'up' if c > b else 'down'} to {c:g}'")
+    trends = [f for f in facts if f["kind"] == "trend"]
+    for pattern in BETWEEN_RE:
+        for m in pattern.finditer(text):
+            x, y = float(m.group(1)), float(m.group(2))
+            lo, hi = min(x, y), max(x, y)
+            for f in trends:
+                values = f.get("numbers", [])
+                if any(abs(v - x) < 1e-9 for v in values) and any(abs(v - y) < 1e-9 for v in values):
+                    outside = [v for v in values if v < lo - 1e-9 or v > hi + 1e-9]
+                    if outside:
+                        problems.append(f"trend wording: says the values stayed between {lo:g} and {hi:g}, but "
+                                        f"{', '.join(f'{v:g}' for v in outside)} was outside that range")
+    series = [[float(n) for n in re.findall(_N, m.group(0))] for p in SERIES_RE for m in p.finditer(text)]
+    rising, falling = RISING_WORDS.search(text), FALLING_WORDS.search(text)
+    if len(series) == 1 and len(series[0]) >= 2 and bool(rising) != bool(falling):
+        values = series[0]
+        steps_ok = all(b > a for a, b in zip(values, values[1:])) if rising else \
+            all(b < a for a, b in zip(values, values[1:]))
+        if not steps_ok:
+            problems.append(f"trend wording: calls {' -> '.join(f'{v:g}' for v in values)} "
+                            f"{'rising' if rising else 'falling'}, but not every step goes {'up' if rising else 'down'}")
+    return problems
+
+
 def _spelling(text):
     """British and American spellings count as the same word (haemoglobin = hemoglobin)."""
     return text.lower().replace("haem", "hem").replace("anaem", "anem")
@@ -155,13 +218,16 @@ def foreign_letters(text):
                    and not unicodedata.name(c, "").startswith(("LATIN", "DEVANAGARI"))})
 
 
-def check_sentence(sentence, facts_by_id, audience, section_title=""):
+def check_sentence(sentence, facts_by_id, audience, section_title="", language=None):
     problems = []
     text, cited = nfc(sentence.get("text", "")), sentence.get("fact_ids", [])
     foreign = foreign_letters(text)
     if foreign:
         scripts = sorted({unicodedata.name(c).split()[0] for c in foreign})
         problems.append(f"contains letters from another script ({', '.join(scripts)}): {''.join(foreign)}")
+    if language == "en" and re.search("[\u0900-\u097F]", text):
+        hindi = "".join(sorted(set(re.findall("[\u0900-\u097F]", text))))
+        problems.append(f"an English summary contains Hindi (Devanagari) letters: {hindi}")
     if re.search("[\u0900-\u097F]", text) and ENGLISH_IN_HINDI_RE.search(text):
         problems.append("a Hindi sentence uses the English word 'below' or 'above'; write 'से कम' or 'से ज़्यादा'")
     unknown = [f for f in cited if f not in facts_by_id]
@@ -213,6 +279,8 @@ def check_sentence(sentence, facts_by_id, audience, section_title=""):
     if outside and WITHIN_RE.search(text) and not OUTSIDE_RE.search(text):
         problems.append(f"says results are within range or normal, but {', '.join(outside)} "
                         f"{'is' if len(outside) == 1 else 'are'} outside the reference range")
+
+    problems += trend_wording_problems(text, facts)
 
     if any(p.search(text) for p in ADVICE_RE):
         problems.append("gives medicine advice")
@@ -309,7 +377,7 @@ def check_coverage(summary, facts, required_ids):
             for fid in required_ids if fid not in cited and fid in by_id]
 
 
-def check_summary(summary, facts, audience, layout=None, required_ids=(), key_names=()):
+def check_summary(summary, facts, audience, layout=None, required_ids=(), key_names=(), language=None):
     """Check a whole summary. Returns {'passed', 'sentences', 'supported', 'problems'}."""
     if isinstance(summary, dict) and isinstance(summary.get("sections"), list):
         summary = {**summary, "sections": [
@@ -329,7 +397,7 @@ def check_summary(summary, facts, audience, layout=None, required_ids=(), key_na
                 total += 1
                 continue
             total += 1
-            found = check_sentence(sentence, facts_by_id, audience, section.get("title", ""))
+            found = check_sentence(sentence, facts_by_id, audience, section.get("title", ""), language)
             if found:
                 problems += [{"section": section.get("title"), "sentence": sentence.get("text"), "problem": p}
                              for p in found]

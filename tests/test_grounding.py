@@ -63,7 +63,8 @@ def test_template_summaries_pass_every_check(name, language):
         lang = language if audience == "patient" else "en"
         key_names = [t["test_name"] for t in key_tests(analysis)]
         check = check_summary(template[f"{audience}_summary"], facts, audience,
-                              layout_for(audience, lang), required_fact_ids(facts, audience, key_names), key_names)
+                              layout_for(audience, lang), required_fact_ids(facts, audience, key_names), key_names,
+                              lang)
         assert check["passed"], check["problems"][:3]
 
 
@@ -358,6 +359,65 @@ def test_rejected_gemini_answers_are_kept_for_evaluation(patient_a, tmp_path):
     bad = with_extra_sentence(template["patient_summary"], 4, "You should stop taking metformin.", [metformin["id"]])
     out = summaries(analysis, "en", generate=FakeGemini(bad, bad, template["doctor_summary"]), cache_dir=tmp_path)
     assert len(out["grounding_details"]["patient"]["rejected_ai_answers"]) == 2
+
+
+def test_false_trend_wording_is_caught():
+    # Found by the evaluation (human checklist + AI review), patient C: every number was right, the words were not
+    _, facts = load("patient_C_liver")
+    by_id = {f["id"]: f for f in facts}
+    ids = lambda name: [fact(facts, kind, test_name=name)["id"] for kind in ("lab_observation", "trend")]
+    wrong = {
+        "LDL Cholesterol": "LDL cholesterol went up from 128.5 mg/dL to 126.3 mg/dL and then 153 mg/dL.",
+        "Triglycerides": "Triglycerides went up from 187.6 mg/dL to 131.4 mg/dL and then 196.5 mg/dL.",
+        "Glucose": "यह पिछले 3 रिपोर्ट्स में 105.7 से 100.2 mg/dL के बीच रही है।",
+        "Total Cholesterol": "यह पिछले 3 रिपोर्ट्स में 213.7 से 237.5 mg/dL के बीच रही है।",
+    }
+    for name, text in wrong.items():
+        problems = check_sentence({"text": text, "fact_ids": ids(name)}, by_id, "patient")
+        assert any(p.startswith("trend wording") for p in problems), (name, problems)
+    right = {
+        "LDL Cholesterol": "LDL cholesterol went down from 128.5 mg/dL to 126.3 mg/dL and then up to 153 mg/dL.",
+        "SGPT": "यह पिछले 3 रिपोर्ट्स में 24.4 से 59.6 U/L के बीच रही है।",
+        "Total Cholesterol": "Between 2020-06-05 and 2021-06-11 total cholesterol went down from 213.7 to 173.4 "
+                             "and then up to 237.5 mg/dL.",
+    }
+    for name, text in right.items():
+        problems = check_sentence({"text": text, "fact_ids": ids(name)}, by_id, "patient")
+        assert not any(p.startswith("trend wording") for p in problems), (name, problems)
+
+
+def test_ambiguous_and_then_is_caught_but_explicit_direction_passes(patient_a):
+    # Patient A (English): "went up from 108.5 to 197.8 and then 193.8" - the last step went down
+    _, facts, _ = patient_a
+    by_id = {f["id"]: f for f in facts}
+    tg = [fact(facts, kind, test_name="Triglycerides")["id"] for kind in ("lab_observation", "trend")]
+    vague = "Triglycerides went up from 108.5 to 197.8 and then 193.8 mg/dL."
+    clear = "Triglycerides went up from 108.5 to 197.8 and then down to 193.8 mg/dL."
+    assert any("and then down to 193.8" in p for p in check_sentence({"text": vague, "fact_ids": tg}, by_id, "patient"))
+    assert check_sentence({"text": clear, "fact_ids": tg}, by_id, "patient") == []
+
+
+def test_rising_word_needs_every_step_up_and_elevated_is_not_a_trend(patient_a):
+    _, facts, _ = patient_a
+    by_id = {f["id"]: f for f in facts}
+    creat = [fact(facts, kind, test_name="Serum Creatinine")["id"] for kind in ("lab_observation", "trend")]
+    assert any("not every step goes up" in p for p in check_sentence(
+        {"text": "क्रिएटिनिन 1.2 -> 1.2 -> 1.3 mg/dL रहा, जो बढ़ रहा है।", "fact_ids": creat}, by_id, "patient"))
+    ldl = [fact(facts, kind, test_name="LDL Cholesterol")["id"] for kind in ("lab_observation", "trend")]
+    assert not any(p.startswith("trend wording") for p in check_sentence(
+        {"text": "LDL बढ़ा हुआ है: 71.5 -> 141.4 -> 144.5 mg/dL, जो सामान्य सीमा से ज़्यादा है।", "fact_ids": ldl},
+        by_id, "patient"))
+
+
+def test_hindi_letters_in_an_english_summary_are_caught(patient_a):
+    # Version 2, patient C doctor summary: "No allergies are recorded inईद the supplied records."
+    _, facts, _ = patient_a
+    by_id = {f["id"]: f for f in facts}
+    allergy = next(f for f in facts if f["section"] == "allergies")["id"]
+    glitch = {"text": "No allergies are recorded inईद the supplied records.", "fact_ids": [allergy]}
+    assert any("Devanagari" in p for p in check_sentence(glitch, by_id, "doctor", language="en"))
+    hindi = {"text": "दी गई रिपोर्टों में कोई एलर्जी दर्ज नहीं है।", "fact_ids": [allergy]}
+    assert check_sentence(hindi, by_id, "patient", language="hi") == []
 
 
 def test_wrong_structure_fails():

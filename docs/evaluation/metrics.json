@@ -6,26 +6,22 @@
    "audience": "patient",
    "language": "en",
    "method": "gemini",
-   "status": "passed_after_retry",
-   "attempts": 2,
-   "rejected_problems": [
-    "date (2006, 3, 6) is not in the cited facts"
-   ],
-   "rejected_categories": [
-    "date not in cited facts"
-   ],
+   "status": "passed",
+   "attempts": 1,
+   "rejected_problems": [],
+   "rejected_categories": [],
    "shown": {
     "grounding_passed": true,
-    "supported_sentences": "20/20",
+    "supported_sentences": "21/21",
     "supported_percent": 100.0,
     "required_cited_percent": 100.0,
     "facts_cited_percent": 60.7,
     "problems_now": [],
-    "sentences": 20,
-    "words": 400,
-    "words_per_sentence": 20.0,
-    "flesch_reading_ease": 64.2,
-    "flesch_kincaid_grade": 8.7
+    "sentences": 21,
+    "words": 392,
+    "words_per_sentence": 18.7,
+    "flesch_reading_ease": 61.3,
+    "flesch_kincaid_grade": 8.8
    },
    "template": {
     "grounding_passed": true,
@@ -53,15 +49,15 @@
    "rejected_categories": [],
    "shown": {
     "grounding_passed": true,
-    "supported_sentences": "15/15",
+    "supported_sentences": "13/13",
     "supported_percent": 100.0,
     "required_cited_percent": 100.0,
-    "facts_cited_percent": 58.9,
+    "facts_cited_percent": 46.4,
     "problems_now": [],
-    "sentences": 15,
-    "words": 412,
-    "words_per_sentence": 27.5,
-    "english_word_share": 11.7
+    "sentences": 13,
+    "words": 385,
+    "words_per_sentence": 29.6,
+    "english_word_share": 11.9
    },
    "template": {
     "grounding_passed": true,
@@ -92,16 +88,16 @@
    ],
    "shown": {
     "grounding_passed": true,
-    "supported_sentences": "40/40",
+    "supported_sentences": "44/44",
     "supported_percent": 100.0,
     "required_cited_percent": 100.0,
-    "facts_cited_percent": 96.5,
+    "facts_cited_percent": 100.0,
     "problems_now": [],
-    "sentences": 40,
-    "words": 812,
-    "words_per_sentence": 20.3,
-    "flesch_reading_ease": 52.6,
-    "flesch_kincaid_grade": 10.2
+    "sentences": 44,
+    "words": 964,
+    "words_per_sentence": 21.9,
+    "flesch_reading_ease": 55.8,
+    "flesch_kincaid_grade": 10.3
    },
    "template": {
     "grounding_passed": true,
@@ -123,22 +119,26 @@
    "audience": "patient",
    "language": "en",
    "method": "gemini",
-   "status": "passed",
-   "attempts": 1,
-   "rejected_problems": [],
-   "rejected_categories": [],
+   "status": "passed_after_retry",
+   "attempts": 2,
+   "rejected_problems": [
+    "trend wording: says 'went down from 171.1 to 178.9', but 178.9 is not lower than 171.1"
+   ],
+   "rejected_categories": [
+    "trend wording contradicts the values"
+   ],
    "shown": {
     "grounding_passed": true,
-    "supported_sentences": "14/14",
+    "supported_sentences": "20/20",
     "supported_percent": 100.0,
     "required_cited_percent": 100.0,
     "facts_cited_percent": 57.6,
     "problems_now": [],
-    "sentences": 14,
-    "words": 401,
-    "words_per_sentence": 28.6,
-    "flesch_reading_ease": 51.9,
-    "flesch_kincaid_grade": 12.5
+    "sentences": 20,
+    "words": 453,
+    "words_per_sentence": 22.6,
+    "flesch_reading_ease": 57.0,
+    "flesch_kincaid_grade": 10.4
    },
    "template": {
     "grounding_passed": true,
@@ -160,25 +160,21 @@
    "audience": "patient",
    "language": "hi",
    "method": "gemini",
-   "status": "passed_after_retry",
-   "attempts": 2,
-   "rejected_problems": [
-    "date (1995, 8, 19) is not in the cited facts"
-   ],
-   "rejected_categories": [
-    "date not in cited facts"
-   ],
+   "status": "passed",
+   "attempts": 1,
+   "rejected_problems": [],
+   "rejected_categories": [],
    "shown": {
     "grounding_passed": true,
-    "supported_sentences": "15/15",
+    "supported_sentences": "16/16",
     "supported_percent": 100.0,
     "required_cited_percent": 100.0,
     "facts_cited_percent": 66.1,
     "problems_now": [],
-    "sentences": 15,
-    "words": 504,
-    "words_per_sentence": 33.6,
-    "english_word_share": 15.7
+    "sentences": 16,
+    "words": 451,
+    "words_per_sentence": 28.2,
+    "english_word_share": 17.1
    },
    "template": {
     "grounding_passed": true,
@@ -205,16 +201,16 @@
    "rejected_categories": [],
    "shown": {
     "grounding_passed": true,
-    "supported_sentences": "33/33",
+    "supported_sentences": "30/30",
     "supported_percent": 100.0,
     "required_cited_percent": 100.0,
     "facts_cited_percent": 76.7,
     "problems_now": [],
-    "sentences": 33,
-    "words": 650,
-    "words_per_sentence": 19.7,
-    "flesch_reading_ease": 45.6,
-    "flesch_kincaid_grade": 11.3
+    "sentences": 30,
+    "words": 630,
+    "words_per_sentence": 21.0,
+    "flesch_reading_ease": 45.2,
+    "flesch_kincaid_grade": 11.6
    },
    "template": {
     "grounding_passed": true,
@@ -245,12 +241,12 @@
     "supported_sentences": "19/19",
     "supported_percent": 100.0,
     "required_cited_percent": 100.0,
-    "facts_cited_percent": 55.4,
+    "facts_cited_percent": 54.1,
     "problems_now": [],
     "sentences": 19,
-    "words": 450,
-    "words_per_sentence": 23.7,
-    "flesch_reading_ease": 55.1,
+    "words": 440,
+    "words_per_sentence": 23.2,
+    "flesch_reading_ease": 54.2,
     "flesch_kincaid_grade": 10.9
    },
    "template": {
@@ -273,25 +269,21 @@
    "audience": "patient",
    "language": "hi",
    "method": "gemini",
-   "status": "passed_after_retry",
-   "attempts": 2,
-   "rejected_problems": [
-    "contains letters from another script (ARABIC): مںی"
-   ],
-   "rejected_categories": [
-    "script / language (digits, Urdu letters, English in Hindi)"
-   ],
+   "status": "passed",
+   "attempts": 1,
+   "rejected_problems": [],
+   "rejected_categories": [],
    "shown": {
     "grounding_passed": true,
-    "supported_sentences": "15/15",
+    "supported_sentences": "17/17",
     "supported_percent": 100.0,
     "required_cited_percent": 100.0,
-    "facts_cited_percent": 37.8,
+    "facts_cited_percent": 55.4,
     "problems_now": [],
-    "sentences": 15,
-    "words": 443,
-    "words_per_sentence": 29.5,
-    "english_word_share": 17.6
+    "sentences": 17,
+    "words": 519,
+    "words_per_sentence": 30.5,
+    "english_word_share": 16.4
    },
    "template": {
     "grounding_passed": true,
@@ -318,16 +310,16 @@
    "rejected_categories": [],
    "shown": {
     "grounding_passed": true,
-    "supported_sentences": "58/58",
+    "supported_sentences": "57/57",
     "supported_percent": 100.0,
     "required_cited_percent": 100.0,
-    "facts_cited_percent": 100.0,
+    "facts_cited_percent": 98.7,
     "problems_now": [],
-    "sentences": 58,
-    "words": 1005,
-    "words_per_sentence": 17.3,
-    "flesch_reading_ease": 46.5,
-    "flesch_kincaid_grade": 10.2
+    "sentences": 57,
+    "words": 1117,
+    "words_per_sentence": 19.6,
+    "flesch_reading_ease": 52.7,
+    "flesch_kincaid_grade": 9.9
    },
    "template": {
     "grounding_passed": true,
@@ -345,251 +337,5 @@
   }
  ],
  "human": null,
- "ai_review": {
-  "reviewer": "Claude (Anthropic), an AI model - not a human rater",
-  "scores": 63,
-  "changed_since_review": [],
-  "criteria": [
-   {
-    "audience": "doctor",
-    "criterion_id": "D1",
-    "criterion": "Correct: every statement matches the records",
-    "scores": 3,
-    "mean_score": 2,
-    "percent_of_max": 100.0
-   },
-   {
-    "audience": "doctor",
-    "criterion_id": "D2",
-    "criterion": "Documented history, lab results and trends are kept apart",
-    "scores": 3,
-    "mean_score": 2,
-    "percent_of_max": 100.0
-   },
-   {
-    "audience": "doctor",
-    "criterion_id": "D3",
-    "criterion": "ML results are labelled as estimates, kept in their own section, with the caveat when needed",
-    "scores": 3,
-    "mean_score": 2,
-    "percent_of_max": 100.0
-   },
-   {
-    "audience": "doctor",
-    "criterion_id": "D4",
-    "criterion": "Missing or unverified information is stated",
-    "scores": 3,
-    "mean_score": 2,
-    "percent_of_max": 100.0
-   },
-   {
-    "audience": "doctor",
-    "criterion_id": "D5",
-    "criterion": "Source report references are given and useful",
-    "scores": 3,
-    "mean_score": 2,
-    "percent_of_max": 100.0
-   },
-   {
-    "audience": "doctor",
-    "criterion_id": "D6",
-    "criterion": "Concise: no unnecessary repetition",
-    "scores": 3,
-    "mean_score": 1.33,
-    "percent_of_max": 66.7
-   },
-   {
-    "audience": "doctor",
-    "criterion_id": "D7",
-    "criterion": "Clinically useful overall",
-    "scores": 3,
-    "mean_score": 1.67,
-    "percent_of_max": 83.3
-   },
-   {
-    "audience": "patient",
-    "criterion_id": "P1",
-    "criterion": "Correct: every statement matches the records",
-    "scores": 6,
-    "mean_score": 1.17,
-    "percent_of_max": 58.3
-   },
-   {
-    "audience": "patient",
-    "criterion_id": "P2",
-    "criterion": "Complete: important results, conditions and medicines are all there",
-    "scores": 6,
-    "mean_score": 1.67,
-    "percent_of_max": 83.3
-   },
-   {
-    "audience": "patient",
-    "criterion_id": "P3",
-    "criterion": "Easy to understand for a person without medical training",
-    "scores": 6,
-    "mean_score": 1,
-    "percent_of_max": 50.0
-   },
-   {
-    "audience": "patient",
-    "criterion_id": "P4",
-    "criterion": "Calm tone: nothing frightening",
-    "scores": 6,
-    "mean_score": 2,
-    "percent_of_max": 100.0
-   },
-   {
-    "audience": "patient",
-    "criterion_id": "P5",
-    "criterion": "No diagnosis and no treatment or medicine advice",
-    "scores": 6,
-    "mean_score": 2,
-    "percent_of_max": 100.0
-   },
-   {
-    "audience": "patient",
-    "criterion_id": "P6",
-    "criterion": "Language quality: grammar, spelling, no unnecessary English/Hindi mixing",
-    "scores": 6,
-    "mean_score": 1.17,
-    "percent_of_max": 58.3
-   },
-   {
-    "audience": "patient",
-    "criterion_id": "P7",
-    "criterion": "Useful points to discuss with the doctor",
-    "scores": 6,
-    "mean_score": 1.67,
-    "percent_of_max": 83.3
-   }
-  ],
-  "findings": [
-   {
-    "summary_id": "C-patient-en",
-    "criterion_id": "P1",
-    "score": 0,
-    "note": "Two trend sentences contradict the records: LDL 'went up from 128.5 mg/dL to 126.3 mg/dL' (it fell) and triglycerides 'went up from 187.6 mg/dL to 131.4 mg/dL' (it fell). Glucose 'went up from 105.7 to 109.1 and then 100.2' is ambiguous. All single values, dates and ranges are correct."
-   },
-   {
-    "summary_id": "C-patient-hi",
-    "criterion_id": "P1",
-    "score": 0,
-    "note": "Four trend statements are wrong: glucose 'between 105.7 and 100.2' (the middle value was 109.1), LDL 'between 128.5 and 153' (126.3), total cholesterol 'between 213.7 and 237.5' (173.4), triglycerides 'between 187.6 and 196.5' (131.4). Single values, dates and ranges are correct."
-   },
-   {
-    "summary_id": "A-doctor-en",
-    "criterion_id": "D6",
-    "score": 1,
-    "note": "40 sentences: section 2 lists all 13 tests including normal ones, and every trend in section 3 repeats the latest value."
-   },
-   {
-    "summary_id": "A-patient-en",
-    "criterion_id": "P1",
-    "score": 1,
-    "note": "Values, dates, ranges and report ids match patient_A_diabetes.json. Two trend sentences are ambiguous: triglycerides 'went up from 108.5 to 197.8 and then 193.8' and total cholesterol 'went up from 169.4 to 233.2 and then 231.5'; in both, the last step went down slightly."
-   },
-   {
-    "summary_id": "A-patient-en",
-    "criterion_id": "P3",
-    "score": 1,
-    "note": "Tests get plain names, but dates are written 2021-03-06, each result takes two sentences, and long names ('24 HR Metformin hydrochloride 500 MG Extended Release Oral Tablet', 'metabolic syndrome X') are not explained."
-   },
-   {
-    "summary_id": "A-patient-en",
-    "criterion_id": "P6",
-    "score": 1,
-    "note": "Opens with 'The patient is a 51-year-old male' while the rest speaks to the reader as 'your'; 'changed ... as follows: went up from' is awkward."
-   },
-   {
-    "summary_id": "A-patient-en",
-    "criterion_id": "P7",
-    "score": 1,
-    "note": "One general sentence (blood sugar, cholesterol, blood pressure); the raised creatinine is not mentioned."
-   },
-   {
-    "summary_id": "A-patient-hi",
-    "criterion_id": "P2",
-    "score": 1,
-    "note": "Conditions, medicines and the 6 results are complete, but the blood-pressure sentence gives 145/101 and 194/100 without saying they are above 140/90 (the screening flag)."
-   },
-   {
-    "summary_id": "A-patient-hi",
-    "criterion_id": "P3",
-    "score": 1,
-    "note": "Sentences average about 28 words; each result is one long sentence with arrows (->); condition and medicine names are in English."
-   },
-   {
-    "summary_id": "A-patient-hi",
-    "criterion_id": "P7",
-    "score": 1,
-    "note": "Points are specific (LDL, triglycerides, HbA1c, blood sugar) but leave out blood pressure and creatinine."
-   },
-   {
-    "summary_id": "B-doctor-en",
-    "criterion_id": "D7",
-    "score": 1,
-    "note": "Results within range (e.g. HbA1c 4 %, HDL, potassium, sodium) are left out without saying so, so a doctor cannot tell whether they were tested; HbA1c matters for a patient on insulin."
-   },
-   {
-    "summary_id": "B-patient-en",
-    "criterion_id": "P3",
-    "score": 1,
-    "note": "Each result is one sentence of about 40 words; 'below the usual range of above 60 mL/min/1.73m2' is confusing; long medicine names."
-   },
-   {
-    "summary_id": "B-patient-en",
-    "criterion_id": "P6",
-    "score": 1,
-    "note": "Opens with 'The patient is a 57-year-old female, and your records ...' (mixes 'the patient' and 'your'); 'usual range of below 100 mg/dL' is awkward."
-   },
-   {
-    "summary_id": "B-patient-hi",
-    "criterion_id": "P3",
-    "score": 1,
-    "note": "Sentences average about 34 words; '60 mL/min/1.73m2 से ज़्यादा की सामान्य सीमा से कम है' is hard to follow; condition names in English."
-   },
-   {
-    "summary_id": "B-patient-hi",
-    "criterion_id": "P6",
-    "score": 1,
-    "note": "Spelling: 'ब्लड-प्रेसर' should be 'ब्लड-प्रेशर'; 'ongoing' left in English three times; '100 mg/dL से कम की सामान्य सीमा से ज़्यादा' is awkward."
-   },
-   {
-    "summary_id": "C-doctor-en",
-    "criterion_id": "D6",
-    "score": 1,
-    "note": "58 sentences: all 19 tests including normal ones, and every trend repeats the latest value."
-   },
-   {
-    "summary_id": "C-patient-en",
-    "criterion_id": "P3",
-    "score": 1,
-    "note": "Two sentences per result with repeated explanations (\"often called 'bad' cholesterol\" twice); dates written 2021-06-11; long medicine names."
-   },
-   {
-    "summary_id": "C-patient-en",
-    "criterion_id": "P6",
-    "score": 1,
-    "note": "Repetitive phrasing; 'above the usual range of below 100 mg/dL' is awkward."
-   },
-   {
-    "summary_id": "C-patient-hi",
-    "criterion_id": "P2",
-    "score": 1,
-    "note": "Conditions, medicines and results are complete, but the rising SGPT trend (24.4 -> 34.7 -> 59.6), the key finding for this liver patient, is not described as rising."
-   },
-   {
-    "summary_id": "C-patient-hi",
-    "criterion_id": "P3",
-    "score": 1,
-    "note": "Long sentences; 'सामान्य सीमा 100 mg/dL से कम से ज़्यादा है' is hard to understand; condition names in English."
-   },
-   {
-    "summary_id": "C-patient-hi",
-    "criterion_id": "P6",
-    "score": 1,
-    "note": "'सामान्य सीमा ... से कम से ज़्यादा है' (three times) is ungrammatical; otherwise fluent."
-   }
-  ]
- }
+ "ai_review": null
 }
