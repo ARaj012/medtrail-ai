@@ -1,7 +1,7 @@
-# MedTrail – ML and AI summaries module
+# MedTrail – ML and AI service (`ai-ml-service/`)
 
 **MedTrail – An AI-Powered Cloud Platform for Secure Personal Health Records and Duplicate Test Reduction.**
-This repository is the ML/AI part of MedTrail (Member 5): disease risk screening with explanations, rule-based
+This folder is the ML/AI part of MedTrail (Member 5): disease risk screening with explanations, rule-based
 screening, trend analysis over a patient's reports, and patient and doctor summaries that are checked against
 the records before anyone sees them.
 
@@ -45,9 +45,11 @@ If Gemini is unavailable (no key, free-tier limit), the template summary is used
 
 ## Quick start (Windows, PowerShell)
 
+**Every command in this README runs inside the `ai-ml-service` folder.**
+
 ```powershell
 git clone https://github.com/ARaj012/medtrail-ai.git
-cd medtrail-ai
+cd medtrail-ai\ai-ml-service
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt

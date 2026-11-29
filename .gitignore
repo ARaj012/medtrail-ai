@@ -1,19 +1,26 @@
-# Python virtual environment
+# Python
 .venv/
 venv/
-
-# Secrets such as API keys: never upload
-.env
-
-# Python and Jupyter cache files
 __pycache__/
 *.pyc
+.pytest_cache/
 .ipynb_checkpoints/
 
-# Large generated Synthea output
-datasets/synthetic_patients/raw/
+# Secrets: never commit these (each folder keeps a .env.example instead)
+.env
+*.env.local
 
-# Editor and Windows files
+# Large raw data that is downloaded, not committed (in any folder)
+**/datasets/synthetic_patients/raw/
+
+# JavaScript (frontend / backend)
+node_modules/
+dist/
+build/
+
+# Editors and operating systems
 .vscode/
+.idea/
 Thumbs.db
 desktop.ini
+.DS_Store

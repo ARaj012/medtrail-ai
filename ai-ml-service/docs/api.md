@@ -8,7 +8,8 @@ grounded summaries (patient and doctor). **All outputs are decision aids, not di
 ## 1. Run it
 
 ```powershell
-# from the project folder, with the virtual environment active
+# from the repository root, with the virtual environment active
+cd ai-ml-service
 uvicorn src.api.main:app --reload
 ```
 
