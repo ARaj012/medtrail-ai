@@ -73,5 +73,12 @@
     "age": "Age (years)"
   },
   "limitation": "Small single-hospital dataset where haemoglobin alone almost separates the groups, so near-perfect scores reflect an easy dataset, not proven clinical accuracy.",
-  "note": "Screening estimate from a small public dataset. Not a diagnosis."
+  "note": "Screening estimate from a small public dataset. Not a diagnosis.",
+  "confusion_matrix": {
+    "tn": 29,
+    "fp": 1,
+    "fn": 3,
+    "tp": 47
+  },
+  "test_patients": 80
 }

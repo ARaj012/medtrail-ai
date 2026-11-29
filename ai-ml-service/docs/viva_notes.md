@@ -53,10 +53,16 @@ not transfer to other populations without new validation.
 
 **The liver model?** Weak and unstable: 0.571 on the single test split, but 0.774 on average over repeated splits
 (0.671–0.831). The data is 71% patients with liver disease because of how the hospital sampled it, so class
-weights were balanced. I report it honestly and would not rely on it.
+weights were balanced. Its confusion matrix shows the problem clearly: it misses 50 of the 81 test patients who
+have liver disease (recall 0.383). I report it honestly and would not rely on it.
 
 **The heart model?** It uses only 5 inputs that routine reports contain (age, sex, systolic BP, total cholesterol,
-fasting blood sugar), so it is weaker than models using ECG or exercise tests. Test ROC-AUC 0.761.
+fasting blood sugar), so it is weaker than models using ECG or exercise tests. On the 61 test patients: ROC-AUC
+0.761, accuracy 0.689, precision 0.667, recall 0.643, F1 0.655.
+
+**What does a confusion matrix show?** On the test set, how many patients the model labelled correctly and how it
+went wrong: false alarms (predicted disease, none in the data) and missed cases (disease in the data, predicted none).
+For screening, missed cases are the more serious error. Figures: `docs/figures/confusion_<disease>.png`.
 
 **Risk levels?** Low < 0.30, Moderate 0.30–0.60, High ≥ 0.60. These are display bands for screening, not
 clinically calibrated thresholds.
@@ -143,7 +149,7 @@ free and widely used.
 Gemini unavailable → not an error, the template summary is returned. Request bodies are never logged; fields outside
 the format are dropped.
 
-**Testing?** 130 automated tests with pytest: models' inputs, screening rules, trends, grounding (including every
+**Testing?** 135 automated tests with pytest: models' inputs, screening rules, trends, grounding (including every
 real mistake found), the evaluation, the API (with a fake Gemini) and the README generator.
 
 **Cost?** ₹0: open-source libraries, public datasets, Synthea, and the free Gemini tier with a template fallback.

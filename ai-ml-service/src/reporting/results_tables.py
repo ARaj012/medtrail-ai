@@ -1,7 +1,7 @@
 """
 Builds the results tables for the README from the saved result files, so no number is typed by hand.
 
-Reads:   models/*_metrics.json                        (model comparison and test results)
+Reads:   models/*_metrics.json                        (model comparison, test results, confusion matrices)
          docs/evaluation/metrics.json                 (summaries, version 2: automatic measures)
          docs/evaluation/v1/metrics.json              (summaries, version 1: human checklist + AI review)
 Writes:  docs/results.md                              (all tables)
@@ -53,6 +53,18 @@ def model_tables():
                          f"{_f(repeated.get('lowest'))}, highest {_f(repeated.get('highest'))}), so this model is unstable.")
         if m.get("dataset"):
             notes.append(f"- **{disease}** data: {m['dataset']}.")
+    matrices = []
+    for disease in DISEASES:
+        m = _load(f"models/{disease}_metrics.json") or {}
+        c = m.get("confusion_matrix")
+        if c:
+            figure = f"docs/figures/confusion_{disease}.png"
+            link = f"[figure]({figure})" if (ROOT / figure).exists() else "-"
+            matrices.append((disease, m.get("test_patients", "-"), c["tn"], c["fp"], c["fn"], c["tp"], link))
+    if matrices:
+        notes.append("\nConfusion matrices on the test set (threshold 0.5; TN = correctly negative, FP = false alarm, "
+                     "FN = missed case, TP = correctly positive):\n\n"
+                     + _table(["Disease", "Test patients", "TN", "FP", "FN", "TP", "Figure"], matrices))
     return (_table(["Disease", "Chosen model", "CV ROC-AUC", "Test ROC-AUC", "Accuracy", "Precision", "Recall", "F1"],
                    chosen),
             _table(["Disease", "Model", "CV ROC-AUC", "CV accuracy", "CV recall", "CV F1"], compare),

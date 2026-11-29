@@ -83,5 +83,12 @@
     "highest": 0.792
   },
   "limitation": "Weak, noisy dataset: liver values overlap heavily between groups and one test split of ~115 patients varies a lot. Show this result as indicative only.",
-  "note": "Screening estimate from a small public dataset. Not a diagnosis."
+  "note": "Screening estimate from a small public dataset. Not a diagnosis.",
+  "confusion_matrix": {
+    "tn": 22,
+    "fp": 11,
+    "fn": 22,
+    "tp": 59
+  },
+  "test_patients": 114
 }
