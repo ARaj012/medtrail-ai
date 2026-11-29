@@ -50,7 +50,8 @@ def model_tables():
         if repeated:
             notes.append(f"- **{disease}:** the single test split gives ROC-AUC {_f(test.get('roc_auc'))}; over repeated "
                          f"80/20 splits the test ROC-AUC averaged {_f(repeated.get('average'))} (lowest "
-                         f"{_f(repeated.get('lowest'))}, highest {_f(repeated.get('highest'))}), so this model is unstable.")
+                         f"{_f(repeated.get('lowest'))}, highest {_f(repeated.get('highest'))}); the average is the "
+                         f"more reliable estimate, because one split of a small dataset varies by chance.")
         if m.get("dataset"):
             notes.append(f"- **{disease}** data: {m['dataset']}.")
     matrices = []
