@@ -22,14 +22,14 @@ same role of reducing risk step by step.
 ## 2. Data
 
 **Which datasets and why?** Public, free, widely used research datasets: Pima Indians Diabetes (OpenML 37, 768
-people), UCI Chronic Kidney Disease (id 336, 400 patients), Indian Liver Patient Dataset (UCI 225, 583 patients),
-Cleveland Heart Disease (UCI 45). For whole patient histories: the Synthea synthetic sample, because real records
+people), UCI Chronic Kidney Disease (id 336, 400 patients), Indian Liver Patient Dataset (UCI 225; 579 rows downloaded, 566 after
+removing duplicates), Cleveland Heart Disease (UCI 45, 303 patients). For whole patient histories: the Synthea synthetic sample, because real records
 must not be used.
 
 **Data problems you fixed?**
 - Pima stores missing glucose, blood pressure and BMI as 0; zeros were treated as missing and imputed (median).
 - The kidney label had a typo (`'ckd\t'`); it was cleaned.
-- The liver data had 13 duplicate rows; they were removed before splitting.
+- The liver data had 13 exact duplicate rows; they were removed before splitting (579 → 566 rows).
 - Synthea stored Total Protein in g/L under a g/dL label; 5 values were divided by 10 and the fix is logged.
 
 **Why synthetic patients?** Privacy and ethics: no real records, nothing identifiable, and the free Gemini tier may
@@ -51,14 +51,24 @@ Random Forest, 0.814 XGBoost), it is simpler, and its explanations are easy to c
 contains very strong markers (creatinine, haemoglobin, urine albumin). The score is probably optimistic and will
 not transfer to other populations without new validation.
 
-**The liver model?** Weak and unstable: 0.571 on the single test split, but 0.774 on average over repeated splits
-(0.671–0.831). The data is 71% patients with liver disease because of how the hospital sampled it, so class
-weights were balanced. Its confusion matrix shows the problem clearly: it misses 50 of the 81 test patients who
-have liver disease (recall 0.383). I report it honestly and would not rely on it.
+**The liver model?** Random Forest, chosen by a very small margin in cross-validation (ROC-AUC 0.719 vs 0.718
+for Logistic Regression and 0.694 for XGBoost), so the two are practically equal. On the 114 test patients:
+ROC-AUC 0.784, accuracy 0.711, precision 0.843, recall 0.728, F1 0.781. Over repeated 80/20 splits the test ROC-AUC
+averaged 0.759 (0.700–0.792), so the single test result is at the upper end; about 0.76 is the fairer figure.
+71% of the patients in this data have liver disease, because of how the hospital collected it, so class weights
+were balanced. The confusion matrix: it misses 22 of the 81 test patients with liver disease and gives 11 false
+alarms among the 33 without.
 
-**The heart model?** It uses only 5 inputs that routine reports contain (age, sex, systolic BP, total cholesterol,
-fasting blood sugar), so it is weaker than models using ECG or exercise tests. On the 61 test patients: ROC-AUC
-0.761, accuracy 0.689, precision 0.667, recall 0.643, F1 0.655.
+**The heart model?** Logistic Regression (cross-validated ROC-AUC 0.693, vs 0.675 XGBoost and 0.674 Random
+Forest). It uses only 5 inputs that routine reports contain (age, sex, systolic BP, total cholesterol, fasting
+blood sugar), so it is weaker than models using ECG or exercise tests. On the 61 test patients: ROC-AUC 0.701,
+accuracy 0.656, precision 0.640, recall 0.571, F1 0.604; over repeated splits the ROC-AUC averaged 0.705
+(0.675–0.741). It misses 12 of the 28 test patients with heart disease: it is the weakest of the four models, and I
+say so.
+
+**Why is the liver test ROC-AUC (0.784) higher than its cross-validated one (0.719)?** One test split of 114
+patients varies by chance. That is why we also report the average over repeated splits (0.759): it is the more
+reliable estimate.
 
 **What does a confusion matrix show?** On the test set, how many patients the model labelled correctly and how it
 went wrong: false alarms (predicted disease, none in the data) and missed cases (disease in the data, predicted none).
@@ -138,7 +148,8 @@ We added a trend-wording check and generated version 2; version 1 is kept in `do
 all 9 summaries came from Gemini (7 at the first try, 2 after one retry) and every sentence passed the check.
 
 **Is the human evaluation strong?** It is a limitation: one rater, guided by the AI review's findings, on 3 synthetic
-patients. It shows the method works; a proper study would need clinicians and real (consented, de-identified) data.
+patients. The human scores are identical to the AI review's, because the rater checked each AI finding against
+the records and agreed: they confirm the findings, but they are not an independent second opinion. It shows the method works; a proper study would need clinicians and real (consented, de-identified) data.
 
 ## 8. The API and engineering
 
