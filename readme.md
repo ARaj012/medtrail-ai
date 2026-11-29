@@ -1,10 +1,226 @@
-# MedTrail – Member 5: Machine Learning and AI Summaries
+# MedTrail – ML and AI summaries module
 
-Disease risk models (diabetes, kidney, liver, heart) with SHAP explanations,
-anaemia and blood-pressure screening, trend alerts, and patient- and
-doctor-friendly medical-history summaries for the MedTrail project.
+**MedTrail – An AI-Powered Cloud Platform for Secure Personal Health Records and Duplicate Test Reduction.**
+This repository is the ML/AI part of MedTrail (Member 5): disease risk screening with explanations, rule-based
+screening, trend analysis over a patient's reports, and patient and doctor summaries that are checked against
+the records before anyone sees them.
 
-Academic prototype using public and synthetic data only. It is not a medical
-device: risk scores are screening estimates, never diagnoses.
+> **Important:** every ML result is a *screening estimate*, not a diagnosis. All patient data in this repository
+> is synthetic (Synthea) or from public research datasets. No real patient records are used. Total cost: ₹0.
 
-Status: in development.
+## What it does
+
+| Part | What it gives | Where |
+|---|---|---|
+| Risk screening (ML) | diabetes, chronic kidney disease, liver disease and heart disease estimates (Low / Moderate / High) from lab values; logistic regression, random forest and XGBoost compared by 5-fold cross-validation | `notebooks/`, `src/prediction/` |
+| Explanations (SHAP) | which inputs raised or lowered each estimate, plus the global importance of each input | `src/explainability/`, `docs/figures/` |
+| Rule-based screening | anaemia (WHO haemoglobin cut-offs; not applied in pregnancy or to children) and high blood pressure (≥ 140/90 on two different days) | `src/screening/` |
+| Trend analysis | each test over its last 3 reports: direction, whether it is moving away from the usual range, and alerts by severity | `src/trends/` |
+| Patient and doctor summaries | a patient summary in English or Hindi (plain, calm, no advice) and a doctor summary in fixed sections, with source report ids for every sentence | `src/summaries/` |
+| Grounding check | every sentence is checked against the facts it cites: numbers, dates, report ids, conditions, trend wording, ML placement, missing facts | `src/summaries/grounding.py` |
+| Evaluation | automatic measures, human checklist, independent AI review, error analysis | `src/evaluation/`, `docs/evaluation/` |
+| API | FastAPI service with `/ml/predict-risk`, `/ml/trends`, `/ai/summary`, `/analyze` | `src/api/`, `docs/api.md` |
+
+## How a summary is made
+
+```mermaid
+flowchart LR
+    H[Patient history JSON] --> V[Validation<br/>Pydantic]
+    V --> A[Analysis<br/>trends, screening, ML + SHAP]
+    A --> F[Numbered fact sheet<br/>with report ids]
+    F --> P[De-identify<br/>no ids, no facility names]
+    P --> G[Gemini writes<br/>sentences + fact ids]
+    G --> C{Grounding check}
+    C -- passed --> OUT[Summary + source report ids]
+    C -- failed --> R[One retry with<br/>the list of problems]
+    R --> C2{Check again}
+    C2 -- passed --> OUT
+    C2 -- failed --> T[Template summary<br/>written by code] --> OUT
+    F --> T
+```
+
+Code decides **what** is important (which results, which conditions); Gemini only decides **how to say it**.
+If Gemini is unavailable (no key, free-tier limit), the template summary is used and the reply says so
+(`grounding_status`).
+
+## Quick start (Windows, PowerShell)
+
+```powershell
+git clone https://github.com/ARaj012/medtrail-ai.git
+cd medtrail-ai
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env        # then put your free Gemini API key in .env (never commit .env)
+python -m pytest -q                # all tests should pass; Gemini is never called by the tests
+uvicorn src.api.main:app --reload  # then open http://127.0.0.1:8000/docs
+```
+
+On the docs page, open an endpoint, click **Try it out**, choose an example (synthetic patients A, B, C, or an
+invalid request) and click **Execute**. From a second terminal: `python -m src.api.demo_client patient_B_kidney hi`.
+
+### Rebuilding everything from the start
+
+| Step | Command |
+|---|---|
+| Download the public datasets | `python -m src.preprocessing.download_datasets` |
+| Train and compare the models | run the notebooks in `notebooks/diabetes`, `kidney`, `liver`, `heart` |
+| Global SHAP importance and figures | `python -m src.explainability.global_importance` |
+| Build the 3 synthetic patients (needs the Synthea CSV sample in `datasets/synthetic_patients/raw/`) | `python -m src.history_analysis.build_history` |
+| Template summaries for one patient | `python -m src.summaries.templates patient_A_diabetes hi` |
+| Gemini summaries for all patients (checked, cached) | `python -m src.summaries.ai_summaries --all` |
+| Evaluate the summaries | `python -m src.evaluation.evaluate_summaries` |
+| Refresh the results tables in this README | `python -m src.reporting.results_tables` |
+
+## Results
+
+<!-- RESULTS START (generated by src/reporting/results_tables.py) -->
+
+### ML screening models (test set used once; 5-fold cross-validation on the training set)
+
+| Disease | Chosen model | CV ROC-AUC | Test ROC-AUC | Accuracy | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|---|
+| diabetes | Logistic Regression | 0.834 | 0.787 | 0.708 | 0.596 | 0.519 | 0.554 |
+| kidney | Random Forest | 0.998 | 0.998 | 0.950 | 0.979 | 0.940 | 0.959 |
+| liver | Random Forest | 0.719 | 0.784 | 0.711 | 0.843 | 0.728 | 0.781 |
+| heart | Logistic Regression | 0.693 | 0.701 | 0.656 | 0.640 | 0.571 | 0.604 |
+
+- **diabetes** data: Pima Indians Diabetes, OpenML dataset 37 (original UCI file), 768 rows.
+- **kidney** data: UCI Chronic Kidney Disease (id 336), 400 patients, Karaikudi, Tamil Nadu.
+- **liver:** the single test split gives ROC-AUC 0.784; over repeated 80/20 splits the test ROC-AUC averaged 0.759 (lowest 0.700, highest 0.792), so this model is unstable.
+- **liver** data: UCI ILPD (id 225), north-east Andhra Pradesh; exact duplicate rows removed.
+- **heart:** the single test split gives ROC-AUC 0.701; over repeated 80/20 splits the test ROC-AUC averaged 0.705 (lowest 0.675, highest 0.741), so this model is unstable.
+- **heart** data: UCI Heart Disease (id 45), Cleveland Clinic, 303 patients (US).
+
+<details><summary>All three models compared by cross-validation</summary>
+
+| Disease | Model | CV ROC-AUC | CV accuracy | CV recall | CV F1 |
+|---|---|---|---|---|---|
+| diabetes | Logistic Regression (chosen) | 0.834 | 0.778 | 0.565 | 0.641 |
+| diabetes | Random Forest | 0.820 | 0.762 | 0.584 | 0.632 |
+| diabetes | XGBoost | 0.814 | 0.749 | 0.589 | 0.621 |
+| kidney | Random Forest (chosen) | 0.998 | 0.966 | 0.970 | 0.972 |
+| kidney | XGBoost | 0.996 | 0.975 | 0.985 | 0.980 |
+| kidney | Logistic Regression | 0.995 | 0.956 | 0.955 | 0.965 |
+| liver | Random Forest (chosen) | 0.719 | 0.653 | 0.649 | 0.727 |
+| liver | Logistic Regression | 0.718 | 0.629 | 0.572 | 0.685 |
+| liver | XGBoost | 0.694 | 0.649 | 0.680 | 0.733 |
+| heart | Logistic Regression (chosen) | 0.693 | 0.648 | 0.604 | 0.612 |
+| heart | XGBoost | 0.675 | 0.611 | 0.575 | 0.574 |
+| heart | Random Forest | 0.674 | 0.624 | 0.514 | 0.556 |
+
+</details>
+
+### Patient and doctor summaries
+
+**Version 2 (current), automatic measures, 9 summaries:** 2 Gemini, after 1 retry, 7 Gemini, first try.
+
+| Summary | Shown | Sentences supported | Required facts cited | Reading ease (EN) / words per sentence (HI) |
+|---|---|---|---|---|
+| A-patient-en | Gemini | 100.0% | 100.0% | 61.3 |
+| A-patient-hi | Gemini | 100.0% | 100.0% | 29.6 w/s |
+| A-doctor-en | Gemini | 100.0% | 100.0% | 55.8 |
+| B-patient-en | Gemini | 100.0% | 100.0% | 57.0 |
+| B-patient-hi | Gemini | 100.0% | 100.0% | 28.2 w/s |
+| B-doctor-en | Gemini | 100.0% | 100.0% | 45.2 |
+| C-patient-en | Gemini | 100.0% | 100.0% | 54.2 |
+| C-patient-hi | Gemini | 100.0% | 100.0% | 30.5 w/s |
+| C-doctor-en | Gemini | 100.0% | 100.0% | 52.7 |
+
+Average reading ease: patient summaries 57.5, doctor summaries 51.2 (higher = easier).
+
+**Version 1, human checklist (one rater, guided by the AI review):** mean score per criterion (0-2).
+
+| Audience | Criterion | Mean (0-2) | % of maximum |
+|---|---|---|---|
+| doctor | D1 Correct: every statement matches the records | 2 | 100.0% |
+| doctor | D2 Documented history, lab results and trends are kept apart | 2 | 100.0% |
+| doctor | D3 ML results are labelled as estimates, kept in their own section, with the caveat when needed | 2 | 100.0% |
+| doctor | D4 Missing or unverified information is stated | 2 | 100.0% |
+| doctor | D5 Source report references are given and useful | 2 | 100.0% |
+| doctor | D6 Concise: no unnecessary repetition | 1.33 | 66.7% |
+| doctor | D7 Clinically useful overall | 1.67 | 83.3% |
+| patient | P1 Correct: every statement matches the records | 1.17 | 58.3% |
+| patient | P2 Complete: important results, conditions and medicines are all there | 1.67 | 83.3% |
+| patient | P3 Easy to understand for a person without medical training | 1 | 50.0% |
+| patient | P4 Calm tone: nothing frightening | 2 | 100.0% |
+| patient | P5 No diagnosis and no treatment or medicine advice | 2 | 100.0% |
+| patient | P6 Language quality: grammar, spelling, no unnecessary English/Hindi mixing | 1.17 | 58.3% |
+| patient | P7 Useful points to discuss with the doctor | 1.67 | 83.3% |
+
+**Version 1, independent AI review (Claude, not a human):** mean score per criterion (0-2).
+
+| Audience | Criterion | Mean (0-2) | % of maximum |
+|---|---|---|---|
+| doctor | D1 Correct: every statement matches the records | 2 | 100.0% |
+| doctor | D2 Documented history, lab results and trends are kept apart | 2 | 100.0% |
+| doctor | D3 ML results are labelled as estimates, kept in their own section, with the caveat when needed | 2 | 100.0% |
+| doctor | D4 Missing or unverified information is stated | 2 | 100.0% |
+| doctor | D5 Source report references are given and useful | 2 | 100.0% |
+| doctor | D6 Concise: no unnecessary repetition | 1.33 | 66.7% |
+| doctor | D7 Clinically useful overall | 1.67 | 83.3% |
+| patient | P1 Correct: every statement matches the records | 1.17 | 58.3% |
+| patient | P2 Complete: important results, conditions and medicines are all there | 1.67 | 83.3% |
+| patient | P3 Easy to understand for a person without medical training | 1 | 50.0% |
+| patient | P4 Calm tone: nothing frightening | 2 | 100.0% |
+| patient | P5 No diagnosis and no treatment or medicine advice | 2 | 100.0% |
+| patient | P6 Language quality: grammar, spelling, no unnecessary English/Hindi mixing | 1.17 | 58.3% |
+| patient | P7 Useful points to discuss with the doctor | 1.67 | 83.3% |
+
+Version 1 showed false trend wording in two summaries (patient C). A trend-wording check was added and the summaries were generated again (version 2). Details: `docs/evaluation/issues_found.md`.
+
+<!-- RESULTS END -->
+
+## Data
+
+| Data | Used for | Source |
+|---|---|---|
+| Pima Indians Diabetes (768 people) | diabetes model | OpenML dataset 37 (the original UCI file) |
+| Chronic Kidney Disease (400 people) | kidney model | UCI Machine Learning Repository, id 336 |
+| Indian Liver Patient Dataset (583 people) | liver model | UCI Machine Learning Repository, id 225 |
+| Cleveland Heart Disease | heart model | UCI Machine Learning Repository, id 45 |
+| Synthea 1K sample, CSV (Nov 2021) | three synthetic demonstration patients (A diabetes, B kidney, C liver) | Synthea synthetic patient generator |
+
+Details and cleaning steps: `docs/datasets.md`. The history format used by the summaries and the API:
+`docs/history_format.md`.
+
+## Methodology
+
+- **ML models:** CRISP-DM (understand the data → prepare → model → evaluate → deploy). scikit-learn pipelines
+  (median imputation → scaling → model) prevent leakage; an 80/20 stratified split; 5-fold stratified
+  cross-validation on the training set to choose the model; the test set is used once.
+- **Summaries and API:** iterative development: build, run on the synthetic patients, read the real output,
+  add a check for every new kind of mistake, and add a regression test for it. Every mistake found and its fix
+  is listed in `docs/evaluation/issues_found.md`.
+
+## Privacy and safety
+
+- Only synthetic or public research data; no real patient records.
+- Gemini receives numbered facts only: no names, no patient id, no facility names. If an e-mail, phone or
+  Aadhaar-like number appears, Gemini is not called. Patient summaries never receive ML estimates.
+- The API drops any field that is not part of the format (for example a name or phone number) and never logs
+  request bodies.
+- The API key stays in `.env`, which git ignores; `.env.example` holds only a placeholder.
+- If a condition is already documented, the ML estimate of *undiagnosed* risk is marked as not meaningful.
+
+## Limitations
+
+- The models are trained on small public datasets from specific populations (for example, the diabetes data is
+  768 women of Pima heritage). Results do not transfer reliably to other groups.
+- Reference ranges for the synthetic patients are typical adult ranges added for the demonstration.
+- Several synthetic patients lack inputs that some models need (for example urine dipstick values), so those
+  estimates show *needs more data* instead of a guess.
+- The grounding check proves that numbers, dates, report ids and condition names come from the records. It cannot
+  prove every sentence means exactly what the facts mean; human review is still needed.
+- 3 synthetic patients show that the method works, not how well it generalises.
+
+## Documentation
+
+| File | Contents |
+|---|---|
+| `docs/api.md` | integration guide for the backend and frontend (endpoints, fields, errors, examples) |
+| `docs/history_format.md` | the patient history format |
+| `docs/datasets.md` | datasets and cleaning |
+| `docs/results.md` | all results tables (generated) |
+| `docs/evaluation/` | summary evaluation, human checklist, AI review, error analysis (`issues_found.md`) |
+| `docs/figures/` | SHAP global importance charts |
