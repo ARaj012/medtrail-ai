@@ -72,7 +72,56 @@ English letters in Hindi summaries are expected for test names (HbA1c, eGFR), un
 
 Not filled in yet: two raters score `docs/evaluation/human_checklist.csv` while reading `docs/evaluation/review_pack.md`, then this script is run again.
 
-## 5. What was not measured, and limits
+## 5. Independent AI review (not a human evaluation)
+
+The same checklist was scored by **Claude (Anthropic), an AI model - not a human rater**, using the records in `datasets/synthetic_patients/` as ground truth, with a reason for every score (`docs/evaluation/ai_review.csv`). This is a second, independent check of Gemini's output; it is not a substitute for the human checklist in section 4.
+
+For correctness (P1, D1): 2 = every statement is correct and clear; 1 = no statement contradicts the records but some are ambiguous; 0 = at least one statement contradicts the records.
+
+| Audience | Criterion | Scores | Mean (0-2) | % of maximum |
+|---|---|---|---|---|
+| doctor | D1 Correct: every statement matches the records | 3 | 2 | 100.0% |
+| doctor | D2 Documented history, lab results and trends are kept apart | 3 | 2 | 100.0% |
+| doctor | D3 ML results are labelled as estimates, kept in their own section, with the caveat when needed | 3 | 2 | 100.0% |
+| doctor | D4 Missing or unverified information is stated | 3 | 2 | 100.0% |
+| doctor | D5 Source report references are given and useful | 3 | 2 | 100.0% |
+| doctor | D6 Concise: no unnecessary repetition | 3 | 1.33 | 66.7% |
+| doctor | D7 Clinically useful overall | 3 | 1.67 | 83.3% |
+| patient | P1 Correct: every statement matches the records | 6 | 1.17 | 58.3% |
+| patient | P2 Complete: important results, conditions and medicines are all there | 6 | 1.67 | 83.3% |
+| patient | P3 Easy to understand for a person without medical training | 6 | 1 | 50.0% |
+| patient | P4 Calm tone: nothing frightening | 6 | 2 | 100.0% |
+| patient | P5 No diagnosis and no treatment or medicine advice | 6 | 2 | 100.0% |
+| patient | P6 Language quality: grammar, spelling, no unnecessary English/Hindi mixing | 6 | 1.17 | 58.3% |
+| patient | P7 Useful points to discuss with the doctor | 6 | 1.67 | 83.3% |
+
+Findings (every score below 2, most serious first):
+
+| Summary | Criterion | Score | Reason |
+|---|---|---|---|
+| C-patient-en | P1 | 0 | Two trend sentences contradict the records: LDL 'went up from 128.5 mg/dL to 126.3 mg/dL' (it fell) and triglycerides 'went up from 187.6 mg/dL to 131.4 mg/dL' (it fell). Glucose 'went up from 105.7 to 109.1 and then 100.2' is ambiguous. All single values, dates and ranges are correct. |
+| C-patient-hi | P1 | 0 | Four trend statements are wrong: glucose 'between 105.7 and 100.2' (the middle value was 109.1), LDL 'between 128.5 and 153' (126.3), total cholesterol 'between 213.7 and 237.5' (173.4), triglycerides 'between 187.6 and 196.5' (131.4). Single values, dates and ranges are correct. |
+| A-doctor-en | D6 | 1 | 40 sentences: section 2 lists all 13 tests including normal ones, and every trend in section 3 repeats the latest value. |
+| A-patient-en | P1 | 1 | Values, dates, ranges and report ids match patient_A_diabetes.json. Two trend sentences are ambiguous: triglycerides 'went up from 108.5 to 197.8 and then 193.8' and total cholesterol 'went up from 169.4 to 233.2 and then 231.5'; in both, the last step went down slightly. |
+| A-patient-en | P3 | 1 | Tests get plain names, but dates are written 2021-03-06, each result takes two sentences, and long names ('24 HR Metformin hydrochloride 500 MG Extended Release Oral Tablet', 'metabolic syndrome X') are not explained. |
+| A-patient-en | P6 | 1 | Opens with 'The patient is a 51-year-old male' while the rest speaks to the reader as 'your'; 'changed ... as follows: went up from' is awkward. |
+| A-patient-en | P7 | 1 | One general sentence (blood sugar, cholesterol, blood pressure); the raised creatinine is not mentioned. |
+| A-patient-hi | P2 | 1 | Conditions, medicines and the 6 results are complete, but the blood-pressure sentence gives 145/101 and 194/100 without saying they are above 140/90 (the screening flag). |
+| A-patient-hi | P3 | 1 | Sentences average about 28 words; each result is one long sentence with arrows (->); condition and medicine names are in English. |
+| A-patient-hi | P7 | 1 | Points are specific (LDL, triglycerides, HbA1c, blood sugar) but leave out blood pressure and creatinine. |
+| B-doctor-en | D7 | 1 | Results within range (e.g. HbA1c 4 %, HDL, potassium, sodium) are left out without saying so, so a doctor cannot tell whether they were tested; HbA1c matters for a patient on insulin. |
+| B-patient-en | P3 | 1 | Each result is one sentence of about 40 words; 'below the usual range of above 60 mL/min/1.73m2' is confusing; long medicine names. |
+| B-patient-en | P6 | 1 | Opens with 'The patient is a 57-year-old female, and your records ...' (mixes 'the patient' and 'your'); 'usual range of below 100 mg/dL' is awkward. |
+| B-patient-hi | P3 | 1 | Sentences average about 34 words; '60 mL/min/1.73m2 से ज़्यादा की सामान्य सीमा से कम है' is hard to follow; condition names in English. |
+| B-patient-hi | P6 | 1 | Spelling: 'ब्लड-प्रेसर' should be 'ब्लड-प्रेशर'; 'ongoing' left in English three times; '100 mg/dL से कम की सामान्य सीमा से ज़्यादा' is awkward. |
+| C-doctor-en | D6 | 1 | 58 sentences: all 19 tests including normal ones, and every trend repeats the latest value. |
+| C-patient-en | P3 | 1 | Two sentences per result with repeated explanations ("often called 'bad' cholesterol" twice); dates written 2021-06-11; long medicine names. |
+| C-patient-en | P6 | 1 | Repetitive phrasing; 'above the usual range of below 100 mg/dL' is awkward. |
+| C-patient-hi | P2 | 1 | Conditions, medicines and results are complete, but the rising SGPT trend (24.4 -> 34.7 -> 59.6), the key finding for this liver patient, is not described as rising. |
+| C-patient-hi | P3 | 1 | Long sentences; 'सामान्य सीमा 100 mg/dL से कम से ज़्यादा है' is hard to understand; condition names in English. |
+| C-patient-hi | P6 | 1 | 'सामान्य सीमा ... से कम से ज़्यादा है' (three times) is ungrammatical; otherwise fluent. |
+
+## 6. What was not measured, and limits
 
 - **ROUGE / BERTScore:** not computed. They need human-written reference summaries; these synthetic patients have none, and scoring against our own template would only measure similarity to the template.
 - **Grounding** proves that numbers, dates, report ids and condition names come from the cited facts. It cannot prove that every sentence means exactly what the facts mean; that is what the human checklist is for.

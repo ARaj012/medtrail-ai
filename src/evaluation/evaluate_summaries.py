@@ -11,6 +11,8 @@ compared with the template summary as a baseline:
     Flesch-Kincaid grade. There is no validated Flesch formula for Hindi, so for Hindi we report words per
     sentence and the share of words written in English letters.
 Human evaluation: docs/evaluation/human_checklist.csv - two raters score every summary 0/1/2.
+AI review: docs/evaluation/ai_review.csv - the same checklist scored by an AI model (Claude), with a reason for
+every score. It is reported in its own section and is never counted as a human rating.
 
 ROUGE and BERTScore are NOT computed: they compare a summary with human-written reference summaries,
 and these synthetic patients have none. Comparing with our own template would only measure similarity
@@ -34,7 +36,7 @@ from statistics import mean
 from src.history_analysis.organise import analyse_history
 from src.summaries.ai_summaries import facts_for_ai, layout_for, required_fact_ids
 from src.summaries.facts import build_facts
-from src.summaries.grounding import check_summary
+from src.summaries.grounding import check_summary, nfc
 from src.summaries.templates import key_tests, render, template_summaries
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -236,6 +238,28 @@ def read_checklist(path):
     return []
 
 
+def _same_text(a, b):
+    return " ".join(nfc(a).split()) in " ".join(nfc(b).split())
+
+
+def ai_review_results(path, rows):
+    """Scores from ai_review.csv, reported separately from the human checklist. A summary counts as
+    'changed since review' if the first sentence that was reviewed is no longer in it."""
+    lines = read_checklist(path)
+    if not lines:
+        return None
+    texts = {r["id"]: r["text"] for r in rows}
+    changed = sorted({x["summary_id"] for x in lines if x["summary_id"] in texts
+                      and not _same_text(x.get("reviewed_first_sentence", ""), texts[x["summary_id"]])})
+    current = [x for x in lines if x["summary_id"] not in changed]
+    summary = human_results([{**x, "rater_1_score": x.get("ai_score"), "rater_2_score": ""} for x in current])
+    findings = [{"summary_id": x["summary_id"], "criterion_id": x["criterion_id"], "score": int(x["ai_score"]),
+                 "note": x["ai_notes"]} for x in current if _score(x.get("ai_score")) is not None and int(x["ai_score"]) < 2]
+    return {"reviewer": "Claude (Anthropic), an AI model - not a human rater", "scores": len(current),
+            "changed_since_review": changed, "criteria": summary["criteria"] if summary else [],
+            "findings": sorted(findings, key=lambda f: (f["score"], f["summary_id"], f["criterion_id"]))}
+
+
 def human_results(checklist):
     """Mean score per criterion and agreement between the two raters (only rows with scores)."""
     per_criterion, pairs = {}, []
@@ -273,7 +297,7 @@ def _table(header, lines):
     return "\n".join(out)
 
 
-def write_report(rows, human, path):
+def write_report(rows, human, path, ai=None):
     n = len(rows)
     outcomes = {}
     for r in rows:
@@ -335,7 +359,28 @@ def write_report(rows, human, path):
     else:
         md += ["Not filled in yet: two raters score `docs/evaluation/human_checklist.csv` while reading "
                "`docs/evaluation/review_pack.md`, then this script is run again.", ""]
-    md += ["## 5. What was not measured, and limits", "",
+    md += ["## 5. Independent AI review (not a human evaluation)", ""]
+    if ai and ai["criteria"]:
+        md += [f"The same checklist was scored by **{ai['reviewer']}**, using the records in "
+               "`datasets/synthetic_patients/` as ground truth, with a reason for every score "
+               "(`docs/evaluation/ai_review.csv`). This is a second, independent check of Gemini's output; "
+               "it is not a substitute for the human checklist in section 4.", "",
+               "For correctness (P1, D1): 2 = every statement is correct and clear; 1 = no statement contradicts "
+               "the records but some are ambiguous; 0 = at least one statement contradicts the records.", "",
+               _table(["Audience", "Criterion", "Scores", "Mean (0-2)", "% of maximum"],
+                      [(c["audience"], f"{c['criterion_id']} {c['criterion']}", c["scores"], c["mean_score"],
+                        f"{c['percent_of_max']}%") for c in ai["criteria"]]), ""]
+        if ai["changed_since_review"]:
+            md += [f"**Warning:** {', '.join(ai['changed_since_review'])} changed after the review and "
+                   "are left out of these numbers. Review them again.", ""]
+        md += ["Findings (every score below 2, most serious first):", "",
+               _table(["Summary", "Criterion", "Score", "Reason"],
+                      [(f["summary_id"], f["criterion_id"], f["score"], f["note"]) for f in ai["findings"]]), ""]
+    elif ai and ai["changed_since_review"]:
+        md += ["All reviewed summaries have changed since the AI review; it must be redone.", ""]
+    else:
+        md += ["No AI review file (`docs/evaluation/ai_review.csv`).", ""]
+    md += ["## 6. What was not measured, and limits", "",
            "- **ROUGE / BERTScore:** not computed. They need human-written reference summaries; these synthetic "
            "patients have none, and scoring against our own template would only measure similarity to the template.",
            "- **Grounding** proves that numbers, dates, report ids and condition names come from the cited facts. "
@@ -371,16 +416,18 @@ def evaluate(results_dir=RESULTS_DIR, out_dir=OUT_DIR):
     out_dir.mkdir(parents=True, exist_ok=True)
     created = write_checklist(rows, out_dir / "human_checklist.csv")
     human = human_results(read_checklist(out_dir / "human_checklist.csv"))
-    write_report(rows, human, out_dir / "summary_evaluation.md")
+    ai = ai_review_results(out_dir / "ai_review.csv", rows)
+    write_report(rows, human, out_dir / "summary_evaluation.md", ai)
     write_review_pack(rows, out_dir / "review_pack.md")
-    metrics = {"summaries": [{k: v for k, v in r.items() if k != "text"} for r in rows], "human": human}
+    metrics = {"summaries": [{k: v for k, v in r.items() if k != "text"} for r in rows], "human": human,
+               "ai_review": ai}
     (out_dir / "metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=1), encoding="utf-8")
-    return rows, human, created
+    return rows, human, created, ai
 
 
 if __name__ == "__main__":
     try:
-        rows, human, created = evaluate()
+        rows, human, created, ai = evaluate()
     except FileNotFoundError as error:
         print(error)
         sys.exit(1)
@@ -393,3 +440,7 @@ if __name__ == "__main__":
     print("Human checklist:", "created docs/evaluation/human_checklist.csv" if created else
           "docs/evaluation/human_checklist.csv already exists (not overwritten)")
     print("Human scores:", "included" if human else "not filled in yet")
+    if ai:
+        print(f"AI review (Claude, not human): {ai['scores']} scores, {len(ai['findings'])} below 2")
+        if ai["changed_since_review"]:
+            print("  WARNING - changed since the review, not counted:", ", ".join(ai["changed_since_review"]))

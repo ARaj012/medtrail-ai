@@ -3,14 +3,15 @@ import copy
 import csv
 import json
 
-from src.evaluation.evaluate_summaries import (category, evaluate, human_results, read_checklist, readability,
-                                               syllables, write_checklist)
+from src.evaluation.evaluate_summaries import (ai_review_results, category, evaluate, human_results, read_checklist,
+                                               readability, syllables, write_checklist)
 from src.history_analysis.organise import analyse_history
 from src.summaries.ai_summaries import summaries
 from src.summaries.facts import build_facts
 from src.summaries.templates import template_summaries
 from pathlib import Path
 
+# Helpers defined here (not imported from another test file), so the tests run on every computer
 DATA = Path(__file__).resolve().parents[1] / "datasets" / "synthetic_patients"
 PATIENTS = ["patient_A_diabetes", "patient_B_kidney", "patient_C_liver"]
 
@@ -85,10 +86,31 @@ def test_full_evaluation_on_simulated_results(tmp_path):
             out = summaries(analysis, language, generate=FakeGemini(t["patient_summary"], t["doctor_summary"]),
                             cache_dir=tmp_path / "cache")
             (results / f"{name}_{language}.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
-    rows, human, created = evaluate(results, tmp_path / "out")
-    assert len(rows) == 9 and created and human is None
+    rows, human, created, ai = evaluate(results, tmp_path / "out")
+    assert len(rows) == 9 and created and human is None and ai is None
     assert all(r["shown"]["supported_percent"] == 100.0 and r["shown"]["required_cited_percent"] == 100.0 for r in rows)
     assert all(r["shown"]["facts_cited_percent"] == r["template"]["facts_cited_percent"] for r in rows)
     report = (tmp_path / "out" / "summary_evaluation.md").read_text(encoding="utf-8")
     assert "ROUGE / BERTScore:** not computed" in report and "Not filled in yet" in report
     assert (tmp_path / "out" / "review_pack.md").read_text(encoding="utf-8").count("```text") == 9
+
+
+def test_ai_review_is_reported_separately_and_detects_changed_summaries(tmp_path):
+    import csv as _csv
+    rows = [{"id": "A-patient-en", "text": "- The first sentence. [A-R01]\n- Second."},
+            {"id": "B-patient-en", "text": "- A new first sentence. [B-R01]"}]
+    path = tmp_path / "ai_review.csv"
+    with open(path, "w", newline="", encoding="utf-8-sig") as f:
+        w = _csv.DictWriter(f, fieldnames=["summary_id", "audience", "criterion_id", "criterion", "ai_score",
+                                           "ai_notes", "reviewed_first_sentence"])
+        w.writeheader()
+        w.writerow({"summary_id": "A-patient-en", "audience": "patient", "criterion_id": "P1", "criterion": "Correct",
+                    "ai_score": "0", "ai_notes": "wrong direction", "reviewed_first_sentence": "The first sentence."})
+        w.writerow({"summary_id": "A-patient-en", "audience": "patient", "criterion_id": "P4", "criterion": "Calm",
+                    "ai_score": "2", "ai_notes": "", "reviewed_first_sentence": "The first sentence."})
+        w.writerow({"summary_id": "B-patient-en", "audience": "patient", "criterion_id": "P1", "criterion": "Correct",
+                    "ai_score": "2", "ai_notes": "", "reviewed_first_sentence": "The OLD first sentence."})
+    ai = ai_review_results(path, rows)
+    assert "not a human" in ai["reviewer"]
+    assert ai["changed_since_review"] == ["B-patient-en"] and ai["scores"] == 2
+    assert ai["findings"] == [{"summary_id": "A-patient-en", "criterion_id": "P1", "score": 0, "note": "wrong direction"}]
