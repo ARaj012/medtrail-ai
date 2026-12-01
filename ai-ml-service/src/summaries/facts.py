@@ -53,16 +53,27 @@ def build_facts(analysis):
     profile, reports = analysis["profile"], analysis["reports"]
     labs = [r for r in reports if r["report_type"] == "lab report"]
 
-    # Profile and the source reports
+    # Profile and the source reports. Age or sex may be missing (a new patient who has not filled in
+    # the profile yet): say so instead of writing "None", and never invent a value.
+    age, sex = profile.get("age"), profile.get("sex")
+    who = analysis["patient_id"]
+    if age is not None and sex:
+        person = f"{who} is a {age}-year-old {sex}."
+    elif age is not None:
+        person = f"{who} is {age} years old; sex is not recorded."
+    elif sex:
+        person = f"{who} is {sex}; age is not recorded."
+    else:
+        person = f"Age and sex are not recorded for {who}."
     sheet.add("profile",
-              f"{analysis['patient_id']} is a {profile.get('age')}-year-old {profile.get('sex')}. "
-              f"The records contain {len(reports)} source reports ({len(labs)} lab reports) "
+              f"{person} The records contain {len(reports)} source reports ({len(labs)} lab reports) "
               f"dated {reports[0]['report_date']} to {reports[-1]['report_date']}.",
               [reports[0]["report_id"], reports[-1]["report_id"]],
-              [profile.get("age"), len(reports), len(labs)], section="overview")
+              [n for n in (age, len(reports), len(labs)) if n is not None], section="overview")
     for r in reports:
-        sheet.add("source_report", f"{r['report_id']}: {r['report_type']} dated {r['report_date']} "
-                  f"({r['description']}, {r['facility']}).", [r["report_id"]], section="sources",
+        details = ", ".join(x for x in (r.get("description"), r.get("facility")) if x)
+        sheet.add("source_report", f"{r['report_id']}: {r['report_type']} dated {r['report_date']}"
+                  f"{f' ({details})' if details else ''}.", [r["report_id"]], section="sources",
                   report_id=r["report_id"], date=r["report_date"], facility=r.get("facility"))
 
     # Documented history

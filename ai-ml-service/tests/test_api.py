@@ -196,3 +196,30 @@ def test_every_docs_example_works(client, path, key):
         body = dict(example["value"], **({"use_ai": False} if "history" in example["value"] else {}))
         r = client.post(path, json=body)
         assert r.status_code == (422 if name == "invalid" else 200), (path, name, r.text[:200])
+
+
+def test_service_key_required_when_configured(client, monkeypatch):
+    body = {"test_results": history("patient_B_kidney")["test_results"]}
+    monkeypatch.setenv("MEDTRAIL_SERVICE_KEY", "k" * 40)
+    assert client.post("/ml/trends", json=body).status_code == 401
+    assert client.post("/ml/trends", json=body, headers={"X-Service-Key": "wrong"}).status_code == 401
+    assert client.post("/ml/trends", json=body, headers={"X-Service-Key": "k" * 40}).status_code == 200
+    health = client.get("/health")
+    assert health.status_code == 200 and health.json()["service_key_required"] is True
+
+
+def test_summary_works_for_a_new_patient_with_an_empty_profile(client):
+    """A patient who has not filled in age/sex yet must still get summaries (found by the Postman run)."""
+    h = history()
+    rid = h["reports"][-1]["report_id"]
+    h["profile"] = {"age": None, "sex": None, "pregnant": False}
+    h["reports"] = [dict(r, description="", facility="") for r in h["reports"] if r["report_id"] == rid]
+    h["test_results"] = [t for t in h["test_results"] if t["report_id"] == rid]
+    for key in ("conditions", "medications", "allergies", "bp_readings"):
+        h[key] = []
+    for language in ("en", "hi"):
+        r = client.post("/ai/summary", json={"history": h, "language": language, "use_ai": False})
+        assert r.status_code == 200, r.text
+        body = r.json()
+        assert "None" not in body["doctor_summary"] and "None" not in body["patient_summary"]
+        assert "()" not in body["doctor_summary"] and "(, )" not in body["doctor_summary"]

@@ -18,6 +18,7 @@ Errors
     Gemini being unavailable is NOT an error: the template summary is returned (grounding_status says so).
 """
 import copy
+import hmac
 import json
 import logging
 import os
@@ -55,6 +56,22 @@ app = FastAPI(
 origins = os.getenv("MEDTRAIL_CORS_ORIGINS", "http://localhost:3000,http://localhost:5173,http://127.0.0.1:5500")
 app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in origins.split(",") if o.strip()],
                    allow_methods=["GET", "POST"], allow_headers=["*"])
+
+# Service key (agreed with Member 2): when MEDTRAIL_SERVICE_KEY is set (always on the deployed service),
+# every analysis endpoint needs the header X-Service-Key with that value. /health and /docs stay open.
+# When it is not set (local development, tests) the endpoints stay open; /health shows which mode is on.
+PROTECTED_PREFIXES = ("/ml/", "/ai/", "/analyze")
+
+
+@app.middleware("http")
+async def require_service_key(request: Request, call_next):
+    expected = os.getenv("MEDTRAIL_SERVICE_KEY", "")
+    if expected and request.method != "OPTIONS" and request.url.path.startswith(PROTECTED_PREFIXES):
+        given = request.headers.get("x-service-key", "")
+        if not hmac.compare_digest(given.encode(), expected.encode()):
+            return JSONResponse(status_code=401, content={
+                "error": "unauthorised", "message": "Missing or wrong X-Service-Key."})
+    return await call_next(request)
 
 
 # ----------------------------------------------------------------------------- examples for the /docs page
@@ -165,6 +182,7 @@ def health():
     models = {d: (ROOT / "models" / f"{d}_pipeline.joblib").exists() for d in MODEL_SPECS}
     return {"status": "ok", "models_available": models,
             "gemini_key_configured": bool(os.getenv("GEMINI_API_KEY")),
+            "service_key_required": bool(os.getenv("MEDTRAIL_SERVICE_KEY")),
             "gemini_model": ai_summaries.model_name()}
 
 

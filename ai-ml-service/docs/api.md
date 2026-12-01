@@ -19,6 +19,11 @@ uvicorn src.api.main:app --reload
 - Quick check from Python: `python -m src.api.demo_client patient_B_kidney en`
 - The Gemini key is read from `.env` (`GEMINI_API_KEY`). Without a key the service still works and returns the
   template summaries.
+- **Service key:** when `MEDTRAIL_SERVICE_KEY` is set (always on the deployed service), `/ml/*`, `/ai/*` and
+  `/analyze` need the header `X-Service-Key` with that value, else **401**. `/health` and `/docs` stay open;
+  `/health` shows `service_key_required`. Only the backend's Edge Functions hold the key.
+- Docker: `docker build -t medtrail-ml:dev .` then
+  `docker run -d --env-file .env -p 8000:7860 medtrail-ml:dev` (also used on Hugging Face Spaces).
 
 ## 2. Endpoints
 
