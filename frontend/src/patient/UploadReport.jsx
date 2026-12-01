@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { call, supabase, ApiError } from "../api.js";
-import { ErrorBox, Spinner } from "../ui.jsx";
+import { ErrorBox, RangeBadge, rangeStatus, Spinner } from "../ui.jsx";
 
 const TYPES = ["application/pdf", "image/jpeg", "image/png"];
 const MAX_MB = 10;
@@ -124,6 +124,16 @@ export default function UploadReport({ onDone }) {
         <p className="ok" role="status">
           {savedCount} result(s) from report {reportId} are saved.
         </p>
+        <div className="note">
+          <strong>What happens next</strong>
+          <ol>
+            <li>Open the <strong>Dashboard</strong> and press <strong>Analyse</strong>.</li>
+            <li>You get, at once: values outside the printed range, how each test changed across your reports, and
+              screening estimates (where enough data exists).</li>
+            <li>A summary in simple words (English or हिन्दी) follows; every sentence names the report it comes from.</li>
+          </ol>
+          <p className="small muted">The more reports you add over time, the more useful the trends become.</p>
+        </div>
         <div className="row">
           <button type="button" onClick={onDone}>
             Go to dashboard
@@ -135,9 +145,28 @@ export default function UploadReport({ onDone }) {
 
   if (stage === "confirm" || stage === "saving") {
     const reviewCount = rows.filter((r) => r.needs_review && !r.edited).length;
+    const outside = rows
+      .map((r) => ({ name: r.test_name, s: rangeStatus(r.value, r.ref_low, r.ref_high) }))
+      .filter((x) => x.s === "low" || x.s === "high");
     return (
       <section className="card" aria-labelledby="confirm-title">
         <h1 id="confirm-title">Check your values</h1>
+        <p className="small muted">
+          Step 2 of 3: <strong>check</strong> the numbers below against your paper → <strong>Confirm and save</strong> →
+          then open the Dashboard and press <strong>Analyse</strong> for trends and a simple summary.
+        </p>
+        {rows.length > 0 && (
+          <p role="status">
+            <strong>{rows.length}</strong> test result(s) found.{" "}
+            {outside.length === 0
+              ? "All are within the range printed on your report."
+              : <>
+                  <strong>{outside.length}</strong> outside the printed range:{" "}
+                  {outside.map((x) => `${x.name} (${x.s})`).join(", ")}.
+                </>}{" "}
+            <span className="small muted">This compares numbers only; it is not a diagnosis.</span>
+          </p>
+        )}
         <p>
           Compare every row with your paper report and correct anything that is wrong. Rows marked{" "}
           <span className="badge warn">Please check</span> were hard to read. Report <strong>{reportId}</strong>
@@ -179,7 +208,8 @@ export default function UploadReport({ onDone }) {
                 <th scope="col">Range low</th>
                 <th scope="col">Range high</th>
                 <th scope="col">Date</th>
-                <th scope="col">Status</th>
+                <th scope="col">vs printed range</th>
+                <th scope="col">Reading</th>
                 <th scope="col">
                   <span className="sr-only">Remove</span>
                 </th>
@@ -206,6 +236,9 @@ export default function UploadReport({ onDone }) {
                   </td>
                   <td>
                     <input aria-label={`Row ${i + 1} date`} type="date" value={r.test_date} onChange={edit(i, "test_date")} />
+                  </td>
+                  <td>
+                    <RangeBadge value={r.value} low={r.ref_low} high={r.ref_high} />
                   </td>
                   <td>
                     {r.needs_review ? (

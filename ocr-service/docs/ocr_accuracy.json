@@ -12,7 +12,7 @@
       "reports": 13,
       "leaks": 0,
       "silent": 0,
-      "seconds": 1.1784133579985792
+      "seconds": 0.415239787002065
     },
     "scan": {
       "tests": 171,
@@ -26,7 +26,7 @@
       "reports": 13,
       "leaks": 0,
       "silent": 0,
-      "seconds": 18.1070465720004
+      "seconds": 14.837702476001141
     },
     "photo": {
       "tests": 171,
@@ -40,7 +40,7 @@
       "reports": 13,
       "leaks": 0,
       "silent": 1,
-      "seconds": 12.491900899003667
+      "seconds": 11.345067529997323
     },
     "blurry": {
       "tests": 171,
@@ -54,7 +54,7 @@
       "reports": 13,
       "leaks": 0,
       "silent": 4,
-      "seconds": 13.987560677003785
+      "seconds": 11.611190526007704
     }
   },
   "errors": {

@@ -49,7 +49,7 @@ check(`photo: found ${rows.length}/${photoRep.tests.length} tests`, rows.length 
 console.log(`      (photo: ${wrongUnflagged.length} wrong value(s) not highlighted)`);
 
 // 4. Duplicate check on the patient's own confirmed results
-r = await fn("check-duplicates", patient.token, { planned_tests: ["Glycated Haemoglobin", "BUN", "Vitamin D"] });
+r = await fn("check-duplicates", patient.token, { planned_tests: ["Glycated Haemoglobin", "BUN", "Serum Amylase"] });
 const [hba1c, bun, vitd] = r.body?.results ?? [];
 check("check-duplicates works for the patient (200)", r.status === 200, JSON.stringify(r.body).slice(0, 300));
 check("HbA1c found from the confirmed report", hba1c?.standard_name === "HbA1c" && hba1c?.latest_result?.report_id === report_id, JSON.stringify(hba1c));

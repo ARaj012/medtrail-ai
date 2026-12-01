@@ -74,7 +74,7 @@ def test_whole_report_no_personal_details():
     lines = [Line(t) for t in [
         "City Diagnostics Laboratory", "Patient Name: Synthetic Patient A   Phone: 90000 00000",
         "Mr. Demo Person  UHID 1234567890", "Report Date: 20/10/2026", "Referred By: Dr. Demo",
-        "Hb 11.2 g/dL 12.0 - 15.5", "HGB 11.0 g/dL 12.0 - 15.5", "Vitamin B12 450 pg/mL 200 - 900",
+        "Hb 11.2 g/dL 12.0 - 15.5", "HGB 11.0 g/dL 12.0 - 15.5", "Serum Amylase 80 U/L 30 - 110",
     ]]
     out = parse_lines(lines)
     text = str(out).lower()
@@ -82,7 +82,7 @@ def test_whole_report_no_personal_details():
         assert secret not in text
     assert [r["test_name"] for r in out["test_results"]] == ["Hemoglobin"]       # duplicate dropped
     assert any("more than once" in w for w in out["warnings"])
-    assert out["unmatched_lines"] == ["Vitamin B12 450 pg/mL 200 - 900"]
+    assert out["unmatched_lines"] == ["Serum Amylase 80 U/L 30 - 110"]
     assert out["report_date"] == "2026-10-20"
 
 
@@ -99,6 +99,24 @@ def test_birth_date_on_the_line_after_its_label_is_never_the_report_date():
 
 def test_sentences_are_not_returned_as_unmatched_lines():
     lines = [Line("over the past 48 hours prior to admission"), Line("Seen by Rahul Mehta on ward 3 bed 12"),
-             Line("Type 2 Diabetes Mellitus (ICD-10: E11.9)"), Line("Vitamin D 18.2 ng/mL 30 - 100"),
-             Line("Ferritin 25 30-400")]
-    assert parse_lines(lines)["unmatched_lines"] == ["Vitamin D 18.2 ng/mL 30 - 100", "Ferritin 25 30-400"]
+             Line("Type 2 Diabetes Mellitus (ICD-10: E11.9)"), Line("Serum Amylase 80 U/L 30 - 110"),
+             Line("Lipase 25 13-60")]
+    assert parse_lines(lines)["unmatched_lines"] == ["Serum Amylase 80 U/L 30 - 110", "Lipase 25 13-60"]
+
+
+def test_cbc_report_with_unit_after_the_range():
+    """Layout of the GNU Health sample report: Test | Result | Normal range | Units."""
+    lines = [Line(t) for t in [
+        "GNU Solidario Hospital", "Name Ana Betz Patient ID PAC001", "Date 2011-08-25 08:32 Age 25y Sex Female",
+        "Hemoglobin 12 11.0 - 16.0 g/dL", "RBC 3.3 3.5-5.50 10^6/uL", "MCH 28 27-31 pg", "MCHC 33 32.0-36.0 g/dL",
+        "LYM% 30 20-45 %", "LYM# 2 1.5-4.0 10^3/uL", "PLT 256 150-450 10^3/uL", "ESR 2 Up to 15 mm/hr",
+        "BAS% i) 0-2 %"]]
+    out = parse_lines(lines)
+    got = {r["test_name"]: (r["value"], r["unit"], r["ref_low"], r["ref_high"]) for r in out["test_results"]}
+    assert got == {
+        "Hemoglobin": (12.0, "g/dL", 11.0, 16.0), "RBC": (3.3, "10^6/uL", 3.5, 5.5), "MCH": (28.0, "pg", 27.0, 31.0),
+        "MCHC": (33.0, "g/dL", 32.0, 36.0), "Lymphocytes %": (30.0, "%", 20.0, 45.0),
+        "Lymphocytes Absolute": (2.0, "10^3/uL", 1.5, 4.0), "Platelets": (256.0, "10^3/uL", 150.0, 450.0),
+        "ESR": (2.0, "mm/hr", None, 15.0)}
+    assert any("Basophils %: the result could not be read" in w for w in out["warnings"])
+    assert "ana" not in str(out).lower() and out["report_date"] == "2011-08-25"

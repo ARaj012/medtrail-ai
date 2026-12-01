@@ -6,10 +6,10 @@ Test set: 13 synthetic lab reports of synthetic patients A, B, C (Synthea-based,
 
 | Quality | Reports | Tests | Name found | Value correct | Unit correct | Range correct | Wrong value NOT flagged | Wrong tests | Needs review | Report date | Privacy leaks | Avg s/report |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| digital | 13 | 171 | 100.0% | 100.0% | 100.0% | 100.0% | 0 | 0 | 1 | 100.0% | 0 | 0.09 |
-| scan | 13 | 171 | 100.0% | 98.8% | 95.9% | 93.0% | 0 | 0 | 27 | 92.3% | 0 | 1.39 |
-| photo | 13 | 171 | 100.0% | 94.2% | 88.9% | 90.6% | 1 | 0 | 46 | 84.6% | 0 | 0.96 |
-| blurry | 13 | 171 | 96.5% | 85.4% | 85.4% | 84.8% | 4 | 0 | 57 | 84.6% | 0 | 1.08 |
+| digital | 13 | 171 | 100.0% | 100.0% | 100.0% | 100.0% | 0 | 0 | 1 | 100.0% | 0 | 0.03 |
+| scan | 13 | 171 | 100.0% | 98.8% | 95.9% | 93.0% | 0 | 0 | 27 | 92.3% | 0 | 1.14 |
+| photo | 13 | 171 | 100.0% | 94.2% | 88.9% | 90.6% | 1 | 0 | 46 | 84.6% | 0 | 0.87 |
+| blurry | 13 | 171 | 96.5% | 85.4% | 85.4% | 84.8% | 4 | 0 | 57 | 84.6% | 0 | 0.89 |
 
 Limitations: synthetic reports use one clean layout and font; real reports vary much more, so these numbers are an upper bound, not a promise for real-world photos.
 

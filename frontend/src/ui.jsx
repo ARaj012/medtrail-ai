@@ -136,6 +136,28 @@ export function rangeText(low, high) {
   return `${low} – ${high}`;
 }
 
+/** Low / Normal / High against the range PRINTED on the report (a plain comparison, not a diagnosis).
+ *  Works with the editable strings of the confirm screen ("" means no range). */
+export function rangeStatus(value, low, high) {
+  const num = (x) => (x === null || x === undefined || String(x).trim() === "" ? null : Number(x));
+  const v = num(value), lo = num(low), hi = num(high);
+  if (v === null || Number.isNaN(v) || (lo === null && hi === null)) return null;
+  if (lo !== null && v < lo) return "low";
+  if (hi !== null && v > hi) return "high";
+  return "normal";
+}
+
+export function RangeBadge({ value, low, high }) {
+  const s = rangeStatus(value, low, high);
+  if (!s) return <span className="badge neutral" title="No range printed on the report">no range</span>;
+  const label = { low: "Low", normal: "Normal", high: "High" }[s];
+  return (
+    <span className={`badge ${s === "normal" ? "okb" : "bad"}`} title="Compared with the range printed on your report">
+      {label}
+    </span>
+  );
+}
+
 export function outOfRange(r) {
   const v = Number(r.value);
   if (r.ref_low != null && v < Number(r.ref_low)) return "low";

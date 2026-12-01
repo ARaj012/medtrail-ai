@@ -47,14 +47,15 @@ def test_rule_with_source_gives_true_or_false():
 
 
 def test_unknown_and_never_done():
-    out = run(["Vitamin D", "Serum Creatinine"])
+    out = run(["Serum Amylase", "Serum Creatinine"])
     assert out["results"][0]["standard_name"] is None and "not a recognised" in out["results"][0]["message"]
     assert out["results"][1]["latest_result"] is None and "No earlier" in out["results"][1]["message"]
 
 
 def test_shipped_rules_file_invents_nothing():
     rules = load_rules()
-    assert len(rules) == 25
+    from app.standard_tests import ALL_UNITS
+    assert set(rules) == set(ALL_UNITS)
     for name, rule in rules.items():
         # until a doctor fills a row WITH a source, no validity period may exist
         if rule["validity_days"] is not None:

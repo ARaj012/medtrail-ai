@@ -42,7 +42,7 @@ docker push anupamraj012/medtrail-ocr:1.2
 .venv\Scripts\python deploy\render_deploy.py release ocr 1.2
 ```
 
-Versions: OCR **1.2** (never returns a date of birth printed on the line after its label; unrecognised lines
+Versions: OCR **1.3** (reads 39 more common tests, e.g. the full blood count, thyroid, vitamins; units printed after the range; image no longer contains any test data). OCR 1.2 (never returns a date of birth printed on the line after its label; unrecognised lines
 only if they look like test rows; found with the Kaggle privacy test). OCR 1.1: OCR work in a worker thread so
 Render's 5-second health check keeps passing during a 55-second photo job; 1.0 was restarted mid-job, HTTP 502. ML **1.1** (summaries no longer crash for a new
 patient without age/sex; found by the Postman run).

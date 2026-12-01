@@ -91,3 +91,39 @@ def test_dipstick():
     assert dipstick_value("Urine Albumin", "++") == 2.0
     assert dipstick_value("Urine Albumin", "Trace") is None   # no agreed number: not guessed
     assert dipstick_value("Glucose", "++") is None
+
+
+@pytest.mark.parametrize("raw, expected", [
+    ("RBC", "RBC"), ("Total RBC Count", "RBC"), ("HCT", "Hematocrit"), ("PCV", "Hematocrit"),
+    ("MCV", "MCV"), ("MCH", "MCH"), ("MCHC", "MCHC"), ("RDW-CV", "RDW-CV"), ("RDW-SD", "RDW-SD"),
+    ("WBC", "WBC"), ("Total Leucocyte Count", "WBC"), ("NEU%", "Neutrophils %"), ("Neutrophils", "Neutrophils %"),
+    ("LYM%", "Lymphocytes %"), ("LYM#", "Lymphocytes Absolute"), ("GRA#", "Granulocytes Absolute"),
+    ("Absolute Neutrophil Count", "Neutrophils Absolute"), ("PLT", "Platelets"), ("Platelet Count", "Platelets"),
+    ("ESR", "ESR"), ("PPBS", "Postprandial Blood Sugar"), ("Glucose PP", "Postprandial Blood Sugar"),
+    ("TSH", "TSH"), ("Free T4", "Free T4"), ("T4", "Total T4"), ("Vitamin D3", "Vitamin D"),
+    ("Vitamin B12", "Vitamin B12"), ("Serum Uric Acid", "Uric Acid"), ("Indirect Bilirubin", "Indirect Bilirubin"),
+    ("GGT", "GGT"), ("Serum Globulin", "Globulin"), ("VLDL Cholesterol", "VLDL Cholesterol"),
+])
+def test_extra_tests(raw, expected):
+    assert match_test_name(raw)[0] == expected
+
+
+@pytest.mark.parametrize("raw, must_not_be", [
+    ("MCHC", "MCH"), ("MCH", "MCHC"), ("RBC", "WBC"), ("WBC", "RBC"), ("LYM#", "Lymphocytes %"),
+    ("LYM%", "Lymphocytes Absolute"), ("RDW-SD", "RDW-CV"), ("Free T3", "Total T3"), ("TIBC", "Iron"),
+    ("Mean Platelet Volume", "Platelets"), ("Globulin", "Albumin"), ("Indirect Bilirubin", "Direct Bilirubin"),
+    ("Unconjugated Bilirubin", "Direct Bilirubin"), ("Glucose PP", "Glucose"), ("MCH", "Hemoglobin"),
+])
+def test_extra_look_alikes(raw, must_not_be):
+    assert match_test_name(raw)[0] != must_not_be
+
+
+@pytest.mark.parametrize("raw_unit, test, unit, warns", [
+    ("10^3/uL", "WBC", "10^3/uL", False), ("10% 3/uL", "WBC", "10^3/uL", False),
+    ("10* 3/uL", "Platelets", "10^3/uL", False), ("10% 6fuL", "RBC", "10^6/uL", False),
+    ("thou/uL", "Platelets", "10^3/uL", False), ("lakh/cumm", "Platelets", "lakh/cumm", True),
+    ("fl", "MCV", "fL", False), ("mm/1st hr", "ESR", "mm/hr", False), ("mIU/L", "TSH", "uIU/mL", False),
+])
+def test_extra_units(raw_unit, test, unit, warns):
+    got, warning = normalise_unit(raw_unit, test)
+    assert got == unit and (warning is not None) == warns

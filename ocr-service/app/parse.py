@@ -91,6 +91,13 @@ def parse_test_line(line: Line, test_date: str | None, lab_name: str | None) -> 
             return None, ([f"{name}: value is a limit ('{' '.join(tokens[i:i+2])}'), not a number; enter it by hand."]
                           if name else [])
     else:
+        # A known test whose result could not be read (e.g. "BAS% i) 0-2 %": the 0 was misread).
+        # Say so, instead of dropping the row silently. Never guessed.
+        if re.search(r"\d", line.text) and len(tokens) <= 10:
+            for n in range(1, min(4, len(tokens)) + 1):
+                name, _ = match_test_name(" ".join(tokens[:n]))
+                if name:
+                    return None, [f"{name}: the result could not be read; please enter it by hand."]
         return None, []
 
     raw_name = " ".join(tokens[:value_idx]).strip(" :-")
@@ -130,18 +137,27 @@ def parse_test_line(line: Line, test_date: str | None, lab_name: str | None) -> 
         unit_tokens.append(t)
         j += 1
     range_text = " ".join(rest[j:])
-    unit, unit_warning = normalise_unit(" ".join(unit_tokens) or None, standard)
 
     ref_low = ref_high = None
+    range_end = 0
     if m := _RANGE_RE.search(range_text):
         ref_low, ref_high = _num(m.group(1)), _num(m.group(2))
+        range_end = m.end()
         if ref_low > ref_high:
             ref_low = ref_high = None
             warnings.append(f"{standard}: reference range could not be read.")
     elif m := _UPPER_RE.search(range_text):
         ref_high = _num(m.group(1))
+        range_end = m.end()
     elif m := _LOWER_RE.search(range_text):
         ref_low = _num(m.group(1))
+        range_end = m.end()
+
+    # Many reports print the unit AFTER the range ("Hemoglobin 12 11.0 - 16.0 g/dL").
+    if not unit_tokens and range_end:
+        after = [t for t in range_text[range_end:].split() if t.lower() not in _FLAGS and t not in "-–)"]
+        unit_tokens = after[:3]
+    unit, unit_warning = normalise_unit(" ".join(unit_tokens) or None, standard)
 
     value_conf = line.word_confidence(value_idx)
     confidence = round(min(name_conf, line.confidence, value_conf), 2)

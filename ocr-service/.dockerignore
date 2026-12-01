@@ -3,4 +3,7 @@
 __pycache__
 .pytest_cache
 *.pyc
-test-data/generated/
+# The running service needs only app/ and rules/. Test data (synthetic reports, the downloaded Kaggle
+# dataset) must never be packed into the public image.
+test-data/
+docs/

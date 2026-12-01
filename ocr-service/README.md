@@ -76,7 +76,8 @@ invented. A doctor must fill in `validity_days`, `source` and `reviewed_by` (kno
    (divide by a median-blurred background), Otsu threshold, deskew (≤ 15°) → **Tesseract** (LSTM, `--psm 6`).
    This clean-up was chosen by experiment (see the accuracy report).
 4. **Line parsing**: name → value → unit → H/L flag → reference range (`a - b`, `< b`, `> a`).
-5. **Name normalisation** (`app/normalise.py`): exact aliases (Hb, HGB, Haemoglobin → Hemoglobin; ALT → SGPT;
+5. **Name normalisation** (`app/normalise.py`): 25 tests the ML models use plus 39 common extra tests
+   (full blood count, thyroid, vitamins, minerals, more liver/lipid tests; `app/standard_tests.py`). exact aliases (Hb, HGB, Haemoglobin → Hemoglobin; ALT → SGPT;
    AST → SGOT; …), then RapidFuzz (score ≥ 85) for OCR typos. **Guard rules** keep look-alikes apart:
    Blood Urea ≠ Blood Urea Nitrogen, Albumin ≠ Urine Albumin, Total ≠ Direct Bilirubin, HbA1c ≠ Hemoglobin.
 6. Units: notation tidied only (mg/dl → mg/dL, IU/L → U/L, mEq/L → mmol/L for Na/K, gm% → g/dL for Hb).
