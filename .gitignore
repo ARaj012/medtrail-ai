@@ -13,6 +13,13 @@ __pycache__/
 # Large raw data that is downloaded, not committed (in any folder)
 **/datasets/synthetic_patients/raw/
 
+# Synthetic OCR test reports: rebuilt by `python -m tools.make_synthetic_reports`
+ocr-service/test-data/generated/
+
+# Supabase CLI local state
+backend/supabase/.temp/
+backend/supabase/.branches/
+
 # JavaScript (frontend / backend)
 node_modules/
 dist/
@@ -24,3 +31,11 @@ build/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Kaggle "Noisy Medical Document Images (OCR)" (CC BY-SA 4.0, synthetic) - downloaded, not committed
+ocr-service/test-data/kaggle_noisy/
+
+# Never commit stray key notes or downloaded report files from the project root
+/render api*
+/*api*key*.txt
+/R-*.pdf
