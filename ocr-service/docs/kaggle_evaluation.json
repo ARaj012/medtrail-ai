@@ -1,0 +1,33 @@
+{
+  "stats": {
+    "bill": {
+      "documents": 25,
+      "crashes": 0,
+      "leaks": 0,
+      "docs_with_results": 0,
+      "results": 0,
+      "price_as_value": 0,
+      "unflagged_price_as_value": 0,
+      "flagged_results": 0,
+      "seconds": 24.410870175001037
+    },
+    "discharge_summary": {
+      "documents": 25,
+      "crashes": 0,
+      "leaks": 0,
+      "docs_with_results": 0,
+      "results": 0,
+      "price_as_value": 0,
+      "unflagged_price_as_value": 0,
+      "flagged_results": 0,
+      "seconds": 35.72710134800582
+    }
+  },
+  "examples": {
+    "leaks": [],
+    "price_as_value": [],
+    "bill_results": [],
+    "discharge_results": [],
+    "crashes": []
+  }
+}

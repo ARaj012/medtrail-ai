@@ -1,0 +1,13 @@
+fastapi==0.115.6
+uvicorn==0.34.0
+python-multipart==0.0.20
+pdfplumber==0.11.5
+rapidfuzz==3.11.0
+opencv-python-headless==4.10.0.84
+pytesseract==0.3.13
+numpy==2.2.1
+pillow==11.1.0
+# tests and synthetic test data
+pytest==8.3.4
+httpx==0.28.1
+reportlab==4.2.5
