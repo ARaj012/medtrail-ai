@@ -5,7 +5,9 @@ import RecordsView from "../shared/RecordsView.jsx";
 import AnalysisView, { SummaryText } from "../shared/AnalysisView.jsx";
 
 /** Analysis in two steps: analyze-record (fast, shown at once) then summarize-record (slow). */
-function AnalysisPanel({ latest }) {
+function AnalysisPanel({ latest, newestReport }) {
+  const [analyzeError, setAnalyzeError] = useState(null);
+  const [analysedAt, setAnalysedAt] = useState(latest?.created_at ?? null);
   const [language, setLanguage] = useState(latest?.language ?? "en");
   const [summaryId, setSummaryId] = useState(latest?.id ?? null);
   const [analysis, setAnalysis] = useState(latest?.analysis ?? null);
@@ -35,22 +37,29 @@ function AnalysisPanel({ latest }) {
 
   async function analyze() {
     setError(null);
-    setSummary(null);
+    setAnalyzeError(null);
+    const before = status;
     setStatus("analyzing");
+    let a;
     try {
-      const a = await call("analyze-record", { language });
-      setAnalysis(a.analysis);
-      setSourceIds(a.source_report_ids ?? []);
-      setSummaryId(a.summary_id);
-      setSummaryLang(language);
-      await summarize(a.summary_id);
+      a = await call("analyze-record", { language });
     } catch (err) {
-      setError(err);
-      setStatus(analysis ? "failed" : "none");
+      // step 1 failed: keep what was shown before and offer "Try again" for the analysis itself
+      setAnalyzeError(err);
+      setStatus(before === "analyzing" ? "none" : before);
+      return;
     }
+    setSummary(null);
+    setAnalysis(a.analysis);
+    setSourceIds(a.source_report_ids ?? []);
+    setSummaryId(a.summary_id);
+    setSummaryLang(language);
+    setAnalysedAt(new Date().toISOString());
+    await summarize(a.summary_id);
   }
 
   const busy = status === "analyzing" || status === "writing";
+  const stale = analysedAt && newestReport && newestReport > analysedAt;
 
   return (
     <section className="card" aria-labelledby="an-title">
@@ -67,15 +76,35 @@ function AnalysisPanel({ latest }) {
           {analysis ? "Analyse again" : "Analyse my records"}
         </button>
       </div>
+      {analysedAt && status !== "analyzing" && (
+        <p className="small muted">
+          Analysis from {new Date(analysedAt).toLocaleString()}.
+          {stale && <strong className="warn-text"> You added records since then: press “Analyse again”.</strong>}
+        </p>
+      )}
       {status === "analyzing" && <Spinner label="Calculating risk estimates…" />}
-      {error && status !== "failed" && <ErrorBox error={error} />}
+      <ErrorBox error={analyzeError} onRetry={analyze} />
 
       {analysis && <AnalysisView analysis={analysis} sourceIds={sourceIds} />}
 
       {status === "writing" && <Spinner label="Your summary is being written (this can take up to 2 minutes)…" />}
-      {(status === "failed" || status === "pending") && summaryId && (
+      {status === "failed" && summaryId && (
         <div className="warnbox" role="alert">
-          <p>{status === "failed" ? (error?.message ?? "The summary could not be written.") : "The summary has not been written yet."}</p>
+          <p>
+            <strong>The summary could not be written.</strong> Your risk estimates above are saved. Trying again is
+            usually quick.
+          </p>
+          <ErrorBox error={error} onRetry={() => summarize(summaryId)} />
+          {!error && (
+            <button type="button" onClick={() => summarize(summaryId)}>
+              Try again
+            </button>
+          )}
+        </div>
+      )}
+      {status === "pending" && summaryId && (
+        <div className="warnbox" role="status">
+          <p>The summary for this analysis has not been written yet (the page may have been closed while it was being written).</p>
           <button type="button" onClick={() => summarize(summaryId)}>
             Try again
           </button>
@@ -118,6 +147,16 @@ export default function Dashboard({ goTo }) {
   if (!records) return error ? <ErrorBox error={error} onRetry={load} /> : <Spinner label="Loading your records…" />;
 
   const empty = records.reports.length === 0;
+  const p = records.profile ?? {};
+  const missing = [
+    ["age", "age"],
+    ["sex", "sex"],
+    ["height_cm", "height"],
+    ["weight_kg", "weight"],
+    ["systolic_bp", "blood pressure"],
+  ]
+    .filter(([k]) => p[k] == null)
+    .map(([, label]) => label);
   return (
     <>
       <h1>My records</h1>
@@ -134,7 +173,20 @@ export default function Dashboard({ goTo }) {
           </div>
         </section>
       )}
-      {!empty && <AnalysisPanel latest={records.latest_summary} />}
+      {missing.length > 0 && (
+        <p className="note">
+          Your profile is missing: {missing.join(", ")}. Some risk estimates need these.{" "}
+          <button type="button" className="linklike" onClick={() => goTo("profile")}>
+            Complete my profile
+          </button>
+        </p>
+      )}
+      {!empty && (
+        <AnalysisPanel
+          latest={records.latest_summary}
+          newestReport={records.reports.reduce((m, r) => (r.created_at > m ? r.created_at : m), "")}
+        />
+      )}
       <RecordsView records={records} />
       {userId && (
         <p className="small muted">

@@ -22,12 +22,14 @@ const ACTIONS = {
 };
 const WHO = { you: "You", doctor: "Doctor", nominee: "Emergency contact", system: "MedTrail" };
 const PAGE = 50;
+const OWN_VIEWS = new Set(["view_records", "view_file", "check_duplicates"]);
 
 export default function AuditLog() {
   const [entries, setEntries] = useState(null);
   const [more, setMore] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
+  const [showOwn, setShowOwn] = useState(false);
 
   const load = useCallback(async (before) => {
     setError(null);
@@ -53,6 +55,9 @@ export default function AuditLog() {
     <section className="card" aria-labelledby="log-title">
       <h1 id="log-title">Access log</h1>
       <p className="muted">Every time someone opens your record, and every change to who may see it.</p>
+      <label className="inline">
+        <input type="checkbox" checked={showOwn} onChange={(e) => setShowOwn(e.target.checked)} /> Show my own views
+      </label>
       {!entries ? (
         error ? null : <Spinner label="Loading…" />
       ) : entries.length === 0 ? (
@@ -68,7 +73,7 @@ export default function AuditLog() {
               </tr>
             </thead>
             <tbody>
-              {entries.map((e) => (
+              {entries.filter((e) => showOwn || !(e.actor_role === "you" && OWN_VIEWS.has(e.action))).map((e) => (
                 <tr key={e.id} className={e.detail?.break_glass ? "review" : ""}>
                   <td>{when(e.at)}</td>
                   <td>

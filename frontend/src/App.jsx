@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { configMissing, supabase } from "./api.js";
 import Login from "./Login.jsx";
-import PatientApp from "./patient/PatientApp.jsx";
-import DoctorApp from "./doctor/DoctorApp.jsx";
+
+// Loaded only after login, so the login page stays small and fast.
+const PatientApp = lazy(() => import("./patient/PatientApp.jsx"));
+const DoctorApp = lazy(() => import("./doctor/DoctorApp.jsx"));
 
 export default function App() {
   const [session, setSession] = useState(undefined); // undefined = still loading
@@ -57,10 +59,8 @@ export default function App() {
           <p role="status">Loading…</p>
         ) : !session ? (
           <Login />
-        ) : role === "doctor" ? (
-          <DoctorApp />
         ) : (
-          <PatientApp />
+          <Suspense fallback={<p role="status">Loading…</p>}>{role === "doctor" ? <DoctorApp /> : <PatientApp />}</Suspense>
         )}
       </main>
       <footer className="container footer small">

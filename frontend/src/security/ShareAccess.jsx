@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from "react";
-import QRCode from "qrcode";
 import { call } from "../api.js";
 import { ErrorBox, Spinner } from "../ui.jsx";
 
@@ -48,6 +47,7 @@ export default function ShareAccess() {
     setBusy(true);
     try {
       const data = await call("create-consent-qr", {});
+      const { default: QRCode } = await import("qrcode"); // loaded only when a QR is made
       const image = await QRCode.toDataURL(data.token, { width: 260, margin: 2, errorCorrectionLevel: "M" });
       setQr({ ...data, image });
       load();

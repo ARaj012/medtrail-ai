@@ -32,7 +32,11 @@ export default function DuplicateCheck({ patientId }) {
 
   return (
     <section className="card" aria-labelledby="dup-title">
-      <h2 id="dup-title">Planned tests: were they done recently?</h2>
+      {patientId ? (
+        <h2 id="dup-title">Planned tests: were they done recently?</h2>
+      ) : (
+        <h1 id="dup-title">Planned tests: were they done recently?</h1>
+      )}
       <p className="muted small">MedTrail never decides a test is unnecessary. It only shows when each test was last done.</p>
       <form onSubmit={check}>
         <label htmlFor={`planned-${patientId ?? "me"}`}>Planned tests (separate with commas or new lines)</label>
@@ -82,14 +86,22 @@ export default function DuplicateCheck({ patientId }) {
                       <td>{r.days_since ?? "—"}</td>
                       <td>
                         {r.still_valid === true ? (
-                          <span className="badge warn">recent</span>
+                          <span className="badge warn">still valid</span>
                         ) : r.still_valid === false ? (
                           <span className="badge okb">due</span>
                         ) : (
-                          "—"
+                          <span className="small muted">no reviewed rule</span>
                         )}
                       </td>
-                      <td className="small">{r.message}</td>
+                      <td className="small">
+                        {r.message}
+                        {r.rule_source && (
+                          <div className="muted">
+                            Rule: {r.validity_days != null ? `valid ${r.validity_days} days, ` : ""}
+                            {r.rule_source}
+                          </div>
+                        )}
+                      </td>
                     </tr>
                   );
                 })}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { getReportLink } from "./api.js";
+import { getReportLink, supabase } from "./api.js";
 import { FRIENDLY } from "./security/friendly.js";
 
 export const DISCLAIMER = "Screening estimates, not diagnoses. The doctor decides.";
@@ -29,10 +29,16 @@ export function ErrorBox({ error, onRetry }) {
           {error.status ? ` (HTTP ${error.status})` : ""}
         </p>
       )}
-      {onRetry && (
-        <button type="button" onClick={onRetry}>
-          Try again
+      {error.status === 401 ? (
+        <button type="button" onClick={() => supabase.auth.signOut()}>
+          Log in again
         </button>
+      ) : (
+        onRetry && (
+          <button type="button" onClick={onRetry}>
+            Try again
+          </button>
+        )
       )}
     </div>
   );

@@ -2,33 +2,41 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { call } from "../api.js";
 import { ErrorBox } from "../ui.jsx";
 import { when } from "./ShareAccess.jsx";
+import { cameraAvailable, decodeFile, decodeFrom } from "./qrScan.js";
 
-const canScan = typeof window !== "undefined" && "BarcodeDetector" in window && !!navigator.mediaDevices?.getUserMedia;
+const CAMERA_ERRORS = {
+  NotAllowedError: "Camera permission was refused. Allow the camera in the browser, or use “Scan from a photo”.",
+  NotFoundError: "No camera was found on this device. Use “Scan from a photo” or type the code.",
+  NotReadableError: "The camera is busy in another app. Close it and try again.",
+};
 
-/** Camera QR scanner (browsers with BarcodeDetector, e.g. Chrome on Android). Otherwise paste the text code. */
+/** Live camera QR scanner: jsQR reads a frame every 250 ms (works in every modern browser over https/localhost). */
 function Scanner({ onCode, onClose }) {
   const video = useRef(null);
   const [err, setErr] = useState("");
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     let stream;
     let timer;
     let stopped = false;
     (async () => {
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-        if (stopped) return;
-        video.current.srcObject = stream;
-        await video.current.play();
-        const detector = new window.BarcodeDetector({ formats: ["qr_code"] });
-        timer = setInterval(async () => {
-          const codes = await detector.detect(video.current).catch(() => []);
-          if (codes[0]?.rawValue) {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+        if (stopped) return stream.getTracks().forEach((t) => t.stop());
+        const v = video.current;
+        v.srcObject = stream;
+        await v.play();
+        setReady(true);
+        timer = setInterval(() => {
+          if (v.readyState < 2) return;
+          const text = decodeFrom(v, v.videoWidth, v.videoHeight);
+          if (text) {
             clearInterval(timer);
-            onCode(codes[0].rawValue);
+            onCode(text);
           }
-        }, 400);
-      } catch {
-        setErr("The camera could not be opened. Type the code instead.");
+        }, 250);
+      } catch (e) {
+        setErr(CAMERA_ERRORS[e?.name] ?? "The camera could not be opened. Use “Scan from a photo” or type the code.");
       }
     })();
     return () => {
@@ -40,7 +48,16 @@ function Scanner({ onCode, onClose }) {
   return (
     <div className="scanner">
       <video ref={video} muted playsInline aria-label="Camera view for scanning the QR code" />
-      {err && <p className="inline-error">{err}</p>}
+      {ready && !err && (
+        <p className="small muted" role="status">
+          Point the camera at the patient's QR code…
+        </p>
+      )}
+      {err && (
+        <p className="inline-error" role="alert">
+          {err}
+        </p>
+      )}
       <button type="button" className="secondary" onClick={onClose}>
         Close camera
       </button>
@@ -130,11 +147,35 @@ export default function DoctorConsent({ onOpen, currentPatient }) {
         {scanning ? (
           <Scanner onCode={onCode} onClose={() => setScanning(false)} />
         ) : (
-          canScan && (
-            <button type="button" onClick={() => setScanning(true)} disabled={busy}>
-              Scan with camera
-            </button>
-          )
+          <div className="row">
+            {cameraAvailable() && (
+              <button type="button" onClick={() => setScanning(true)} disabled={busy}>
+                Scan with camera
+              </button>
+            )}
+            <input
+              id="qr-photo"
+              className="sr-only"
+              type="file"
+              accept="image/*"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (!file) return;
+                setError(null);
+                try {
+                  const text = await decodeFile(file);
+                  if (text) redeem(text);
+                  else setError({ message: "No QR code was found in that photo. Take it closer and straight on, or type the code." });
+                } catch {
+                  setError({ message: "That file could not be read as an image." });
+                }
+              }}
+            />
+            <label className="button-like" htmlFor="qr-photo">
+              Scan from a photo
+            </label>
+          </div>
         )}
         <form
           className="row"

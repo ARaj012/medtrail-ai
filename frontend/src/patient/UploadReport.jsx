@@ -93,6 +93,8 @@ export default function UploadReport({ onDone }) {
 
   async function confirm() {
     setError(null);
+    const unchecked = rows.filter((r) => r.needs_review && !r.edited).map((r) => r.test_name);
+    if (unchecked.length && !window.confirm(`${unchecked.length} row(s) are still marked “Please check” (${unchecked.join(", ")}). Save anyway?`)) return;
     setStage("saving");
     try {
       const data = await call("confirm-values", {
@@ -142,6 +144,12 @@ export default function UploadReport({ onDone }) {
           {extracted?.lab_name ? ` · ${extracted.lab_name}` : ""}
           {extracted?.report_date ? ` · ${extracted.report_date}` : ""}
         </p>
+        {extracted?.method && extracted.source !== "mock" && (
+          <p className="small muted">
+            Read by: {{ pdf_text: "copying the text of a digital PDF (exact)", pdf_ocr: "OCR of a scanned PDF", image_ocr: "OCR of a photo" }[extracted.method] ?? extracted.method}.
+            {extracted.method !== "pdf_text" && " Photos and scans can be misread: check every number."}
+          </p>
+        )}
         {extracted?.source === "mock" && (
           <p className="note">Test mode: the backend returned fixed synthetic values (mock OCR), not values read from your file.</p>
         )}
@@ -201,7 +209,21 @@ export default function UploadReport({ onDone }) {
                   </td>
                   <td>
                     {r.needs_review ? (
-                      <span className="badge warn">{r.edited ? "Edited" : "Please check"}</span>
+                      r.edited ? (
+                        <span className="badge okb">Checked</span>
+                      ) : (
+                        <>
+                          <span className="badge warn">Please check</span>
+                          <button
+                            type="button"
+                            className="secondary small-btn check-btn"
+                            aria-label={`Row ${i + 1} ${r.test_name}: the value matches my paper`}
+                            onClick={() => setRows(rows.map((x, j) => (j === i ? { ...x, edited: true } : x)))}
+                          >
+                            ✓ It's correct
+                          </button>
+                        </>
+                      )
                     ) : (
                       <span className="badge okb">OK</span>
                     )}
@@ -268,7 +290,9 @@ export default function UploadReport({ onDone }) {
         </div>
       </form>
       {stage === "uploading" && <Spinner label="Uploading…" />}
-      {stage === "reading" && <Spinner label="Reading your report (this can take up to a minute)…" />}
+      {stage === "reading" && (
+        <Spinner label={file?.type === "application/pdf" ? "Reading your report…" : "Reading the photo (this can take about a minute)…"} />
+      )}
       <ErrorBox error={error} onRetry={stage === "readfail" ? retryRead : undefined} />
     </section>
   );

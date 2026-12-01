@@ -25,6 +25,16 @@ export default function RecordsView({ records }) {
               <dd>{profile?.[k] ?? <span className="muted">not given</span>}</dd>
             </div>
           ))}
+          {profile?.height_cm && profile?.weight_kg && (
+            <div>
+              <dt>BMI (calculated)</dt>
+              <dd>{(profile.weight_kg / (profile.height_cm / 100) ** 2).toFixed(1)}</dd>
+            </div>
+          )}
+          <div>
+            <dt>Emergency access</dt>
+            <dd>{profile?.emergency_profile_on ? "On" : "Off"}</dd>
+          </div>
           {profile?.sex === "female" && (
             <div>
               <dt>Pregnant</dt>
