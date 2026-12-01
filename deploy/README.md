@@ -42,8 +42,9 @@ docker push anupamraj012/medtrail-ocr:1.2
 .venv\Scripts\python deploy\render_deploy.py release ocr 1.2
 ```
 
-Versions: OCR **1.1** (OCR work in a worker thread so Render's 5-second health check keeps passing during a
-55-second photo job; 1.0 was restarted mid-job, HTTP 502). ML **1.1** (summaries no longer crash for a new
+Versions: OCR **1.2** (never returns a date of birth printed on the line after its label; unrecognised lines
+only if they look like test rows; found with the Kaggle privacy test). OCR 1.1: OCR work in a worker thread so
+Render's 5-second health check keeps passing during a 55-second photo job; 1.0 was restarted mid-job, HTTP 502. ML **1.1** (summaries no longer crash for a new
 patient without age/sex; found by the Postman run).
 
 `.venv\Scripts\python deploy\render_deploy.py status` shows the URLs and deploy state.

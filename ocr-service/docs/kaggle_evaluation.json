@@ -1,7 +1,7 @@
 {
   "stats": {
     "bill": {
-      "documents": 25,
+      "documents": 500,
       "crashes": 0,
       "leaks": 0,
       "docs_with_results": 0,
@@ -9,10 +9,10 @@
       "price_as_value": 0,
       "unflagged_price_as_value": 0,
       "flagged_results": 0,
-      "seconds": 24.410870175001037
+      "seconds": 488.53783410998403
     },
     "discharge_summary": {
-      "documents": 25,
+      "documents": 500,
       "crashes": 0,
       "leaks": 0,
       "docs_with_results": 0,
@@ -20,7 +20,7 @@
       "price_as_value": 0,
       "unflagged_price_as_value": 0,
       "flagged_results": 0,
-      "seconds": 35.72710134800582
+      "seconds": 885.0493751699978
     }
   },
   "examples": {
