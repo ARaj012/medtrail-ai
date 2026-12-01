@@ -1,0 +1,138 @@
+import { useState } from "react";
+import { getReportLink } from "./api.js";
+import { FRIENDLY } from "./security/friendly.js";
+
+export const DISCLAIMER = "Screening estimates, not diagnoses. The doctor decides.";
+
+export function Disclaimer() {
+  return (
+    <p className="disclaimer" role="note">
+      <strong>⚠ {DISCLAIMER}</strong>
+    </p>
+  );
+}
+
+/** Shows the backend's error message. */
+export function ErrorBox({ error, onRetry }) {
+  if (!error) return null;
+  return (
+    <div className="error" role="alert">
+      {error.code && FRIENDLY[error.code] && (
+        <p>
+          <strong>{FRIENDLY[error.code]}</strong>
+        </p>
+      )}
+      <p>{error.message || String(error)}</p>
+      {error.code && (
+        <p className="small">
+          Code: {error.code}
+          {error.status ? ` (HTTP ${error.status})` : ""}
+        </p>
+      )}
+      {onRetry && (
+        <button type="button" onClick={onRetry}>
+          Try again
+        </button>
+      )}
+    </div>
+  );
+}
+
+/**
+ * A report id that opens the original file. Click 1 asks the backend for a 5-minute signed link
+ * (get-report-file); a normal "Open file" link then appears, so no pop-up blocker gets in the way.
+ */
+export function ReportLink({ id }) {
+  const [err, setErr] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [link, setLink] = useState(null);
+  return (
+    <span className="report-link">
+      <button
+        type="button"
+        className="linklike"
+        aria-label={`Get the file of report ${id}`}
+        title="Get a link to the original report (works for 5 minutes)"
+        disabled={busy}
+        onClick={async () => {
+          setErr(null);
+          setBusy(true);
+          try {
+            const data = await getReportLink(id);
+            setLink(data.signed_url);
+            setTimeout(() => setLink(null), (data.expires_in ?? 300) * 1000 - 5000);
+          } catch (e) {
+            setErr(e);
+          } finally {
+            setBusy(false);
+          }
+        }}
+      >
+        {id}
+      </button>
+      {link && (
+        <>
+          {" "}
+          <a className="open-file" href={link} target="_blank" rel="noopener noreferrer" aria-label={`Open file of report ${id} (new tab)`}>
+            Open file ↗
+          </a>
+        </>
+      )}
+      {err && (
+        <span className="inline-error" role="alert">
+          {" "}
+          ({err.message})
+        </span>
+      )}
+    </span>
+  );
+}
+
+export function ReportLinks({ ids }) {
+  if (!ids?.length) return null;
+  const unique = [...new Set(ids.filter(Boolean).map(String))];
+  return (
+    <span className="sources">
+      Sources:{" "}
+      {unique.map((id, i) => (
+        <span key={id}>
+          {i > 0 && ", "}
+          {/^R-[0-9a-f]{12}$/.test(id) ? <ReportLink id={id} /> : id === "profile" ? "your profile" : id}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Shows text with "[R-xxxx]" references turned into report links. */
+export function TextWithSources({ text }) {
+  if (!text) return null;
+  const parts = text.split(/(R-[0-9a-f]{12})/g);
+  return (
+    <>
+      {parts.map((p, i) => (/^R-[0-9a-f]{12}$/.test(p) ? <ReportLink key={i} id={p} /> : <span key={i}>{p}</span>))}
+    </>
+  );
+}
+
+export function Spinner({ label }) {
+  return (
+    <p className="busy" role="status" aria-live="polite">
+      <span className="spinner" aria-hidden="true" /> {label}
+    </p>
+  );
+}
+
+export function rangeText(low, high) {
+  if (low == null && high == null) return "—";
+  if (low == null) return `< ${high}`;
+  if (high == null) return `> ${low}`;
+  return `${low} – ${high}`;
+}
+
+export function outOfRange(r) {
+  const v = Number(r.value);
+  if (r.ref_low != null && v < Number(r.ref_low)) return "low";
+  if (r.ref_high != null && v > Number(r.ref_high)) return "high";
+  return null;
+}
