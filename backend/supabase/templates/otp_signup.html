@@ -1,0 +1,13 @@
+<!-- MedTrail: first login (new account). Sent for supabase.auth.signInWithOtp() when the email is new. -->
+<div style="font-family: Arial, sans-serif; max-width: 480px; margin: auto; color: #1f2937;">
+  <h2 style="color: #0f766e;">Welcome to MedTrail</h2>
+  <p>Your one-time login code is:</p>
+  <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px; margin: 16px 0;">{{ .Token }}</p>
+  <p>Enter it on the MedTrail website. It expires in 10 minutes and works only once.</p>
+  <p>आपका MedTrail लॉगिन कोड ऊपर दिया गया है। यह 10 मिनट में समाप्त हो जाएगा।</p>
+  <hr style="border: none; border-top: 1px solid #e5e7eb;">
+  <p style="font-size: 12px; color: #6b7280;">
+    MedTrail staff will never ask you for this code. If you did not try to sign in, ignore this email.
+    MedTrail is a college project: never upload real medical records.
+  </p>
+</div>

@@ -1,0 +1,836 @@
+{
+  "info": {
+    "name": "MedTrail API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "MedTrail backend (Supabase Edge Functions) and Python services. Synthetic data only. Run folders 1 -> 4 in order; each request saves what the next one needs. See README.md in this folder."
+  },
+  "item": [
+    {
+      "name": "1. Login (email OTP)",
+      "item": [
+        {
+          "name": "Request login code",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{anon_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{supabase_url}}/auth/v1/otp",
+            "description": "Sends a 6-digit code to {{email}}. Website: supabase.auth.signInWithOtp({ email }). For a doctor add \"data\": {\"role\": \"doctor\", \"registration_number\": \"...\"}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"create_user\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Local runs make a fresh synthetic address; online, put YOUR email in the 'email' variable.",
+                  "if (!pm.environment.get('email') || pm.environment.get('email').startsWith('syn-')) {",
+                  "  pm.environment.set('email', `syn-postman-${Date.now()}@example.test`);",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "LOCAL ONLY: read the code from Mailpit",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{mailpit_url}}/api/v1/search?query=to:\"{{email}}\"",
+            "description": "Local only. Online, read the code in your inbox and put it in the 'otp_code' variable."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const list = pm.response.json();",
+                  "pm.test('an email arrived', () => pm.expect(list.messages.length).to.be.above(0));",
+                  "pm.sendRequest(pm.environment.get('mailpit_url') + '/api/v1/message/' + list.messages[0].ID, (err, res) => {",
+                  "  const code = (res.json().HTML.match(/>\\s*(\\d{6})\\s*</) || [])[1];",
+                  "  pm.test('6-digit code found', () => pm.expect(code).to.match(/^\\d{6}$/));",
+                  "  pm.environment.set('otp_code', code);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify code -> session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{anon_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{supabase_url}}/auth/v1/verify",
+            "description": "Website: supabase.auth.verifyOtp({ email, token, type: 'email' }). Saves access_token.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"email\",\n  \"email\": \"{{email}}\",\n  \"token\": \"{{otp_code}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const s = pm.response.json();",
+                  "pm.environment.set('access_token', s.access_token);",
+                  "pm.environment.set('user_id', s.user.id);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Upload pipeline",
+      "item": [
+        {
+          "name": "create-upload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{anon_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{supabase_url}}/functions/v1/create-upload",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content_type\": \"application/pdf\",\n  \"facility\": \"City Diagnostics\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "['report_id','file_path','upload_token'].forEach(k => pm.environment.set(k, b[k]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Upload the file (signed upload)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{anon_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/pdf"
+              }
+            ],
+            "url": "{{supabase_url}}/storage/v1/object/upload/sign/reports/{{file_path}}?token={{upload_token}}",
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": "sample-synthetic-report.pdf"
+              }
+            },
+            "description": "Website: supabase.storage.from('reports').uploadToSignedUrl(file_path, upload_token, file). In Postman, pick sample-synthetic-report.pdf if the file is not found."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "process-report (OCR)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{anon_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{supabase_url}}/functions/v1/process-report",
+            "description": "Rows with needs_review=true must be highlighted on the confirm screen.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"report_id\": \"{{report_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test('values extracted', () => pm.expect(b.test_results.length).to.be.above(0));",
+                  "pm.environment.set('extracted_results', JSON.stringify(b.test_results));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "confirm-values",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{anon_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{supabase_url}}/functions/v1/confirm-values",
+            "description": "Sends the (possibly corrected) values; report_id/patient_id per row are ignored.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"report_id\": \"{{report_id}}\",\n  \"test_results\": {{extracted_results}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('saved', () => pm.expect(pm.response.json().status).to.eql('confirmed'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "get-report-file (5-minute link)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{anon_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{supabase_url}}/functions/v1/get-report-file",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"report_id\": \"{{report_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('expires in 300 s', () => pm.expect(pm.response.json().expires_in).to.eql(300));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Analysis and summaries",
+      "item": [
+        {
+          "name": "update-profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{anon_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{supabase_url}}/functions/v1/update-profile",
+            "description": "Send {} to only read the profile. null clears a field.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"age\": 51,\n  \"sex\": \"male\",\n  \"height_cm\": 173.1,\n  \"weight_kg\": 101.4,\n  \"systolic_bp\": 145,\n  \"diastolic_bp\": 101,\n  \"bp_date\": \"2026-10-20\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('saved', () => pm.expect(pm.response.json().profile.age).to.eql(51));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "add-visit-record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{anon_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{supabase_url}}/functions/v1/add-visit-record",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"report_date\": \"2026-10-20\",\n  \"facility\": \"City Clinic\",\n  \"description\": \"Follow-up visit\",\n  \"conditions\": [\n    {\n      \"name\": \"Type 2 diabetes\",\n      \"onset_date\": \"2020-05-01\",\n      \"end_date\": null,\n      \"status\": \"active\"\n    }\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Metformin 500 mg\",\n      \"start_date\": \"2020-05-01\",\n      \"stop_date\": null,\n      \"status\": \"ongoing\"\n    }\n  ],\n  \"allergies\": [],\n  \"bp_readings\": [\n    {\n      \"systolic\": 138,\n      \"diastolic\": 88,\n      \"date\": \"2026-10-20\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "check-duplicates",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{anon_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{supabase_url}}/functions/v1/check-duplicates",
+            "description": "Doctors also send patient_id; they need the patient's consent (Member 3).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"planned_tests\": [\n    \"HbA1c\",\n    \"Serum Creatinine\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('doctor decides', () => pm.expect(pm.response.json().note).to.eql('The doctor decides whether to reuse a result.'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "analyze-record (fast)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{anon_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{supabase_url}}/functions/v1/analyze-record",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"language\": \"en\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.environment.set('summary_id', pm.response.json().summary_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "summarize-record (Gemini, up to ~2 min)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{anon_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{supabase_url}}/functions/v1/summarize-record",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"summary_id\": {{summary_id}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('done', () => pm.expect(pm.response.json().summary_status).to.eql('done'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "get-records (dashboard)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{anon_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{supabase_url}}/functions/v1/get-records",
+            "description": "Doctors send {\"patient_id\": \"...\"} and need consent (Member 3).",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('has the summary', () => pm.expect(pm.response.json().latest_summary.summary_status).to.eql('done'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Locked doors (must fail)",
+      "item": [
+        {
+          "name": "No login -> 401",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{anon_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{supabase_url}}/functions/v1/create-upload",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content_type\": \"application/pdf\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Direct table read -> empty (RLS)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{anon_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{supabase_url}}/rest/v1/test_results?select=*",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('RLS returns nothing', () => pm.expect(pm.response.json()).to.eql([]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ML without service key -> 401",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{ml_url}}/ml/trends",
+            "description": "Only meaningful when the ML service has MEDTRAIL_SERVICE_KEY set (always online).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"test_results\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Python services (backend only, need service_key)",
+      "item": [
+        {
+          "name": "OCR health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{ocr_url}}/health",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ML health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{ml_url}}/health",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OCR /duplicates/check",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Service-Key",
+                "value": "{{service_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{ocr_url}}/duplicates/check",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"planned_tests\": [\n    \"HbA1c\"\n  ],\n  \"check_date\": \"2026-11-30\",\n  \"test_results\": [\n    {\n      \"report_id\": \"R101\",\n      \"patient_id\": \"P001\",\n      \"test_name\": \"HbA1c\",\n      \"value\": 6.8,\n      \"unit\": \"%\",\n      \"ref_low\": 4.0,\n      \"ref_high\": 5.6,\n      \"test_date\": \"2026-11-09\",\n      \"lab_name\": \"City Diagnostics\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ML /ml/trends",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Service-Key",
+                "value": "{{service_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{ml_url}}/ml/trends",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"test_results\": [\n    {\n      \"report_id\": \"R1\",\n      \"test_name\": \"HbA1c\",\n      \"value\": 6.5,\n      \"unit\": \"%\",\n      \"ref_low\": 4.0,\n      \"ref_high\": 5.6,\n      \"test_date\": \"2026-03-01\"\n    },\n    {\n      \"report_id\": \"R2\",\n      \"test_name\": \"HbA1c\",\n      \"value\": 6.8,\n      \"unit\": \"%\",\n      \"ref_low\": 4.0,\n      \"ref_high\": 5.6,\n      \"test_date\": \"2026-11-09\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
