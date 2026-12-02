@@ -58,7 +58,7 @@ export default function NomineePanel() {
 
   return (
     <section className="card" aria-labelledby="nom-title">
-      <h1 id="nom-title">Emergency contact</h1>
+      <h2 id="nom-title">Confirm you are a contact</h2>
       <p className="muted">
         If a patient added your email as their emergency contact, confirm it here once. When a doctor asks for
         emergency access, the request appears below and you can approve or deny it.

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { call } from "../api.js";
-import { ErrorBox, Spinner } from "../ui.jsx";
+import { ErrorBox } from "../ui.jsx";
+import { Skeleton, useToast } from "../shell.jsx";
+import DemoDataButton from "./DemoDataButton.jsx";
 
 const NUMBER_FIELDS = ["age", "height_cm", "weight_kg", "systolic_bp", "diastolic_bp"];
 const GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
@@ -13,7 +15,8 @@ function toForm(p) {
   return f;
 }
 
-export default function ProfileForm() {
+export default function ProfileForm({ onDemoLoaded }) {
+  const toast = useToast();
   const [form, setForm] = useState(null);
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -53,6 +56,7 @@ export default function ProfileForm() {
       const data = await call("update-profile", body);
       setForm(toForm(data.profile));
       setSaved(true);
+      toast("Profile saved.");
     } catch (e) {
       setError(e);
     } finally {
@@ -60,11 +64,12 @@ export default function ProfileForm() {
     }
   }
 
-  if (!form) return error ? <ErrorBox error={error} onRetry={load} /> : <Spinner label="Loading your profile…" />;
+  if (!form) return error ? <ErrorBox error={error} onRetry={load} /> : <Skeleton label="Loading your profile…" lines={5} />;
 
   return (
+    <>
     <section className="card" aria-labelledby="profile-title">
-      <h1 id="profile-title">My health profile</h1>
+      <h2 id="profile-title">Your details</h2>
       <p className="muted">
         Age, sex, height, weight and blood pressure are needed for the risk estimates. We never store your name,
         phone number or address.
@@ -133,5 +138,14 @@ export default function ProfileForm() {
       </form>
       <ErrorBox error={error} />
     </section>
+    <section className="card" aria-labelledby="demo-title">
+      <h2 id="demo-title">Demo</h2>
+      <p className="muted">
+        Want to see MedTrail with a longer history? This works only while your account has no reports yet. Afterwards the
+        dashboard analyses the demo history straight away.
+      </p>
+      <DemoDataButton onLoaded={onDemoLoaded} secondary />
+    </section>
+    </>
   );
 }

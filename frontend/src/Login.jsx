@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { HeartPulse } from "lucide-react";
 import { supabase } from "./api.js";
 import { ErrorBox } from "./ui.jsx";
 
@@ -50,8 +51,14 @@ export default function Login() {
 
   return (
     <section className="card narrow" aria-labelledby="login-title">
-      <h1 id="login-title">Log in or sign up</h1>
-      <p className="muted">No password: we email you a 6-digit code. Use synthetic test data only.</p>
+      <div className="login-hero">
+        <span className="empty-icon" aria-hidden="true">
+          <HeartPulse size={30} />
+        </span>
+        <h1 id="login-title">Log in or sign up</h1>
+        <p>Your lab reports, trends and risk checks in one place. No password: we email you a 6-digit code.</p>
+        <p className="small">Use synthetic test data only.</p>
+      </div>
 
       {step === "email" ? (
         <form onSubmit={sendCode}>

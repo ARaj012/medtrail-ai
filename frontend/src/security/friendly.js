@@ -8,6 +8,8 @@ export const FRIENDLY = {
   no_records: "There is nothing to analyse yet: upload and confirm a report or add a visit first.",
   already_confirmed: "These values were already confirmed and saved.",
   file_missing: "The file for this report is missing.",
+  already_has_records: "Demo data can only be added to an empty account. This account already has reports, so nothing was changed.",
+  demo_disabled: "Demo data is switched off on this server, so nothing was changed.",
   // Member 3 (security) codes
   no_consent: "No consent yet: the patient must share their record with you (QR code, valid 24 hours) before you can see it.",
   not_verified: "Your doctor account is not verified yet. An administrator must verify your registration number first.",

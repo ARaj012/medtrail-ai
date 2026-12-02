@@ -1,12 +1,13 @@
-import { Disclaimer, ReportLinks, TextWithSources, rangeText } from "../ui.jsx";
+import { Activity, BellRing, ShieldCheck, Gauge } from "lucide-react";
+import { Disclaimer, GroupTag, ReportLinks, TestName, TextWithSources, rangeText } from "../ui.jsx";
 
 // Shows Member 5's analysis (analyze-record → `analysis`): ML risk estimates with SHAP reasons,
 // trends over time, WHO rule-based screening and data notes. Display rules (ai-ml-service/docs/api.md §7):
 // always the disclaimer; needs_more_data → its message; already_documented → the diagnosis, not the estimate;
-// source report ids → links that open the file.
+// source report ids → links that open the file. Nothing medical is written here: only what the backend returns.
 
 /** Finds every report_id inside a nested object (inputs_used, readings_used, …). */
-function collectIds(obj, out = new Set()) {
+export function collectIds(obj, out = new Set()) {
   if (!obj || typeof obj !== "object") return out;
   if (Array.isArray(obj)) {
     obj.forEach((x) => collectIds(x, out));
@@ -20,7 +21,13 @@ function collectIds(obj, out = new Set()) {
   return out;
 }
 
-const LEVEL_CLASS = { Low: "okb", Moderate: "warn", High: "bad" };
+export const LEVEL_CLASS = { Low: "okb", Moderate: "warn", High: "bad" };
+const SEVERITY_ORDER = { high: 0, moderate: 1, low: 2 };
+
+/** Trend alerts, most severe first. */
+export function sortAlerts(alerts = []) {
+  return [...alerts].sort((a, b) => (SEVERITY_ORDER[a.severity] ?? 3) - (SEVERITY_ORDER[b.severity] ?? 3));
+}
 
 /** SHAP contributions as small bars: which inputs raised or lowered this estimate. */
 function Contributions({ explanation }) {
@@ -60,11 +67,13 @@ function RiskCard({ name, risk }) {
   if (risk.already_documented?.length) {
     return (
       <li className="risk documented">
-        <h4>{label}</h4>
+        <div className="risk-head">
+          <h4>{label}</h4>
+          <span className="badge info">Already diagnosed</span>
+        </div>
         <p>
-          <span className="badge neutral">Already diagnosed</span>{" "}
-          {risk.already_documented.map((d) => d.name).join(", ")} is already a documented diagnosis, so the estimate of
-          undiagnosed risk is not shown.
+          <strong>{risk.already_documented.map((d) => d.name).join(", ")}</strong> is already a documented diagnosis, so the
+          estimate of undiagnosed risk is not shown.
         </p>
         {risk.documented_note && <p className="small muted">{risk.documented_note}</p>}
         <ReportLinks ids={[...collectIds(risk.already_documented)]} />
@@ -74,10 +83,11 @@ function RiskCard({ name, risk }) {
   if (risk.status === "needs_more_data") {
     return (
       <li className="risk">
-        <h4>{label}</h4>
-        <p>
-          <span className="badge neutral">Needs more data</span> {risk.message}
-        </p>
+        <div className="risk-head">
+          <h4>{label}</h4>
+          <span className="badge neutral">Needs more data</span>
+        </div>
+        <p>{risk.message}</p>
         {risk.missing?.length > 0 && <p className="small muted">Missing: {[].concat(risk.missing).join(", ")}</p>}
       </li>
     );
@@ -85,25 +95,37 @@ function RiskCard({ name, risk }) {
   if (risk.status !== "ok") {
     return (
       <li className="risk">
-        <h4>{label}</h4>
-        <p>
-          <span className="badge neutral">Not available</span> {risk.message ?? "No estimate right now."}
-        </p>
+        <div className="risk-head">
+          <h4>{label}</h4>
+          <span className="badge neutral">Not available</span>
+        </div>
+        <p>{risk.message ?? "No estimate right now."}</p>
       </li>
     );
   }
   const pct = Math.round(risk.probability * 100);
   return (
     <li className="risk">
-      <h4>{label}</h4>
-      <p>
-        <span className={`badge ${LEVEL_CLASS[risk.risk_level] ?? "neutral"}`}>{risk.risk_level} risk</span>{" "}
-        <span className="small">estimated probability {pct}%</span>
-      </p>
+      <div className="risk-head">
+        <h4>{label}</h4>
+        <span className={`badge ${LEVEL_CLASS[risk.risk_level] ?? "neutral"}`}>{risk.risk_level} risk</span>
+      </div>
+      <div className="risk-pct">
+        {pct}%{" "}
+        <span className="small muted" style={{ fontWeight: 500, letterSpacing: 0 }}>
+          estimated probability
+        </span>
+      </div>
       <div className="meter" role="img" aria-label={`Estimated probability ${pct} percent (Low below 30, High from 60)`}>
         <span style={{ width: `${pct}%` }} className={LEVEL_CLASS[risk.risk_level] ?? ""} />
         <i style={{ left: "30%" }} />
         <i style={{ left: "60%" }} />
+      </div>
+      <div className="meter-scale" aria-hidden="true">
+        <span style={{ left: 0 }}>0</span>
+        <span style={{ left: "30%" }}>30</span>
+        <span style={{ left: "60%" }}>60</span>
+        <span style={{ left: "100%" }}>100%</span>
       </div>
       {risk.explanation?.summary && <p className="small">Why: {risk.explanation.summary}</p>}
       <Contributions explanation={risk.explanation} />
@@ -165,7 +187,7 @@ function TrendTable({ tests }) {
             return (
               <tr key={t.test_name}>
                 <td>
-                  {t.test_name}
+                  <TestName name={t.test_name} />{" "}
                   {t.alert && <span className={`badge ${t.severity === "high" ? "bad" : "warn"}`}>alert</span>}
                 </td>
                 <td>
@@ -194,12 +216,13 @@ function TrendTable({ tests }) {
 
 const SCREEN_LABEL = { high_blood_pressure: "Blood pressure", anaemia: "Anaemia" };
 const SCREEN_CLASS = { flag: "bad", raised_once: "warn", normal: "okb" };
+const SEV_CLASS = { high: "bad", moderate: "warn" };
 
 /** Risk estimates, trend alerts and screening from analyze-record's `analysis`. */
 export default function AnalysisView({ analysis, sourceIds }) {
   if (!analysis) return null;
   const risks = Object.entries(analysis.risks ?? {});
-  const alerts = analysis.trends?.alerts ?? [];
+  const alerts = sortAlerts(analysis.trends?.alerts ?? []);
   const allTests = analysis.trends?.all_tests ?? [];
   const screening = analysis.screening ?? {};
   return (
@@ -207,7 +230,9 @@ export default function AnalysisView({ analysis, sourceIds }) {
       <Disclaimer />
       {analysis.notice && <p className="small muted">{analysis.notice}</p>}
 
-      <h3>Risk estimates (ML)</h3>
+      <h3 className="section-title">
+        <Gauge size={18} aria-hidden="true" /> Risk estimates
+      </h3>
       {risks.length === 0 ? (
         <p className="muted">No risk estimates.</p>
       ) : (
@@ -219,33 +244,35 @@ export default function AnalysisView({ analysis, sourceIds }) {
       )}
       <p className="small muted">Low below 30%, Moderate 30–60%, High from 60%. Models are trained on small public datasets.</p>
 
-      <h3>Changes over time</h3>
+      <h3 className="section-title">
+        <BellRing size={18} aria-hidden="true" /> Changes over time {alerts.length > 0 && <span className="badge warn">{alerts.length}</span>}
+      </h3>
       {alerts.length === 0 ? (
         <p className="muted">No worrying changes found.</p>
       ) : (
-        <ul className="alerts">
+        <ul className="alert-list">
           {alerts.map((a, i) => (
-            <li key={i}>
-              {a.severity && <span className={`badge ${a.severity === "high" ? "bad" : a.severity === "moderate" ? "warn" : "neutral"}`}>{a.severity}</span>}{" "}
-              <strong>{a.test_name}</strong>: <TextWithSources text={a.explanation} /> <ReportLinks ids={a.source_report_ids} />
+            <li key={i} className={`sev-${a.severity ?? "low"}`}>
+              {a.severity && <span className={`badge ${SEV_CLASS[a.severity] ?? "neutral"}`}>{a.severity}</span>}{" "}
+              <strong>{a.test_name}</strong> <GroupTag test={a.test_name} />: <TextWithSources text={a.explanation} /> <ReportLinks ids={a.source_report_ids} />
             </li>
           ))}
         </ul>
       )}
       {allTests.length > 0 && (
         <details>
-          <summary>
-            All {allTests.length} tests over time{analysis.trends?.tests_analysed != null ? "" : ""}
-          </summary>
+          <summary className="small">All {allTests.length} tests: direction and range</summary>
           <TrendTable tests={allTests} />
           {analysis.trends?.disclaimer && <p className="small muted">{analysis.trends.disclaimer}</p>}
         </details>
       )}
 
-      <h3>Screening checks (WHO rules)</h3>
-      <ul className="alerts">
+      <h3 className="section-title">
+        <ShieldCheck size={18} aria-hidden="true" /> Screening checks (WHO rules)
+      </h3>
+      <ul className="alert-list">
         {Object.entries(screening).map(([k, s]) => (
-          <li key={k}>
+          <li key={k} className={s.status === "flag" ? "sev-high" : s.status === "raised_once" ? "sev-moderate" : "sev-low"}>
             <strong>{SCREEN_LABEL[k] ?? k}</strong>:{" "}
             <span className={`badge ${SCREEN_CLASS[s.status] ?? "neutral"}`}>{String(s.status).replace(/_/g, " ")}</span> {s.reason}{" "}
             <ReportLinks ids={[...collectIds(s)]} />
@@ -256,8 +283,10 @@ export default function AnalysisView({ analysis, sourceIds }) {
       {Object.values(screening)[0]?.disclaimer && <p className="small muted">{Object.values(screening)[0].disclaimer}</p>}
 
       {analysis.data_notes?.length > 0 && (
-        <details open>
-          <summary>Notes about the data</summary>
+        <details>
+          <summary className="small section-title" style={{ display: "list-item" }}>
+            <Activity size={14} aria-hidden="true" /> Notes about the data ({analysis.data_notes.length})
+          </summary>
           <ul className="small">
             {analysis.data_notes.map((n, i) => (
               <li key={i}>{typeof n === "string" ? n : JSON.stringify(n)}</li>

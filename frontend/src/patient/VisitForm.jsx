@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { call } from "../api.js";
+import { Info } from "lucide-react";
 import { ErrorBox } from "../ui.jsx";
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -12,15 +13,16 @@ const EMPTY = {
 };
 
 /** A list of small rows the patient can add to and remove from. */
-function ItemList({ title, kind, items, setItems, fields }) {
+function ItemList({ title, kind, items, setItems, fields, help }) {
   const update = (i, k, v) => setItems(items.map((it, j) => (j === i ? { ...it, [k]: v } : it)));
   return (
     <fieldset className="items">
       <legend>{title}</legend>
+      {help}
       {items.length === 0 && <p className="small muted">None added.</p>}
       {items.map((it, i) => (
         <div className="item-row" key={i}>
-          {fields.map(([k, label, type, options]) => (
+          {fields.map(([k, label, type, options, placeholder]) => (
             <div key={k}>
               <label htmlFor={`${kind}-${i}-${k}`}>{label}</label>
               {options ? (
@@ -34,6 +36,7 @@ function ItemList({ title, kind, items, setItems, fields }) {
                   id={`${kind}-${i}-${k}`}
                   type={type}
                   max={type === "date" ? today() : undefined}
+                  placeholder={placeholder}
                   value={it[k]}
                   onChange={(e) => update(i, k, e.target.value)}
                 />
@@ -91,7 +94,7 @@ export default function VisitForm({ onDone }) {
     const s = result.saved ?? {};
     return (
       <section className="card">
-        <h1>Visit saved ✓</h1>
+        <h2>Visit saved ✓</h2>
         <p className="ok" role="status">
           Saved as {result.report_id}: {s.conditions ?? 0} condition(s), {s.medications ?? 0} medicine(s), {s.allergies ?? 0} allergy(ies),{" "}
           {s.bp_readings ?? 0} BP reading(s).
@@ -105,7 +108,7 @@ export default function VisitForm({ onDone }) {
 
   return (
     <section className="card" aria-labelledby="visit-title">
-      <h1 id="visit-title">Add a doctor's visit</h1>
+      <h2 id="visit-title">Visit details</h2>
       <p className="muted">
         Type in what a prescription or discharge summary says. Dates must be real dates; nothing is guessed. Do not type
         names or phone numbers.
@@ -130,8 +133,23 @@ export default function VisitForm({ onDone }) {
           kind="conditions"
           items={conditions}
           setItems={setConditions}
+          help={
+            <div className="callout small">
+              <Info size={16} aria-hidden="true" />
+              <div>
+                <p>
+                  You can record <strong>any illness</strong> the doctor wrote down, for example: Typhoid fever, Malaria,
+                  Dengue, Viral fever, Type 2 diabetes.
+                </p>
+                <p style={{ marginTop: "0.3rem" }}>
+                  When an illness is cured, give it an <strong>“Until” date</strong> and the status{" "}
+                  <strong>resolved</strong>. Long-term illnesses stay <strong>active</strong>.
+                </p>
+              </div>
+            </div>
+          }
           fields={[
-            ["name", "Name", "text"],
+            ["name", "Name", "text", null, "e.g. Typhoid fever"],
             ["onset_date", "Since", "date"],
             ["end_date", "Until (optional)", "date"],
             ["status", "Status", null, ["active", "resolved"]],

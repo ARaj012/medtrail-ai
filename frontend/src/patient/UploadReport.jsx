@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { Info } from "lucide-react";
 import { call, supabase, ApiError } from "../api.js";
-import { ErrorBox, RangeBadge, rangeStatus, Spinner } from "../ui.jsx";
+import { ErrorBox, GroupTag, RangeBadge, rangeStatus, Spinner } from "../ui.jsx";
 
 const TYPES = ["application/pdf", "image/jpeg", "image/png"];
 const MAX_MB = 10;
@@ -18,6 +19,8 @@ export default function UploadReport({ onDone }) {
   const [rows, setRows] = useState([]);
   const [error, setError] = useState(null);
   const [savedCount, setSavedCount] = useState(0);
+  // diagnoses printed on the report (process-report `diagnoses`), each ticked, active, dated with the report date
+  const [diags, setDiags] = useState([]);
 
   async function read(id) {
     setError(null);
@@ -34,6 +37,11 @@ export default function UploadReport({ onDone }) {
         test_date: r.test_date ?? data.report_date ?? "",
         lab_name: r.lab_name ?? data.lab_name ?? "",
       })),
+    );
+    setDiags(
+      (data.diagnoses ?? [])
+        .filter((d) => d?.text)
+        .map((d) => ({ ...d, include: true, status: "active", onset_date: data.report_date ?? "", end_date: data.report_date ?? "" })),
     );
     setStage("confirm");
   }
@@ -95,9 +103,24 @@ export default function UploadReport({ onDone }) {
     setError(null);
     const unchecked = rows.filter((r) => r.needs_review && !r.edited).map((r) => r.test_name);
     if (unchecked.length && !window.confirm(`${unchecked.length} row(s) are still marked “Please check” (${unchecked.join(", ")}). Save anyway?`)) return;
+    const chosen = diags.filter((d) => d.include);
+    if (chosen.some((d) => !d.onset_date || (d.status === "resolved" && !d.end_date))) {
+      return setError({ message: "Each ticked diagnosis needs a date (and an end date when it is resolved)." });
+    }
     setStage("saving");
     try {
+      const extra = chosen.length
+        ? {
+            conditions: chosen.map((d) => ({
+              name: String(d.text).trim(),
+              onset_date: d.onset_date,
+              end_date: d.status === "resolved" ? d.end_date : null,
+              status: d.status,
+            })),
+          }
+        : {};
       const data = await call("confirm-values", {
+        ...extra,
         report_id: reportId,
         test_results: rows.map((r) => ({
           test_name: String(r.test_name).trim(),
@@ -120,7 +143,7 @@ export default function UploadReport({ onDone }) {
   if (stage === "done") {
     return (
       <section className="card" aria-labelledby="up-title">
-        <h1 id="up-title">Saved ✓</h1>
+        <h2 id="up-title">Saved ✓</h2>
         <p className="ok" role="status">
           {savedCount} result(s) from report {reportId} are saved.
         </p>
@@ -150,7 +173,7 @@ export default function UploadReport({ onDone }) {
       .filter((x) => x.s === "low" || x.s === "high");
     return (
       <section className="card" aria-labelledby="confirm-title">
-        <h1 id="confirm-title">Check your values</h1>
+        <h2 id="confirm-title">Check your values</h2>
         <p className="small muted">
           Step 2 of 3: <strong>check</strong> the numbers below against your paper → <strong>Confirm and save</strong> →
           then open the Dashboard and press <strong>Analyse</strong> for trends and a simple summary.
@@ -220,6 +243,7 @@ export default function UploadReport({ onDone }) {
                 <tr key={i} className={r.needs_review && !r.edited ? "review" : ""}>
                   <td>
                     <input aria-label={`Row ${i + 1} test name`} value={r.test_name} onChange={edit(i, "test_name")} />
+                    <GroupTag test={r.test_name} />
                     {r.raw_name && r.raw_name !== r.test_name && <div className="small muted">Printed as: {r.raw_name}</div>}
                   </td>
                   <td>
@@ -272,6 +296,54 @@ export default function UploadReport({ onDone }) {
             </tbody>
           </table>
         </div>
+        {diags.length > 0 && (
+          <fieldset>
+            <legend>Diagnoses written on this report</legend>
+            <p className="callout small">
+              <Info size={16} aria-hidden="true" />
+              <span>
+                <strong>MedTrail only reads what the doctor wrote; it does not diagnose.</strong> Untick anything that was
+                read wrongly. Ticked diagnoses are saved with this report.
+              </span>
+            </p>
+            <ul className="diag-list">
+              {diags.map((d, i) => {
+                const set = (k, v) => setDiags(diags.map((x, j) => (j === i ? { ...x, [k]: v } : x)));
+                return (
+                  <li key={i}>
+                    <input id={`diag-${i}`} type="checkbox" checked={d.include} onChange={(e) => set("include", e.target.checked)} />
+                    <label htmlFor={`diag-${i}`} style={{ margin: 0 }}>
+                      {d.text}
+                      {d.raw_line && <span className="small muted" style={{ fontWeight: 400 }}> · printed as “{d.raw_line}”</span>}
+                      {d.confidence != null && <span className="small muted" style={{ fontWeight: 400 }}> · read {Math.round(d.confidence * 100)}%</span>}
+                    </label>
+                    {d.include && (
+                      <div className="diag-fields">
+                        <div>
+                          <label htmlFor={`diag-st-${i}`}>Status</label>
+                          <select id={`diag-st-${i}`} value={d.status} onChange={(e) => set("status", e.target.value)}>
+                            <option value="active">active (still ill)</option>
+                            <option value="resolved">resolved (cured)</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label htmlFor={`diag-on-${i}`}>Date</label>
+                          <input id={`diag-on-${i}`} type="date" value={d.onset_date} onChange={(e) => set("onset_date", e.target.value)} />
+                        </div>
+                        {d.status === "resolved" && (
+                          <div>
+                            <label htmlFor={`diag-end-${i}`}>Cured on</label>
+                            <input id={`diag-end-${i}`} type="date" value={d.end_date} onChange={(e) => set("end_date", e.target.value)} />
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </fieldset>
+        )}
         {extracted?.unmatched_lines?.length > 0 && (
           <details>
             <summary>Lines we could not match to a known test ({extracted.unmatched_lines.length})</summary>
@@ -286,7 +358,7 @@ export default function UploadReport({ onDone }) {
           <button type="button" className="secondary" onClick={addRow}>
             + Add a row
           </button>
-          <button type="button" onClick={confirm} disabled={stage === "saving" || rows.length === 0}>
+          <button type="button" onClick={confirm} disabled={stage === "saving" || (rows.length === 0 && !diags.some((d) => d.include))}>
             {stage === "saving" ? "Saving…" : "Confirm and save"}
           </button>
         </div>
@@ -297,7 +369,7 @@ export default function UploadReport({ onDone }) {
 
   return (
     <section className="card" aria-labelledby="up-title">
-      <h1 id="up-title">Upload a lab report</h1>
+      <h2 id="up-title">Choose your report</h2>
       <p className="muted">PDF or photo (JPEG/PNG), up to {MAX_MB} MB. Use synthetic test reports only.</p>
       <form onSubmit={upload} className="grid">
         <div className="span2">

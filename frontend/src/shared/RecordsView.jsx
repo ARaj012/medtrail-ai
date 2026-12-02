@@ -1,4 +1,4 @@
-import { ReportLink, outOfRange, rangeText } from "../ui.jsx";
+import { ReportLink, TestName, outOfRange, rangeText } from "../ui.jsx";
 
 const PROFILE_LABELS = [
   ["age", "Age"],
@@ -100,7 +100,9 @@ export default function RecordsView({ records }) {
                   return (
                     <tr key={t.report_id + t.test_name}>
                       <td>{t.test_date}</td>
-                      <td>{t.test_name}</td>
+                      <td>
+                        <TestName name={t.test_name} />
+                      </td>
                       <td className={flag ? "flag" : ""}>
                         {t.value} {t.unit} {flag && <span className="badge bad">{flag}</span>}
                       </td>

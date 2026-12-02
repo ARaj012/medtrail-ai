@@ -1,0 +1,45 @@
+{
+  "about": "Plain group names for lab tests, using the usual lab panel groupings. Test names match the OCR standard names (ocr-service/app/standard_tests.py). Owner: Member 2.",
+  "groups": [
+    {
+      "id": "sugar",
+      "name": { "en": "Sugar test", "hi": "शुगर की जांच" },
+      "tests": ["Glucose", "Fasting Blood Sugar", "Postprandial Blood Sugar", "HbA1c", "Urine Sugar"]
+    },
+    {
+      "id": "kidney",
+      "name": { "en": "Kidney test", "hi": "किडनी की जांच" },
+      "tests": ["Serum Creatinine", "Blood Urea", "Blood Urea Nitrogen", "eGFR", "Urine Albumin", "Urine Albumin/Creatinine Ratio", "Uric Acid"]
+    },
+    {
+      "id": "liver",
+      "name": { "en": "Liver test", "hi": "लिवर की जांच" },
+      "tests": ["Total Bilirubin", "Direct Bilirubin", "Indirect Bilirubin", "SGPT", "SGOT", "Alkaline Phosphatase", "GGT", "Total Protein", "Albumin", "Globulin", "A/G Ratio"]
+    },
+    {
+      "id": "cholesterol",
+      "name": { "en": "Cholesterol (blood fats)", "hi": "कोलेस्ट्रॉल (खून की चर्बी)" },
+      "tests": ["Total Cholesterol", "LDL Cholesterol", "HDL Cholesterol", "VLDL Cholesterol", "Triglycerides"]
+    },
+    {
+      "id": "blood_count",
+      "name": { "en": "Blood count", "hi": "खून की जांच (CBC)" },
+      "tests": ["Hemoglobin", "RBC", "Hematocrit", "MCV", "MCH", "MCHC", "RDW-CV", "RDW-SD", "WBC", "Neutrophils %", "Lymphocytes %", "Monocytes %", "Eosinophils %", "Basophils %", "Neutrophils Absolute", "Lymphocytes Absolute", "Monocytes Absolute", "Eosinophils Absolute", "Basophils Absolute", "Granulocytes Absolute", "Platelets", "ESR"]
+    },
+    {
+      "id": "salts",
+      "name": { "en": "Body salts and minerals", "hi": "शरीर के नमक और खनिज" },
+      "tests": ["Sodium", "Potassium", "Chloride", "Calcium", "Phosphorus"]
+    },
+    {
+      "id": "thyroid",
+      "name": { "en": "Thyroid test", "hi": "थायरॉइड की जांच" },
+      "tests": ["TSH", "Free T3", "Free T4", "Total T3", "Total T4"]
+    },
+    {
+      "id": "vitamins_iron",
+      "name": { "en": "Vitamins and iron", "hi": "विटामिन और आयरन" },
+      "tests": ["Vitamin D", "Vitamin B12", "Ferritin", "Iron"]
+    }
+  ]
+}

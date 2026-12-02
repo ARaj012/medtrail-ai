@@ -1,11 +1,17 @@
-import { useCallback, useEffect, useState } from "react";
-import { call, supabase } from "../api.js";
-import { ErrorBox, Spinner } from "../ui.jsx";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { HeartPulse, Info, Sparkles, Upload, UserRound } from "lucide-react";
+import { call } from "../api.js";
+import { ErrorBox, ReportLinks, Spinner } from "../ui.jsx";
+import { EmptyState, Skeleton } from "../shell.jsx";
 import RecordsView from "../shared/RecordsView.jsx";
+import RecordTiles from "../shared/RecordTiles.jsx";
 import AnalysisView, { SummaryText } from "../shared/AnalysisView.jsx";
+import TestChart from "../shared/TestChart.jsx";
+import DemoDataButton from "./DemoDataButton.jsx";
+import HealthGlance from "./HealthGlance.jsx";
 
 /** Analysis in two steps: analyze-record (fast, shown at once) then summarize-record (slow). */
-function AnalysisPanel({ latest, newestReport }) {
+function AnalysisPanel({ latest, newestReport, autoAnalyze, onChange }) {
   const [analyzeError, setAnalyzeError] = useState(null);
   const [analysedAt, setAnalysedAt] = useState(latest?.created_at ?? null);
   const [language, setLanguage] = useState(latest?.language ?? "en");
@@ -20,6 +26,7 @@ function AnalysisPanel({ latest, newestReport }) {
   const [status, setStatus] = useState(latest ? latest.summary_status : "none"); // none|analyzing|pending|writing|done|failed
   const [error, setError] = useState(null);
   const [summaryLang, setSummaryLang] = useState(latest?.language ?? "en");
+  const started = useRef(false);
 
   async function summarize(id) {
     setError(null);
@@ -58,23 +65,45 @@ function AnalysisPanel({ latest, newestReport }) {
     await summarize(a.summary_id);
   }
 
+  // after "Load demo data": analyse once, straight away
+  useEffect(() => {
+    if (autoAnalyze && !started.current) {
+      started.current = true;
+      analyze();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoAnalyze]);
+
+  // tell the dashboard (for "at a glance") what the newest analysis and summary are
+  useEffect(() => {
+    onChange?.({ analysis, summaryText: summary?.patient_summary ?? null, summaryLang });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [analysis, summary, summaryLang]);
+
   const busy = status === "analyzing" || status === "writing";
   const stale = analysedAt && newestReport && newestReport > analysedAt;
+  const langName = { en: "English", hi: "Hindi" };
 
   return (
     <section className="card" aria-labelledby="an-title">
-      <h2 id="an-title">My health analysis</h2>
-      <div className="row">
-        <label htmlFor="lang" className="inline">
-          Summary language{" "}
-          <select id="lang" value={language} onChange={(e) => setLanguage(e.target.value)} disabled={busy}>
-            <option value="en">English</option>
-            <option value="hi">हिन्दी (Hindi)</option>
-          </select>
-        </label>
-        <button type="button" onClick={analyze} disabled={busy}>
-          {analysis ? "Analyse again" : "Analyse my records"}
-        </button>
+      <div className="chart-head">
+        <h2 id="an-title" className="section-title">
+          <Sparkles size={20} aria-hidden="true" /> My health analysis
+        </h2>
+        <div className="row" style={{ gap: "0.5rem" }}>
+          <div className="segmented" role="group" aria-label="Summary language">
+            <button type="button" aria-pressed={language === "en"} onClick={() => setLanguage("en")} disabled={busy}>
+              English
+            </button>
+            <button type="button" aria-pressed={language === "hi"} onClick={() => setLanguage("hi")} disabled={busy} lang="hi">
+              हिन्दी
+            </button>
+          </div>
+          <button type="button" onClick={analyze} disabled={busy} style={{ marginTop: 0 }}>
+            <Sparkles size={16} aria-hidden="true" />
+            {analysis ? "Analyse again" : "Analyse my records"}
+          </button>
+        </div>
       </div>
       {analysedAt && status !== "analyzing" && (
         <p className="small muted">
@@ -82,7 +111,18 @@ function AnalysisPanel({ latest, newestReport }) {
           {stale && <strong className="warn-text"> You added records since then: press “Analyse again”.</strong>}
         </p>
       )}
-      {status === "analyzing" && <Spinner label="Calculating risk estimates…" />}
+      {summary && status === "done" && language !== summaryLang && (
+        <p className="callout small">
+          <Info size={16} aria-hidden="true" />
+          <span>
+            This summary is in {langName[summaryLang]}. Press “Analyse again” to write it in {langName[language]}.
+          </span>
+        </p>
+      )}
+      {!analysis && status !== "analyzing" && !analyzeError && (
+        <p className="muted">Press “Analyse my records” for risk estimates, trend alerts and a plain-language summary.</p>
+      )}
+      {status === "analyzing" && <Skeleton label="Calculating risk estimates…" lines={4} />}
       <ErrorBox error={analyzeError} onRetry={analyze} />
 
       {analysis && <AnalysisView analysis={analysis} sourceIds={sourceIds} />}
@@ -112,9 +152,17 @@ function AnalysisPanel({ latest, newestReport }) {
       )}
       {summary && status === "done" && (
         <>
-          <SummaryText title={summaryLang === "hi" ? "आपके लिए सारांश (Summary for you)" : "Summary for you"} text={summary.patient_summary} grounding={summary.grounding_status} lang={summaryLang} />
+          <SummaryText
+            title={summaryLang === "hi" ? "आपके लिए सारांश (Latest summary for you)" : "Latest summary for you"}
+            text={summary.patient_summary}
+            grounding={summary.grounding_status}
+            lang={summaryLang}
+          />
+          <p className="small">
+            <ReportLinks ids={sourceIds} />
+          </p>
           <details>
-            <summary>Summary for your doctor (English)</summary>
+            <summary className="small">Summary for your doctor (English)</summary>
             <SummaryText title="Doctor summary" text={summary.doctor_summary} lang="en" />
           </details>
         </>
@@ -123,14 +171,11 @@ function AnalysisPanel({ latest, newestReport }) {
   );
 }
 
-export default function Dashboard({ goTo }) {
+export default function Dashboard({ goTo, userId, autoAnalyze }) {
   const [records, setRecords] = useState(null);
   const [error, setError] = useState(null);
-  const [userId, setUserId] = useState(null);
-
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setUserId(data.session?.user?.id ?? null));
-  }, []);
+  const [runAnalysis, setRunAnalysis] = useState(!!autoAnalyze);
+  const [current, setCurrent] = useState(null); // newest { analysis, summaryText, summaryLang } from the panel
 
   const load = useCallback(async () => {
     setError(null);
@@ -144,7 +189,7 @@ export default function Dashboard({ goTo }) {
     load();
   }, [load]);
 
-  if (!records) return error ? <ErrorBox error={error} onRetry={load} /> : <Spinner label="Loading your records…" />;
+  if (!records) return error ? <ErrorBox error={error} onRetry={load} /> : <Skeleton label="Loading your records…" tiles={6} block lines={3} />;
 
   const empty = records.reports.length === 0;
   const p = records.profile ?? {};
@@ -157,35 +202,62 @@ export default function Dashboard({ goTo }) {
   ]
     .filter(([k]) => p[k] == null)
     .map(([, label]) => label);
+
+  const hasTests = (records.test_results ?? []).length > 0;
+
   return (
     <>
-      <h1>My records</h1>
       {empty && (
-        <section className="card">
-          <p>Welcome! Start by filling in your profile, then upload a lab report.</p>
-          <div className="row">
-            <button type="button" onClick={() => goTo("profile")}>
-              Fill in my profile
+        <EmptyState icon={HeartPulse} title="No health records yet" actions={null}>
+          <p>Start by filling in your profile, then upload a lab report. Or try MedTrail first with demo data.</p>
+          <div className="row" style={{ justifyContent: "center", alignItems: "flex-start" }}>
+            <button type="button" onClick={() => goTo("upload")}>
+              <Upload size={18} aria-hidden="true" /> Upload a report
             </button>
-            <button type="button" className="secondary" onClick={() => goTo("upload")}>
-              Upload a report
+            <button type="button" className="secondary" onClick={() => goTo("profile")}>
+              <UserRound size={18} aria-hidden="true" /> Fill in my profile
             </button>
           </div>
-        </section>
+          <div style={{ marginTop: "1.25rem", display: "inline-block" }}>
+            <DemoDataButton
+              secondary
+              onLoaded={async () => {
+                await load();
+                setRunAnalysis(true);
+              }}
+            />
+          </div>
+        </EmptyState>
       )}
       {missing.length > 0 && (
-        <p className="note">
-          Your profile is missing: {missing.join(", ")}. Some risk estimates need these.{" "}
-          <button type="button" className="linklike" onClick={() => goTo("profile")}>
-            Complete my profile
-          </button>
-        </p>
+        <div className="callout">
+          <Info size={18} aria-hidden="true" />
+          <p>
+            Your profile is missing: {missing.join(", ")}. Some risk estimates need these.{" "}
+            <button type="button" className="linklike" style={{ fontFamily: "inherit" }} onClick={() => goTo("profile")}>
+              Complete my profile
+            </button>
+          </p>
+        </div>
       )}
       {!empty && (
-        <AnalysisPanel
-          latest={records.latest_summary}
-          newestReport={records.reports.reduce((m, r) => (r.created_at > m ? r.created_at : m), "")}
-        />
+        <>
+          <HealthGlance
+            records={records}
+            analysis={current?.analysis}
+            summaryText={current?.summaryText}
+            summaryLang={current?.summaryLang ?? records.latest_summary?.language}
+          />
+          <RecordTiles records={records} />
+          {hasTests && <TestChart testResults={records.test_results} reports={records.reports} />}
+          <AnalysisPanel
+            key={runAnalysis ? "auto" : "manual"}
+            latest={runAnalysis ? null : records.latest_summary}
+            autoAnalyze={runAnalysis}
+            onChange={setCurrent}
+            newestReport={records.reports.reduce((m, r) => (r.created_at > m ? r.created_at : m), "")}
+          />
+        </>
       )}
       <RecordsView records={records} />
       {userId && (

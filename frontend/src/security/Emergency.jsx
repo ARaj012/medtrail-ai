@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { call } from "../api.js";
-import { ErrorBox, Spinner } from "../ui.jsx";
+import { ErrorBox } from "../ui.jsx";
+import { Skeleton } from "../shell.jsx";
 import { when } from "./ShareAccess.jsx";
 
 // Patient: emergency ("break-the-glass") access. Turn it on (update-profile emergency_profile_on) and
@@ -58,11 +59,11 @@ export default function Emergency() {
       setNominees(n.nominees ?? []);
     });
 
-  if (on === null || nominees === null) return error ? <ErrorBox error={error} onRetry={load} /> : <Spinner label="Loading…" />;
+  if (on === null || nominees === null) return error ? <ErrorBox error={error} onRetry={load} /> : <Skeleton label="Loading…" lines={3} />;
 
   return (
     <section className="card" aria-labelledby="em-title">
-      <h1 id="em-title">Emergency access</h1>
+      <h2 id="em-title">Emergency access switch</h2>
       <p className="muted">
         If you cannot show a QR code (for example in an emergency), a verified doctor can ask for access. One of your
         emergency contacts must approve it within 30 minutes; the doctor then sees your record for 4 hours. You see
@@ -99,7 +100,7 @@ export default function Emergency() {
       {nominees.some((n) => !n.verified) && (
         <p className="small note">
           To verify, your contact logs in to MedTrail with their own email (a 6-digit code) and presses “I am an
-          emergency contact” on the <em>Emergency contact</em> tab.
+          emergency contact” on the <em>Contacts</em> page (under Sharing and safety).
         </p>
       )}
       {nominees.length < 3 && (

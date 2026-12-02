@@ -35,7 +35,7 @@ export default function DuplicateCheck({ patientId }) {
       {patientId ? (
         <h2 id="dup-title">Planned tests: were they done recently?</h2>
       ) : (
-        <h1 id="dup-title">Planned tests: were they done recently?</h1>
+        <h2 id="dup-title">Planned tests: were they done recently?</h2>
       )}
       <p className="muted small">MedTrail never decides a test is unnecessary. It only shows when each test was last done.</p>
       <form onSubmit={check}>

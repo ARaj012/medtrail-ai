@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { call } from "../api.js";
-import { ErrorBox, Spinner, ReportLink } from "../ui.jsx";
+import { ErrorBox, ReportLink } from "../ui.jsx";
+import { Skeleton } from "../shell.jsx";
 import { when } from "./ShareAccess.jsx";
 
 // Patient: who looked at my record and what changed (get-audit-log), newest first.
@@ -53,13 +54,13 @@ export default function AuditLog() {
 
   return (
     <section className="card" aria-labelledby="log-title">
-      <h1 id="log-title">Access log</h1>
+      <h2 id="log-title">Recent activity</h2>
       <p className="muted">Every time someone opens your record, and every change to who may see it.</p>
       <label className="inline">
         <input type="checkbox" checked={showOwn} onChange={(e) => setShowOwn(e.target.checked)} /> Show my own views
       </label>
       {!entries ? (
-        error ? null : <Spinner label="Loading…" />
+        error ? null : <Skeleton label="Loading…" lines={3} />
       ) : entries.length === 0 ? (
         <p className="muted">Nothing yet.</p>
       ) : (

@@ -1,13 +1,36 @@
 import { useState } from "react";
+import { AlertTriangle } from "lucide-react";
 import { getReportLink, supabase } from "./api.js";
 import { FRIENDLY } from "./security/friendly.js";
+import { groupOf, tr } from "./content.js";
+
+/** A small plain-language group label after a test name ("Kidney test"); nothing for unknown tests. */
+export function GroupTag({ test, lang = "en" }) {
+  const g = groupOf(test);
+  if (!g) return null;
+  return (
+    <span className="group-tag" lang={lang}>
+      {tr(g.name, lang)}
+    </span>
+  );
+}
+
+/** Test name followed by its plain group label. */
+export function TestName({ name, lang }) {
+  return (
+    <>
+      {name} <GroupTag test={name} lang={lang} />
+    </>
+  );
+}
 
 export const DISCLAIMER = "Screening estimates, not diagnoses. The doctor decides.";
 
 export function Disclaimer() {
   return (
     <p className="disclaimer" role="note">
-      <strong>⚠ {DISCLAIMER}</strong>
+      <AlertTriangle size={18} aria-hidden="true" />
+      <strong>{DISCLAIMER}</strong>
     </p>
   );
 }

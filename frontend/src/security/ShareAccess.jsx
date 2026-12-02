@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { call } from "../api.js";
-import { ErrorBox, Spinner } from "../ui.jsx";
+import { ErrorBox } from "../ui.jsx";
+import { Skeleton } from "../shell.jsx";
 
 // Patient: share the record with a doctor through a one-time QR code (Member 3's create-consent-qr),
 // see every access (list-grants) and end any of them (revoke-grant).
@@ -75,7 +76,7 @@ export default function ShareAccess() {
   return (
     <>
       <section className="card" aria-labelledby="qr-title">
-        <h1 id="qr-title">Share my record with a doctor</h1>
+        <h2 id="qr-title">New one-time QR code</h2>
         <p className="muted">
           Show the doctor a QR code. It can be scanned <strong>once</strong>, within <strong>15 minutes</strong>, and
           gives that doctor access to your record for <strong>24 hours</strong>. You can end it at any time below.
@@ -108,7 +109,7 @@ export default function ShareAccess() {
       <section className="card" aria-labelledby="grants-title">
         <h2 id="grants-title">Who can see my record</h2>
         {!grants ? (
-          <Spinner label="Loading…" />
+          <Skeleton label="Loading…" lines={3} />
         ) : grants.length === 0 ? (
           <p className="muted">Nobody yet.</p>
         ) : (

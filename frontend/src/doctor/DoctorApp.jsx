@@ -1,16 +1,30 @@
 import { useCallback, useState } from "react";
+import { FileText, FolderOpen, ListChecks, Printer, QrCode, Search, Sparkles, Users } from "lucide-react";
 import { call } from "../api.js";
-import { Disclaimer, ErrorBox, Spinner } from "../ui.jsx";
+import { Disclaimer, ErrorBox } from "../ui.jsx";
+import { AppShell, EmptyState, PageHeader, Skeleton } from "../shell.jsx";
 import RecordsView from "../shared/RecordsView.jsx";
+import RecordTiles from "../shared/RecordTiles.jsx";
+import TestChart from "../shared/TestChart.jsx";
 import DuplicateCheck from "../shared/DuplicateCheck.jsx";
+import PrintSummary from "../shared/PrintSummary.jsx";
 import AnalysisView, { SummaryText } from "../shared/AnalysisView.jsx";
 import DoctorConsent from "../security/DoctorConsent.jsx";
 import NomineePanel from "../security/NomineePanel.jsx";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export default function DoctorApp() {
-  const [tab, setTab] = useState("patients");
+const PAGES = {
+  find: { label: "Find a patient", icon: QrCode, title: "Find a patient", desc: "Scan the patient's QR code, pick a patient you can open now, or type a patient ID." },
+  record: { label: "Patient record", icon: FolderOpen, title: "Patient record", desc: "The open patient's results over time, latest analysis and full history." },
+  summary: { label: "Doctor summary", icon: FileText, title: "Doctor summary", desc: "One printable A4 page with the open patient's latest values, history and risk estimates." },
+  tests: { label: "Repeat-test check", icon: ListChecks, title: "Repeat-test check", desc: "Before ordering tests, see when the open patient last had each one." },
+  contacts: { label: "Contacts", icon: Users, title: "I am an emergency contact", desc: "Approve or deny emergency requests for people who chose you as their contact." },
+};
+const NEED_PATIENT = "Open a patient's record first";
+
+export default function DoctorApp({ email }) {
+  const [page, setPage] = useState("find");
   const [input, setInput] = useState("");
   const [patientId, setPatientId] = useState(null);
   const [records, setRecords] = useState(null);
@@ -19,14 +33,15 @@ export default function DoctorApp() {
 
   const open = useCallback(async (id) => {
     setError(null);
-    setRecords(null);
     if (!UUID_RE.test(id)) return setError({ message: "A patient ID looks like 1b4e28ba-2fa1-11d2-883f-0016d3cca427." });
     setBusy(true);
-    setPatientId(id);
     setInput(id);
     try {
-      setRecords(await call("get-records", { patient_id: id }));
-      setTimeout(() => document.getElementById("record-start")?.scrollIntoView({ behavior: "smooth" }), 50);
+      const r = await call("get-records", { patient_id: id });
+      setPatientId(id);
+      setRecords(r);
+      setPage("record");
+      window.scrollTo({ top: 0 });
     } catch (err) {
       setError(err);
     } finally {
@@ -34,29 +49,51 @@ export default function DoctorApp() {
     }
   }, []);
 
+  const groups = [
+    { title: "Patients", items: ["find", "record", "summary"].map((id) => ({ id, ...PAGES[id], disabled: id !== "find" && !records, disabledHint: NEED_PATIENT })) },
+    { title: "Tools", items: [{ id: "tests", ...PAGES.tests, disabled: !records, disabledHint: NEED_PATIENT }] },
+    { title: "Safety", items: [{ id: "contacts", ...PAGES.contacts }] },
+  ];
+  const meta = PAGES[page];
   const latest = records?.latest_summary;
+  const patientBar = records && (
+    <p className="callout small">
+      <FolderOpen size={16} aria-hidden="true" />
+      <span>
+        Patient <code>{patientId}</code>. Every view is recorded in the patient's access log.
+      </span>
+    </p>
+  );
 
   return (
-    <>
-      <nav className="tabs" aria-label="Doctor sections">
-        {[
-          ["patients", "Patients"],
-          ["nominee", "Emergency contact"],
-        ].map(([id, label]) => (
-          <button key={id} type="button" className={tab === id ? "tab active" : "tab"} aria-current={tab === id ? "page" : undefined} onClick={() => setTab(id)}>
-            {label}
-          </button>
-        ))}
-      </nav>
+    <AppShell email={email} roleLabel="Doctor" groups={groups} current={page} onNavigate={setPage}>
+      <PageHeader
+        icon={meta.icon}
+        title={meta.title}
+        actions={
+          page === "record" && records ? (
+            <button type="button" className="secondary" onClick={() => setPage("summary")}>
+              <Printer size={18} aria-hidden="true" /> Doctor summary
+            </button>
+          ) : page === "summary" && records ? (
+            <button type="button" onClick={() => window.print()}>
+              <Printer size={18} aria-hidden="true" /> Print or save as PDF
+            </button>
+          ) : null
+        }
+      >
+        {meta.desc}
+      </PageHeader>
 
-      {tab === "nominee" ? (
-        <NomineePanel />
-      ) : (
+      {page === "contacts" && <NomineePanel />}
+
+      {page === "find" && (
         <>
-          <h1>Doctor view</h1>
           <DoctorConsent onOpen={open} currentPatient={records ? patientId : null} />
           <section className="card" aria-labelledby="find-title">
-            <h2 id="find-title">Open a patient's record</h2>
+            <h2 id="find-title" className="section-title">
+              <Search size={20} aria-hidden="true" /> Open by patient ID
+            </h2>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -69,39 +106,63 @@ export default function DoctorApp() {
               </label>
               <input id="pid" className="grow" placeholder="Patient ID" value={input} onChange={(e) => setInput(e.target.value)} />
               <button type="submit" disabled={busy}>
-                Open record
+                <FolderOpen size={18} aria-hidden="true" /> Open record
               </button>
             </form>
-            {busy && <Spinner label="Opening record…" />}
+            {busy && <Skeleton label="Opening record…" lines={2} />}
             <ErrorBox error={error} />
           </section>
-
-          {records && (
-            <>
-              <p className="small muted" id="record-start">
-                Viewing patient <code>{patientId}</code>. Every view is recorded in the patient's access log.
-              </p>
-              {latest?.analysis && (
-                <section className="card" aria-labelledby="doc-an">
-                  <h2 id="doc-an">Latest analysis ({latest.created_at?.slice(0, 10)})</h2>
-                  <AnalysisView analysis={latest.analysis} sourceIds={latest.source_report_ids} />
-                  <SummaryText title="Doctor summary" text={latest.doctor_summary} grounding={latest.grounding_status} lang="en" />
-                </section>
-              )}
-              {!latest?.analysis && <Disclaimer />}
-              <RecordsView records={records} />
-            </>
-          )}
-          {patientId ? (
-            <DuplicateCheck key={patientId} patientId={patientId} />
-          ) : (
-            <section className="card">
-              <h2>Planned tests</h2>
-              <p className="muted">Open a patient's record first (needs their consent) to check planned tests against their results.</p>
-            </section>
-          )}
         </>
       )}
-    </>
+
+      {page !== "find" && page !== "contacts" && !records && (
+        <EmptyState
+          icon={FolderOpen}
+          title="No patient open"
+          actions={
+            <button type="button" onClick={() => setPage("find")}>
+              <QrCode size={18} aria-hidden="true" /> Find a patient
+            </button>
+          }
+        >
+          <p>Scan the patient's QR code or type their ID first. You need their consent.</p>
+        </EmptyState>
+      )}
+
+      {page === "record" && records && (
+        <>
+          {patientBar}
+          <RecordTiles records={records} />
+          {(records.test_results ?? []).length > 0 && <TestChart key={patientId} testResults={records.test_results} reports={records.reports} />}
+          {latest?.analysis ? (
+            <section className="card" aria-labelledby="doc-an">
+              <h2 id="doc-an" className="section-title">
+                <Sparkles size={20} aria-hidden="true" /> Latest analysis ({latest.created_at?.slice(0, 10)})
+              </h2>
+              <AnalysisView analysis={latest.analysis} sourceIds={latest.source_report_ids} />
+              <SummaryText title="Doctor summary" text={latest.doctor_summary} grounding={latest.grounding_status} lang="en" />
+            </section>
+          ) : (
+            <section className="card">
+              <h2 className="section-title">
+                <Sparkles size={20} aria-hidden="true" /> Latest analysis
+              </h2>
+              <p className="muted">The patient has not run an analysis yet.</p>
+              <Disclaimer />
+            </section>
+          )}
+          <RecordsView records={records} />
+        </>
+      )}
+
+      {page === "summary" && records && <PrintSummary records={records} patientId={patientId} />}
+
+      {page === "tests" && records && (
+        <>
+          {patientBar}
+          <DuplicateCheck key={patientId} patientId={patientId} />
+        </>
+      )}
+    </AppShell>
   );
 }
