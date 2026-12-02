@@ -61,13 +61,14 @@ def main() -> None:
     ap.add_argument("--sample", type=int, default=0, help="documents per type (0 = all)")
     args = ap.parse_args()
 
-    stats, examples = {}, {"leaks": [], "price_as_value": [], "bill_results": [], "discharge_results": [], "crashes": []}
+    stats, examples = {}, {"dx_misses": [], "leaks": [], "price_as_value": [], "bill_results": [], "discharge_results": [], "crashes": []}
     for kind, (csv_name, folder) in SETS.items():
         rows = list(csv.DictReader(open(DATA / csv_name, encoding="utf-8")))
         if args.sample:
             rows = rows[: args.sample]
         s = stats[kind] = {"documents": 0, "crashes": 0, "leaks": 0, "docs_with_results": 0, "results": 0,
-                           "price_as_value": 0, "unflagged_price_as_value": 0, "flagged_results": 0, "seconds": 0.0}
+                           "price_as_value": 0, "unflagged_price_as_value": 0, "flagged_results": 0, "seconds": 0.0,
+                           "dx_found": 0, "dx_correct": 0, "dx_wrong": 0}
         for row in rows:
             truth = json.loads(row["json_data"])
             s["documents"] += 1
@@ -88,6 +89,17 @@ def main() -> None:
             if leaked:
                 s["leaks"] += 1
                 examples["leaks"].append(f"{row['filename']}: {leaked}")
+            # diagnosis written on the document vs the truth
+            truth_dx = str(truth.get("diagnosis") or "").strip().lower()
+            got_dx = [d["text"].lower() for d in out.get("diagnoses", [])]
+            if got_dx:
+                s["dx_found"] += 1
+            if truth_dx and any(truth_dx == g or truth_dx in g for g in got_dx):
+                s["dx_correct"] += 1
+            else:
+                if got_dx:
+                    s["dx_wrong"] += 1
+                examples["dx_misses"].append(f"{row['filename']}: truth '{truth_dx}', read {got_dx}")
             results = out["test_results"]
             s["results"] += len(results)
             s["docs_with_results"] += bool(results)
@@ -106,10 +118,11 @@ def main() -> None:
     DOCS.mkdir(exist_ok=True)
     (DOCS / "kaggle_evaluation.json").write_text(json.dumps({"stats": stats, "examples": examples}, indent=2), encoding="utf-8")
     rows = ["| Type | Documents | Crashes | Privacy leaks | Docs with any test result | Test results | Flagged for review | "
-            "Price read as a value | ...of those NOT flagged | Avg s/doc |", "|---|---|---|---|---|---|---|---|---|---|"]
+            "Price read as a value | ...of those NOT flagged | Diagnosis correct | Wrong diagnosis | Avg s/doc |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for kind, s in stats.items():
         rows.append(f"| {kind} | {s['documents']} | {s['crashes']} | {s['leaks']} | {s['docs_with_results']} | {s['results']} | "
                     f"{s['flagged_results']} | {s['price_as_value']} | {s['unflagged_price_as_value']} | "
+                    f"{s['dx_correct']}/{s['documents']} | {s['dx_wrong']} | "
                     f"{s['seconds'] / max(s['documents'], 1):.2f} |")
     md = ["# Privacy and false-reading test: Kaggle noisy medical documents", "",
           "Dataset: *Noisy Medical Document Images (OCR)*, Devkumar Patel, Kaggle 2026, **CC BY-SA 4.0**, 100% synthetic "

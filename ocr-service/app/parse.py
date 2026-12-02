@@ -291,6 +291,55 @@ def safe_unmatched(text: str) -> str | None:
     return re.sub(r"\s+", " ", text).strip()[:120]
 
 
+# ---------------------------------------------------------------------------
+# Diagnoses written by the doctor ("Diagnosis: Typhoid fever"). MedTrail only READS them; the patient
+# confirms before anything is saved. Only the diagnosis text is returned, never the rest of the line
+# (which may hold a name on forms printed in columns).
+# ---------------------------------------------------------------------------
+_DX_LABEL = re.compile(
+    r"(?:\b(?:final|provisional|primary|secondary|admission|admitting|discharge|clinical|working)\s+)?"
+    r"\b(?:diagnosis|diagnoses|impression)\b\s*(?:[:\-–]\s*|$)", re.I)
+_NEXT_LABEL = re.compile(r"\s+[A-Z][A-Za-z0-9 /.\-]{1,30}:\s")     # start of the next "Label:" in the same line
+_CODE = re.compile(r"\(?\s*\bICD[- ]?(?:9|10|11)?\b[^)]*\)?|\b[A-Z]\d{2}(?:\.\d{1,2})?\b", re.I)
+_EMPTY = {"", "-", "nil", "none", "na", "n/a", "not applicable", "pending", "awaited", "to be confirmed",
+          "under evaluation", "under investigation", "?"}
+
+
+def _clean_dx(text: str) -> str | None:
+    text = _NEXT_LABEL.split(text, maxsplit=1)[0]
+    text = _CODE.sub(" ", text)
+    text = re.sub(r"\(\s*\)", " ", text)                             # brackets emptied by code removal
+    text = re.sub(r"\s+", " ", text).strip(" .,;:-–")
+    if text.count("(") > text.count(")"):
+        text += ")"
+    if text.lower() in _EMPTY or len(text) < 3 or len(text) > 120:
+        return None
+    if _PII.search(text) or re.search(r"\d{5,}|@", text) or not re.search(r"[A-Za-z]{3,}", text):
+        return None
+    return text
+
+
+def find_diagnoses(lines: list[Line]) -> list[dict]:
+    found: list[dict] = []
+    seen: set[str] = set()
+    for i, ln in enumerate(lines):
+        m = _DX_LABEL.search(ln.text)
+        if not m:
+            continue
+        label = m.group(0).strip(" :-–")
+        after = ln.text[m.end():]
+        conf = ln.confidence
+        # label alone on its line ("2. ADMISSION DIAGNOSIS"): the diagnosis is on the next line
+        if not after.strip() and i + 1 < len(lines) and not _DX_LABEL.search(lines[i + 1].text):
+            after, conf = lines[i + 1].text, min(conf, lines[i + 1].confidence)
+        for part in re.split(r";|\s+\+\s+", after):
+            text = _clean_dx(part)
+            if text and text.lower() not in seen:
+                seen.add(text.lower())
+                found.append({"text": text, "raw_line": f"{label}: {text}", "confidence": round(conf, 2)})
+    return found[:10]
+
+
 def parse_lines(lines: list[Line], report_date_hint: str | None = None) -> dict:
     """Parses all lines of a report into the /ocr/extract answer."""
     report_date = find_report_date(lines) or report_date_hint
@@ -316,12 +365,14 @@ def parse_lines(lines: list[Line], report_date_hint: str | None = None) -> dict:
         seen.add(result["test_name"])
         results.append(result)
 
-    if not results:
+    diagnoses = find_diagnoses(lines)
+    if not results and not diagnoses:
         warnings.append("No lab values were recognised. The patient can enter them by hand.")
     return {
         "lab_name": lab_name,
         "report_date": report_date,
         "test_results": results,
+        "diagnoses": diagnoses,
         "unmatched_lines": unmatched[:30],
         "warnings": warnings,
     }

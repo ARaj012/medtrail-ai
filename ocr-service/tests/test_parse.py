@@ -1,3 +1,5 @@
+import pytest
+
 from app.parse import Line, find_lab_name, find_report_date, parse_lines, parse_test_line
 
 
@@ -120,3 +122,18 @@ def test_cbc_report_with_unit_after_the_range():
         "ESR": (2.0, "mm/hr", None, 15.0)}
     assert any("Basophils %: the result could not be read" in w for w in out["warnings"])
     assert "ana" not in str(out).lower() and out["report_date"] == "2011-08-25"
+
+
+@pytest.mark.parametrize("lines, expected", [
+    (["Diagnosis: Typhoid fever"], ["Typhoid fever"]),
+    (["Final Diagnosis: Dengue fever (ICD-10: A90)"], ["Dengue fever"]),
+    (["Patient Name: Amit Singh   Primary Diagnosis: Hyperlipidemia   ICD-10 Code: E78.5"], ["Hyperlipidemia"]),
+    (["2. ADMISSION DIAGNOSIS", "Type 2 Diabetes Mellitus (ICD-10: E11.9)"], ["Type 2 Diabetes Mellitus"]),
+    (["Impression: Malaria (P. vivax); Anaemia"], ["Malaria (P. vivax)", "Anaemia"]),
+    (["Provisional diagnosis: viral fever"], ["viral fever"]),
+    (["Diagnosis: -"], []), (["Diagnosis: pending"], []), (["Hemoglobin 12 g/dL 11 - 16"], []),
+])
+def test_diagnoses_written_on_the_report(lines, expected):
+    out = parse_lines([Line(t) for t in lines])
+    assert [d["text"] for d in out["diagnoses"]] == expected
+    assert "amit" not in str(out).lower()
