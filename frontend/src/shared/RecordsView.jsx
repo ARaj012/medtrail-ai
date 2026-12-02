@@ -1,4 +1,4 @@
-import { ReportLink, TestName, outOfRange, rangeText } from "../ui.jsx";
+import { ReportLink, TestName, WordBadge, outOfRange, rangeText } from "../ui.jsx";
 
 const PROFILE_LABELS = [
   ["age", "Age"],
@@ -13,7 +13,7 @@ const PROFILE_LABELS = [
 
 /** Profile, reports, test results and history from get-records (patient and doctor). */
 export default function RecordsView({ records }) {
-  const { profile, reports = [], test_results = [], conditions = [], medications = [], allergies = [], bp_readings = [] } = records;
+  const { profile, reports = [], test_results = [], qualitative_results = [], conditions = [], medications = [], allergies = [], bp_readings = [] } = records;
   return (
     <>
       <section className="card" aria-labelledby="sum-profile">
@@ -118,6 +118,43 @@ export default function RecordsView({ records }) {
           </div>
         )}
       </section>
+
+      {qualitative_results.length > 0 && (
+        <section className="card" aria-labelledby="sum-words">
+          <h2 id="sum-words">Positive / Negative tests ({qualitative_results.length})</h2>
+          <p className="small muted">Infection tests such as Malaria, Dengue or Widal, exactly as printed on the report.</p>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Test</th>
+                  <th scope="col">Result</th>
+                  <th scope="col">Detail</th>
+                  <th scope="col">Report</th>
+                </tr>
+              </thead>
+              <tbody>
+                {qualitative_results.map((q) => (
+                  <tr key={q.report_id + q.test_name}>
+                    <td>{q.test_date}</td>
+                    <td>
+                      <TestName name={q.test_name} />
+                    </td>
+                    <td>
+                      <WordBadge result={q.result} />
+                    </td>
+                    <td>{q.detail ?? <span className="muted">—</span>}</td>
+                    <td>
+                      <ReportLink id={q.report_id} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       <section className="card" aria-labelledby="sum-history">
         <h2 id="sum-history">History</h2>

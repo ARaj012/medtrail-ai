@@ -23,6 +23,14 @@
    for the patient, English for the doctor), each sentence citing its source report.
 5. Duplicate check: "HbA1c done 3 weeks ago … The doctor decides whether to reuse a result."
 6. Security: a doctor without the patient's consent gets "403 no consent"; every doctor view is logged.
+7. Positive / Negative: upload a synthetic fever-panel PDF (Dengue NS1, Malaria smear, Widal). Words are read as
+   printed; a Widal titre alone asks the patient to choose; nothing is decided by MedTrail.
+8. Family mode: the parent (patient) invites a son/daughter by email → the child accepts on **Family** → opens
+   "Papa's records", sees *My health at a glance* and *Questions for the doctor*, uploads a report for Papa
+   (only if allowed). Papa's **Access log** shows every family view and upload.
+9. Language: top bar → **ಕನ್ನಡ** / **हिन्दी**: menu, page titles, "at a glance", guides and questions switch.
+10. **Questions & reminders**: "HbA1c last done … next around …" with the cited source; questions to take to
+    the doctor, picked from the patient's own records.
 
 ## If something fails
 

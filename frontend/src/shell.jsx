@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { CheckCircle2, HeartPulse, LogOut, Menu, Moon, Sun, X, AlertTriangle } from "lucide-react";
 import { supabase } from "./api.js";
+import { LangPicker } from "./i18n.jsx";
 
 /* ---------- Light / dark ---------- */
 // Default follows the computer (prefers-color-scheme); the button stores the choice in this browser only.
@@ -137,6 +138,7 @@ export function AppShell({ email, roleLabel, groups, current, onNavigate, childr
               {email}
             </span>
             <span className="role-chip">{roleLabel}</span>
+            <LangPicker />
             <ThemeToggle />
             <button type="button" className="icon-btn" aria-label="Log out" title="Log out" onClick={() => supabase.auth.signOut()}>
               <LogOut size={18} aria-hidden="true" />

@@ -3,9 +3,12 @@ import { AlertTriangle } from "lucide-react";
 import { getReportLink, supabase } from "./api.js";
 import { FRIENDLY } from "./security/friendly.js";
 import { groupOf, tr } from "./content.js";
+import { pick, useLang, WORDS } from "./i18n.jsx";
 
 /** A small plain-language group label after a test name ("Kidney test"); nothing for unknown tests. */
-export function GroupTag({ test, lang = "en" }) {
+export function GroupTag({ test, lang: given }) {
+  const [current] = useLang();
+  const lang = given ?? current;
   const g = groupOf(test);
   if (!g) return null;
   return (
@@ -22,6 +25,15 @@ export function TestName({ name, lang }) {
       {name} <GroupTag test={name} lang={lang} />
     </>
   );
+}
+
+/** Positive (red) / Negative (green) / Equivocal (amber), exactly as printed on the report. */
+export function WordBadge({ result, lang: given }) {
+  const [current] = useLang();
+  const lang = given ?? current;
+  if (!result) return <span className="badge warn">?</span>;
+  const cls = { positive: "bad", negative: "okb", equivocal: "warn" }[result] ?? "warn";
+  return <span className={`badge ${cls}`}>{pick(WORDS[result], lang) || result}</span>;
 }
 
 export const DISCLAIMER = "Screening estimates, not diagnoses. The doctor decides.";
@@ -150,6 +162,13 @@ export function Spinner({ label }) {
       <span className="spinner" aria-hidden="true" /> {label}
     </p>
   );
+}
+
+/** A date as YYYY-MM-DD in the user's OWN time zone (toISOString would give the UTC date, which in India
+ *  is still "yesterday" between midnight and 5:30 AM). */
+export function localDate(d = new Date()) {
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
 export function rangeText(low, high) {

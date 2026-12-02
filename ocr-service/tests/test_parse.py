@@ -137,3 +137,20 @@ def test_diagnoses_written_on_the_report(lines, expected):
     out = parse_lines([Line(t) for t in lines])
     assert [d["text"] for d in out["diagnoses"]] == expected
     assert "amit" not in str(out).lower()
+
+
+@pytest.mark.parametrize("printed, expected", [
+    ("Primary Diagnosis: hypertipidemia", "Hyperlipidemia"),                       # one letter misread
+    ("Final Diagnosis: type 2 diabetes meilitus", "Type 2 Diabetes Mellitus"),
+    ("Diagnosis: hypertipidemia (1cd-10: �78.5)", "Hyperlipidemia"),          # garbled ICD code removed too
+    ("Diagnosis: Typhoid fever", "Typhoid fever"),                                 # already right: unchanged
+    ("Diagnosis: Hypotension", "Hypotension"),                                     # never swapped for Hypertension
+    ("Diagnosis: Hypothyroidism", "Hypothyroidism"),                               # never swapped for Hyperthyroidism
+    ("Diagnosis: Hepatitis 8", "Hepatitis 8"),                                     # A/B/C equally close: left alone
+    ("Diagnosis: Lumbar spondylosis", "Lumbar spondylosis"),                       # not in the list: unchanged
+    ("Diagnosis: Type 2 diabetes mellitus with nephropathy", "Type 2 diabetes mellitus with nephropathy"),
+])
+def test_diagnosis_spelling_fix(printed, expected):
+    [dx] = parse_lines([Line(printed)])["diagnoses"]
+    assert dx["text"] == expected
+    assert dx["raw_line"].split(": ", 1)[1].split(" (")[0].lower() in printed.lower()   # printed text still shown

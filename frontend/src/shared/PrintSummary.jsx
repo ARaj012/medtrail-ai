@@ -1,5 +1,5 @@
 import { HeartPulse } from "lucide-react";
-import { Disclaimer, RangeBadge, TestName, rangeStatus, rangeText } from "../ui.jsx";
+import { Disclaimer, RangeBadge, TestName, WordBadge, rangeStatus, rangeText } from "../ui.jsx";
 import { groupTests } from "./TestChart.jsx";
 import { collectIds } from "./AnalysisView.jsx";
 
@@ -20,6 +20,10 @@ export default function PrintSummary({ records, patientId }) {
   const isOut = (t) => ["low", "high"].includes(rangeStatus(t.value, t.ref_low, t.ref_high));
   latest.sort((a, b) => Number(isOut(b)) - Number(isOut(a)) || a.test_name.localeCompare(b.test_name));
 
+  // newest result of each Positive/Negative test (records come newest first)
+  const words = (records.qualitative_results ?? []).filter(
+    (q, i, all) => all.findIndex((x) => x.test_name === q.test_name) === i,
+  );
   const conditions = (records.conditions ?? []).filter((c) => c.status === "active");
   const medicines = (records.medications ?? []).filter((m) => m.status === "ongoing");
   const allergies = records.allergies ?? [];
@@ -29,6 +33,7 @@ export default function PrintSummary({ records, patientId }) {
 
   const sourceIds = new Set([
     ...latest.map((t) => t.report_id),
+    ...words.map((q) => q.report_id),
     ...conditions.map((c) => c.report_id),
     ...medicines.map((m) => m.report_id),
     ...allergies.map((a) => a.report_id),
@@ -94,7 +99,7 @@ export default function PrintSummary({ records, patientId }) {
               {latest.map((t) => (
                 <tr key={t.test_name}>
                   <td>
-                    <TestName name={t.test_name} />
+                    <TestName name={t.test_name} lang="en" />
                   </td>
                   <td>
                     <strong>{t.value}</strong> {t.unit}
@@ -110,6 +115,38 @@ export default function PrintSummary({ records, patientId }) {
             </tbody>
           </table>
         </div>
+      )}
+
+      {words.length > 0 && (
+        <>
+          <h3>Positive / Negative tests (latest of each, as printed)</h3>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Test</th>
+                  <th scope="col">Result</th>
+                  <th scope="col">Detail</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Report</th>
+                </tr>
+              </thead>
+              <tbody>
+                {words.map((q) => (
+                  <tr key={q.test_name}>
+                    <td>{q.test_name}</td>
+                    <td>
+                      <WordBadge result={q.result} lang="en" />
+                    </td>
+                    <td>{q.detail ?? "—"}</td>
+                    <td>{q.test_date}</td>
+                    <td className="small">{q.report_id}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
 
       <div className="cols">

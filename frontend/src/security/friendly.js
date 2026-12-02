@@ -27,4 +27,13 @@ export const FRIENDLY = {
   self_nominee: "You cannot add your own email as an emergency contact.",
   grant_not_found: "This access was not found (it may be gone already).",
   nominee_not_found: "This emergency contact was not found.",
+  // Family mode (manage-family)
+  no_family_access: "You do not have family access for this. The family member can change it on their Family page.",
+  already_invited: "This person is already invited or already has access.",
+  too_many_family: "You can have at most 5 family members.",
+  self_family: "You cannot add your own email as a family member.",
+  invite_not_found: "This invitation is no longer waiting for an answer.",
+  not_patient_account: "Only a patient account can accept a family invitation.",
+  invalid_label: "Write what you call this person (for example Papa or Mummy), not a full name or number.",
+  link_not_found: "This family link was not found (it may be ended already).",
 };

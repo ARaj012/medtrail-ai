@@ -22,18 +22,27 @@ with 400 (bad input, message names the field), 401 (log in again), 403 (not allo
 | Function | Who | Body | Returns |
 |---|---|---|---|
 | `update-profile` | patient | profile fields (any subset) or `{}` | `profile` |
-| `create-upload` | patient | `content_type`, optional `report_date`, `facility`, `description` | `report_id`, `file_path`, `upload_token` → then `storage.from('reports').uploadToSignedUrl(file_path, upload_token, file)` |
-| `process-report` | patient | `report_id` | `test_results` (+ `confidence`, `needs_review`), `report_date`, `lab_name`, `warnings`, `unmatched_lines` |
-| `confirm-values` | patient | `report_id`, `test_results` (edited) | `saved`, `status: confirmed` |
+| `create-upload` | patient / family† | `content_type`, optional `report_date`, `facility`, `description`, `patient_id`† | `report_id`, `file_path`, `upload_token` → then `storage.from('reports').uploadToSignedUrl(file_path, upload_token, file)` |
+| `process-report` | patient / family† | `report_id`, `patient_id`† | `test_results` (+ `confidence`, `needs_review`), `qualitative_results` (Positive/Negative tests; `result` null = not printed, the patient chooses), `diagnoses`, `report_date`, `lab_name`, `warnings`, `unmatched_lines` |
+| `confirm-values` | patient / family† | `report_id`, `test_results` (edited), optional `qualitative_results`, `conditions`, `patient_id`† | `saved`, `qualitative_saved`, `conditions_saved`, `status: confirmed` |
 | `add-visit-record` | patient | `report_date`, `conditions`, `medications`, `allergies`, `bp_readings` | `report_id`, `saved` |
-| `get-report-file` | patient / doctor* | `report_id`, `download?` | `signed_url` (5 minutes) |
+| `get-report-file` | patient / family† / doctor* | `report_id`, `download?` | `signed_url` (5 minutes) |
+| `manage-family` | patient | `action`: `list` · `invite {email, can_upload}` · `set_upload {link_id, can_upload}` · `end {link_id}` · `accept {link_id, label}` · `decline {link_id}` | `i_share`, `shared_with_me` (see the function header) |
 | `check-duplicates` | patient / doctor* | `planned_tests`, `patient_id` (doctor) | per test: latest result, days since, `still_valid`, message; note "The doctor decides…" |
 | `analyze-record` | patient | `language` | `summary_id`, `analysis` (risks, trends, screening) |
 | `summarize-record` | patient | `summary_id` | `patient_summary`, `doctor_summary`, `grounding_status` (can take ~2 min) |
 | `load-demo-data` | patient (empty account) | `{}` | synthetic demo history for demos; 409 if the account has reports |
-| `get-records` | patient / doctor* | `patient_id` (doctor) | profile, reports, test results, history, `latest_summary` |
+| `get-records` | patient / family† / doctor* | `patient_id` (doctor, family) | profile, reports, test results, `qualitative_results`, history, `latest_summary`, `viewer` |
 
 \* doctors: verified + patient's consent + audit log (Member 3, see `member3-interface.md`).
+† family mode: a patient sends `patient_id` of a parent who invited them and whose invitation they accepted
+(`manage-family`). Viewing needs an active link; uploading also needs `can_upload`. Every family action is
+written to the parent's access log (`family_*` actions) or refused. Without `patient_id` the caller's own record is used.
+
+Positive/Negative tests (Malaria, Dengue NS1/IgM/IgG, Widal, Typhidot, HBsAg, …) are stored in
+`qualitative_results` (`result`: positive / negative / equivocal, exactly as printed; `detail`: titre or species).
+The allowed names are one list in `backend/supabase/functions/_shared/qualitative.ts`, `ocr-service/app/qualitative.py`
+and `frontend/src/content/test-groups.json` (group `infection`).
 
 Screens (Member 1): highlight `needs_review` rows; show `already_documented` diagnoses instead of estimates;
 show `needs_more_data` messages; always show "screening estimates, not diagnoses"; show `source_report_ids`
@@ -51,7 +60,8 @@ Both need `X-Service-Key`; `GET /health` is open.
 ## Data contract (frozen)
 
 `{"report_id","patient_id","test_name","value","unit","ref_low","ref_high","test_date","lab_name"}` =
-the columns of `test_results`. Standard test names: `ocr-service/app/standard_tests.py`.
+the columns of `test_results`. Standard test names: `ocr-service/app/standard_tests.py`. Word results do not
+change this contract: they live in their own table, `qualitative_results`.
 
 ## Try it
 

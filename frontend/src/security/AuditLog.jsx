@@ -20,8 +20,18 @@ const ACTIONS = {
   break_glass_denied: "Emergency access denied",
   doctor_verified: "Doctor verified",
   doctor_unverified: "Doctor verification withdrawn",
+  family_invited: "Family member invited",
+  family_accepted: "Family member accepted the invitation",
+  family_declined: "Family member declined the invitation",
+  family_ended: "Family access ended",
+  family_upload_changed: "Family member's upload permission changed",
+  family_view_records: "Viewed the record (family)",
+  family_view_file: "Opened a report file (family)",
+  family_upload: "Started a report upload (family)",
+  family_read_report: "Read an uploaded report (family)",
+  family_confirm_values: "Saved report values (family)",
 };
-const WHO = { you: "You", doctor: "Doctor", nominee: "Emergency contact", system: "MedTrail" };
+const WHO = { you: "You", doctor: "Doctor", family: "Family member", nominee: "Emergency contact", system: "MedTrail" };
 const PAGE = 50;
 const OWN_VIEWS = new Set(["view_records", "view_file", "check_duplicates"]);
 
@@ -79,6 +89,7 @@ export default function AuditLog() {
                   <td>{when(e.at)}</td>
                   <td>
                     {WHO[e.actor_role] ?? e.actor_role}
+                    {e.family_email && <div className="small muted">{e.family_email}</div>}
                     {e.doctor_registration_number && (
                       <div className="small muted">
                         Reg. no. {e.doctor_registration_number}

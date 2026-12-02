@@ -18,6 +18,9 @@ check("12 confirmed reports, all labelled synthetic", reports.length === 12 &&
 check("newest report is about 30 days old", days >= 29 && days <= 31, `${days} days`);
 const tests = await adminSelect("test_results", `patient_id=eq.${patient.id}&select=test_date,report_id`);
 check("49 test results on this patient's reports", tests.length === 49);
+const words = await adminSelect("qualitative_results", `patient_id=eq.${patient.id}&select=test_name,result,test_date`);
+check("2 synthetic Positive/Negative results (both negative), dates shifted too", r.body.qualitative_results === 2 &&
+  words.length === 2 && words.every((w) => w.result === "negative" && w.test_date > "2020-01-01"), JSON.stringify(words));
 const [p] = await adminSelect("patients", `id=eq.${patient.id}&select=age,sex,blood_group`);
 check("profile filled; blood group NOT invented", p?.age === 57 && p?.sex === "female" && p?.blood_group === null, JSON.stringify(p));
 

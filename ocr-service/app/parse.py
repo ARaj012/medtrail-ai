@@ -15,6 +15,8 @@ import re
 from dataclasses import dataclass
 from datetime import date
 
+from .diagnosis_names import correct_diagnosis
+from .qualitative import find_qualitative
 from .normalise import dipstick_value, match_test_name, normalise_unit
 from .standard_tests import DIPSTICK_TESTS
 
@@ -300,7 +302,7 @@ _DX_LABEL = re.compile(
     r"(?:\b(?:final|provisional|primary|secondary|admission|admitting|discharge|clinical|working)\s+)?"
     r"\b(?:diagnosis|diagnoses|impression)\b\s*(?:[:\-–]\s*|$)", re.I)
 _NEXT_LABEL = re.compile(r"\s+[A-Z][A-Za-z0-9 /.\-]{1,30}:\s")     # start of the next "Label:" in the same line
-_CODE = re.compile(r"\(?\s*\bICD[- ]?(?:9|10|11)?\b[^)]*\)?|\b[A-Z]\d{2}(?:\.\d{1,2})?\b", re.I)
+_CODE = re.compile(r"\(?\s*\b[IL1]CD[- ]?(?:9|10|11)?\b[^)]*\)?|\b[A-Z]\d{2}(?:\.\d{1,2})?\b", re.I)
 _EMPTY = {"", "-", "nil", "none", "na", "n/a", "not applicable", "pending", "awaited", "to be confirmed",
           "under evaluation", "under investigation", "?"}
 
@@ -334,9 +336,13 @@ def find_diagnoses(lines: list[Line]) -> list[dict]:
             after, conf = lines[i + 1].text, min(conf, lines[i + 1].confidence)
         for part in re.split(r";|\s+\+\s+", after):
             text = _clean_dx(part)
-            if text and text.lower() not in seen:
-                seen.add(text.lower())
-                found.append({"text": text, "raw_line": f"{label}: {text}", "confidence": round(conf, 2)})
+            if not text:
+                continue
+            # known spelling for a near-certain OCR misreading; the printed text stays in raw_line
+            fixed = correct_diagnosis(text)
+            if fixed.lower() not in seen:
+                seen.add(fixed.lower())
+                found.append({"text": fixed, "raw_line": f"{label}: {text}", "confidence": round(conf, 2)})
     return found[:10]
 
 
@@ -352,7 +358,11 @@ def parse_lines(lines: list[Line], report_date_hint: str | None = None) -> dict:
     if not report_date:
         warnings.append("No report date found; please enter it.")
 
-    for ln in lines:
+    # Positive/Negative tests first; their lines are not read again as number results
+    qualitative, used = find_qualitative(lines, report_date, lab_name)
+    for idx, ln in enumerate(lines):
+        if idx in used:
+            continue
         result, line_warnings = parse_test_line(ln, report_date, lab_name)
         warnings.extend(line_warnings)
         if result is None:
@@ -366,12 +376,17 @@ def parse_lines(lines: list[Line], report_date_hint: str | None = None) -> dict:
         results.append(result)
 
     diagnoses = find_diagnoses(lines)
-    if not results and not diagnoses:
+    for q in qualitative:
+        if q["result"] is None:
+            warnings.append(f"{q['test_name']}: no Positive/Negative word is printed"
+                            f"{' (only ' + q['detail'] + ')' if q['detail'] else ''}; choose it from your paper.")
+    if not results and not diagnoses and not qualitative:
         warnings.append("No lab values were recognised. The patient can enter them by hand.")
     return {
         "lab_name": lab_name,
         "report_date": report_date,
         "test_results": results,
+        "qualitative_results": qualitative,
         "diagnoses": diagnoses,
         "unmatched_lines": unmatched[:30],
         "warnings": warnings,

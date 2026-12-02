@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "about": "Questions a patient can take to their doctor, chosen from the patient's own records. Each set is paraphrased ONLY from the cited public pages (read on 3 Dec 2026). They are questions, never advice. Kannada (kn) needs review by a native speaker. Owner: Member 2.",
+  "intro": {
+    "en": "Questions you may want to ask your doctor at your next visit. They are picked from your own records; they are questions only, not advice.",
+    "hi": "अगली मुलाक़ात में डॉक्टर से पूछने के लिए सवाल। ये आपके अपने रिकॉर्ड से चुने गए हैं; ये सिर्फ़ सवाल हैं, सलाह नहीं।",
+    "kn": "ಮುಂದಿನ ಭೇಟಿಯಲ್ಲಿ ವೈದ್ಯರನ್ನು ಕೇಳಬಹುದಾದ ಪ್ರಶ್ನೆಗಳು. ಇವು ನಿಮ್ಮ ದಾಖಲೆಗಳಿಂದ ಆಯ್ಕೆಯಾಗಿವೆ; ಇವು ಕೇವಲ ಪ್ರಶ್ನೆಗಳು, ಸಲಹೆಯಲ್ಲ."
+  },
+  "sets": [
+    {
+      "id": "lab_general",
+      "when": { "any_outside_range": true },
+      "title": { "en": "About results outside the printed range", "hi": "छपी हुई रेंज से बाहर के नतीजों के बारे में", "kn": "ಮುದ್ರಿತ ವ್ಯಾಪ್ತಿಯ ಹೊರಗಿನ ಫಲಿತಾಂಶಗಳ ಬಗ್ಗೆ" },
+      "questions": {
+        "en": ["What does this result mean for me?", "Do I need to repeat this test? Should I use the same lab so the results can be compared?", "Could any medicine or supplement I take change this result?", "Do I need to fast or prepare in any way before the next test?"],
+        "hi": ["इस नतीजे का मेरे लिए क्या मतलब है?", "क्या यह जांच दोबारा करानी होगी? क्या तुलना के लिए वही लैब इस्तेमाल करूँ?", "क्या मेरी कोई दवा या सप्लीमेंट इस नतीजे को बदल सकती है?", "क्या अगली जांच से पहले खाली पेट रहना या कोई तैयारी करनी है?"],
+        "kn": ["ಈ ಫಲಿತಾಂಶದ ಅರ್ಥ ನನಗೆ ಏನು?", "ಈ ಪರೀಕ್ಷೆಯನ್ನು ಮತ್ತೆ ಮಾಡಿಸಬೇಕೇ? ಹೋಲಿಸಲು ಅದೇ ಲ್ಯಾಬ್ ಬಳಸಬೇಕೇ?", "ನಾನು ತೆಗೆದುಕೊಳ್ಳುವ ಯಾವುದೇ ಔಷಧಿ ಅಥವಾ ಪೂರಕ ಈ ಫಲಿತಾಂಶವನ್ನು ಬದಲಿಸಬಹುದೇ?", "ಮುಂದಿನ ಪರೀಕ್ಷೆಗೆ ಮೊದಲು ಉಪವಾಸ ಅಥವಾ ಯಾವುದೇ ತಯಾರಿ ಬೇಕೇ?"]
+      },
+      "sources": [{ "title": "MedlinePlus: How to Understand Your Lab Results", "url": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/" }]
+    },
+    {
+      "id": "sugar",
+      "when": { "tests_high": ["HbA1c", "Glucose", "Fasting Blood Sugar", "Postprandial Blood Sugar"], "conditions": ["diabet"] },
+      "title": { "en": "Blood sugar / diabetes", "hi": "ब्लड शुगर / डायबिटीज़", "kn": "ರಕ್ತದ ಸಕ್ಕರೆ / ಮಧುಮೇಹ" },
+      "questions": {
+        "en": ["What should my HbA1c target be, and how often should I test it?", "How often should I check my sugar at home, and what is too low or too high for me?", "When should I have a urine and blood test for my kidneys?", "When should my eyes and feet be checked?", "When should I take my diabetes medicines, and what do I do if I miss a dose?"],
+        "hi": ["मेरा HbA1c लक्ष्य क्या होना चाहिए, और इसे कितनी बार जांचना चाहिए?", "घर पर शुगर कितनी बार जांचूँ, और मेरे लिए कितना कम या ज़्यादा ख़तरनाक है?", "किडनी के लिए पेशाब और खून की जांच कब करानी चाहिए?", "आँखों और पैरों की जांच कब करानी चाहिए?", "डायबिटीज़ की दवा कब लूँ, और खुराक छूट जाए तो क्या करूँ?"],
+        "kn": ["ನನ್ನ HbA1c ಗುರಿ ಎಷ್ಟು ಇರಬೇಕು, ಎಷ್ಟು ಬಾರಿ ಪರೀಕ್ಷಿಸಬೇಕು?", "ಮನೆಯಲ್ಲಿ ಸಕ್ಕರೆ ಎಷ್ಟು ಬಾರಿ ಪರೀಕ್ಷಿಸಬೇಕು, ನನಗೆ ಎಷ್ಟು ಕಡಿಮೆ ಅಥವಾ ಹೆಚ್ಚು ಅಪಾಯ?", "ಕಿಡ್ನಿಗಾಗಿ ಮೂತ್ರ ಮತ್ತು ರಕ್ತ ಪರೀಕ್ಷೆ ಯಾವಾಗ ಮಾಡಿಸಬೇಕು?", "ಕಣ್ಣು ಮತ್ತು ಪಾದಗಳ ತಪಾಸಣೆ ಯಾವಾಗ ಮಾಡಿಸಬೇಕು?", "ಮಧುಮೇಹದ ಔಷಧಿ ಯಾವಾಗ ತೆಗೆದುಕೊಳ್ಳಬೇಕು, ಡೋಸ್ ತಪ್ಪಿದರೆ ಏನು ಮಾಡಬೇಕು?"]
+      },
+      "sources": [{ "title": "MedlinePlus: Type 2 diabetes - what to ask your doctor", "url": "https://medlineplus.gov/ency/patientinstructions/000217.htm" }]
+    },
+    {
+      "id": "cholesterol",
+      "when": { "tests_high": ["Total Cholesterol", "LDL Cholesterol", "Triglycerides", "VLDL Cholesterol"], "tests_low": ["HDL Cholesterol"], "conditions": ["cholesterol", "lipid"] },
+      "title": { "en": "Cholesterol", "hi": "कोलेस्ट्रॉल", "kn": "ಕೊಲೆಸ್ಟ್ರಾಲ್" },
+      "questions": {
+        "en": ["What is my cholesterol, and what should my target be?", "How often should I have my cholesterol checked?", "Do I need medicine? What side effects should I watch for?", "Could foods, other medicines, vitamins or herbal supplements change how my cholesterol medicine works?"],
+        "hi": ["मेरा कोलेस्ट्रॉल कितना है, और लक्ष्य क्या होना चाहिए?", "कोलेस्ट्रॉल की जांच कितनी बार करानी चाहिए?", "क्या मुझे दवा की ज़रूरत है? किन साइड इफ़ेक्ट पर ध्यान दूँ?", "क्या कोई खाना, दूसरी दवा, विटामिन या जड़ी-बूटी कोलेस्ट्रॉल की दवा का असर बदल सकती है?"],
+        "kn": ["ನನ್ನ ಕೊಲೆಸ್ಟ್ರಾಲ್ ಎಷ್ಟು, ಗುರಿ ಎಷ್ಟು ಇರಬೇಕು?", "ಕೊಲೆಸ್ಟ್ರಾಲ್ ಎಷ್ಟು ಬಾರಿ ಪರೀಕ್ಷಿಸಬೇಕು?", "ನನಗೆ ಔಷಧಿ ಬೇಕೇ? ಯಾವ ಅಡ್ಡಪರಿಣಾಮಗಳನ್ನು ಗಮನಿಸಬೇಕು?", "ಆಹಾರ, ಬೇರೆ ಔಷಧಿ, ವಿಟಮಿನ್ ಅಥವಾ ಗಿಡಮೂಲಿಕೆ ಪೂರಕಗಳು ಕೊಲೆಸ್ಟ್ರಾಲ್ ಔಷಧಿಯ ಕೆಲಸ ಬದಲಿಸಬಹುದೇ?"]
+      },
+      "sources": [{ "title": "MedlinePlus: Cholesterol - what to ask your doctor", "url": "https://medlineplus.gov/ency/patientinstructions/000211.htm" }]
+    },
+    {
+      "id": "blood_pressure",
+      "when": { "conditions": ["hypertension", "blood pressure"] },
+      "title": { "en": "Blood pressure", "hi": "ब्लड प्रेशर", "kn": "ರಕ್ತದೊತ್ತಡ (ಬಿಪಿ)" },
+      "questions": {
+        "en": ["Should I check my blood pressure at home? How often, and when should I call you?", "What should my blood pressure be?", "What side effects can my BP medicine cause? Is it ever safe to stop it on my own?", "How much exercise is safe for me, and do I need a check-up before I start?"],
+        "hi": ["क्या मुझे घर पर BP जांचना चाहिए? कितनी बार, और कब आपको बताऊँ?", "मेरा BP कितना होना चाहिए?", "BP की दवा के क्या साइड इफ़ेक्ट हो सकते हैं? क्या इसे खुद बंद करना कभी ठीक है?", "मेरे लिए कितनी कसरत सुरक्षित है, और क्या शुरू करने से पहले जांच ज़रूरी है?"],
+        "kn": ["ನಾನು ಮನೆಯಲ್ಲಿ ಬಿಪಿ ಪರೀಕ್ಷಿಸಬೇಕೇ? ಎಷ್ಟು ಬಾರಿ, ಯಾವಾಗ ನಿಮಗೆ ತಿಳಿಸಬೇಕು?", "ನನ್ನ ಬಿಪಿ ಎಷ್ಟು ಇರಬೇಕು?", "ಬಿಪಿ ಔಷಧಿಯ ಅಡ್ಡಪರಿಣಾಮಗಳೇನು? ಅದನ್ನು ನಾನೇ ನಿಲ್ಲಿಸುವುದು ಎಂದಾದರೂ ಸುರಕ್ಷಿತವೇ?", "ನನಗೆ ಎಷ್ಟು ವ್ಯಾಯಾಮ ಸುರಕ್ಷಿತ, ಶುರು ಮಾಡುವ ಮೊದಲು ತಪಾಸಣೆ ಬೇಕೇ?"]
+      },
+      "sources": [{ "title": "MedlinePlus: High blood pressure - what to ask your doctor", "url": "https://medlineplus.gov/ency/patientinstructions/000226.htm" }]
+    },
+    {
+      "id": "anaemia",
+      "when": { "tests_low": ["Hemoglobin", "Ferritin", "Iron"], "conditions": ["anaemia", "anemia"] },
+      "title": { "en": "Low haemoglobin / anaemia", "hi": "कम हीमोग्लोबिन / खून की कमी", "kn": "ಕಡಿಮೆ ಹಿಮೋಗ್ಲೋಬಿನ್ / ರಕ್ತಹೀನತೆ" },
+      "questions": {
+        "en": ["What could be causing my low haemoglobin or iron?", "If I need iron tablets, how long should I take them, and how should I take them if they upset my stomach?", "When will you check my blood again?"],
+        "hi": ["मेरा हीमोग्लोबिन या आयरन कम होने की क्या वजह हो सकती है?", "अगर आयरन की गोली चाहिए, तो कितने समय तक लूँ, और पेट ख़राब हो तो कैसे लूँ?", "खून की जांच दोबारा कब होगी?"],
+        "kn": ["ನನ್ನ ಹಿಮೋಗ್ಲೋಬಿನ್ ಅಥವಾ ಕಬ್ಬಿಣ ಕಡಿಮೆ ಇರಲು ಕಾರಣ ಏನಿರಬಹುದು?", "ಕಬ್ಬಿಣದ ಮಾತ್ರೆ ಬೇಕಿದ್ದರೆ ಎಷ್ಟು ಕಾಲ ತೆಗೆದುಕೊಳ್ಳಬೇಕು, ಹೊಟ್ಟೆ ಕೆಟ್ಟರೆ ಹೇಗೆ ತೆಗೆದುಕೊಳ್ಳಬೇಕು?", "ನನ್ನ ರಕ್ತವನ್ನು ಮತ್ತೆ ಯಾವಾಗ ಪರೀಕ್ಷಿಸುತ್ತೀರಿ?"]
+      },
+      "sources": [{ "title": "NHS: Iron deficiency anaemia", "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/" }]
+    },
+    {
+      "id": "dengue",
+      "when": { "conditions": ["dengue"], "word_positive": ["Dengue NS1 Antigen", "Dengue IgM"] },
+      "title": { "en": "Dengue", "hi": "डेंगू", "kn": "ಡೆಂಗ್ಯೂ" },
+      "questions": {
+        "en": ["Which warning signs mean I must go to hospital at once?", "Which medicine is safe for my fever and pain? Should I avoid ibuprofen and aspirin?", "How much should I drink each day?", "Can I get dengue again, and is a second infection more serious?"],
+        "hi": ["कौन से ख़तरे के संकेत होने पर तुरंत अस्पताल जाना चाहिए?", "बुख़ार और दर्द के लिए कौन सी दवा सुरक्षित है? क्या आइबुप्रोफ़ेन और एस्पिरिन से बचूँ?", "मुझे रोज़ कितना पानी/तरल पीना चाहिए?", "क्या डेंगू दोबारा हो सकता है, और क्या दूसरी बार ज़्यादा गंभीर होता है?"],
+        "kn": ["ಯಾವ ಎಚ್ಚರಿಕೆ ಲಕ್ಷಣಗಳಿದ್ದರೆ ತಕ್ಷಣ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಬೇಕು?", "ಜ್ವರ ಮತ್ತು ನೋವಿಗೆ ಯಾವ ಔಷಧಿ ಸುರಕ್ಷಿತ? ಐಬುಪ್ರೊಫೆನ್ ಮತ್ತು ಆಸ್ಪಿರಿನ್ ತಪ್ಪಿಸಬೇಕೇ?", "ದಿನಕ್ಕೆ ಎಷ್ಟು ದ್ರವ ಕುಡಿಯಬೇಕು?", "ಡೆಂಗ್ಯೂ ಮತ್ತೆ ಬರಬಹುದೇ, ಎರಡನೇ ಬಾರಿ ಹೆಚ್ಚು ಗಂಭೀರವೇ?"]
+      },
+      "sources": [{ "title": "WHO fact sheet: Dengue and severe dengue", "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue" }]
+    },
+    {
+      "id": "malaria",
+      "when": { "conditions": ["malaria"], "word_positive": ["Malaria Parasite (Smear)", "Malaria Antigen", "Malaria Antigen (P. falciparum)", "Malaria Antigen (P. vivax)"] },
+      "title": { "en": "Malaria", "hi": "मलेरिया", "kn": "ಮಲೇರಿಯಾ" },
+      "questions": {
+        "en": ["How long is my treatment, and what do I do if I miss a dose?", "Which symptoms mean I must come back at once?", "How can my family avoid mosquito bites at home?", "Do I need a test again after the treatment?"],
+        "hi": ["मेरा इलाज कितने दिन का है, और खुराक छूट जाए तो क्या करूँ?", "कौन से लक्षण होने पर तुरंत वापस आना चाहिए?", "मेरा परिवार घर पर मच्छरों से कैसे बचे?", "क्या इलाज के बाद दोबारा जांच चाहिए?"],
+        "kn": ["ನನ್ನ ಚಿಕಿತ್ಸೆ ಎಷ್ಟು ದಿನ, ಡೋಸ್ ತಪ್ಪಿದರೆ ಏನು ಮಾಡಬೇಕು?", "ಯಾವ ಲಕ್ಷಣಗಳಿದ್ದರೆ ತಕ್ಷಣ ಮರಳಿ ಬರಬೇಕು?", "ಮನೆಯಲ್ಲಿ ನನ್ನ ಕುಟುಂಬ ಸೊಳ್ಳೆ ಕಡಿತದಿಂದ ಹೇಗೆ ತಪ್ಪಿಸಿಕೊಳ್ಳಬಹುದು?", "ಚಿಕಿತ್ಸೆಯ ನಂತರ ಮತ್ತೆ ಪರೀಕ್ಷೆ ಬೇಕೇ?"]
+      },
+      "sources": [{ "title": "WHO fact sheet: Malaria", "url": "https://www.who.int/news-room/fact-sheets/detail/malaria" }]
+    },
+    {
+      "id": "typhoid",
+      "when": { "conditions": ["typhoid", "enteric"], "word_positive": ["Widal Test", "Widal: S. Typhi O", "Widal: S. Typhi H", "Typhidot IgM"] },
+      "title": { "en": "Typhoid", "hi": "टाइफ़ाइड", "kn": "ಟೈಫಾಯ್ಡ್" },
+      "questions": {
+        "en": ["How many days must I take the antibiotics, even if I feel better?", "Should I be tested again after treatment to make sure the infection is gone?", "When can I prepare food for others again?", "Should my family get the typhoid vaccine?"],
+        "hi": ["एंटीबायोटिक कितने दिन लेनी है, भले ही मैं बेहतर महसूस करूँ?", "क्या इलाज के बाद दोबारा जांच करानी चाहिए कि संक्रमण चला गया?", "मैं दूसरों के लिए खाना कब से बना सकता/सकती हूँ?", "क्या मेरे परिवार को टाइफ़ाइड का टीका लगवाना चाहिए?"],
+        "kn": ["ಆರಾಮವೆನಿಸಿದರೂ ಆಂಟಿಬಯೋಟಿಕ್ ಎಷ್ಟು ದಿನ ತೆಗೆದುಕೊಳ್ಳಬೇಕು?", "ಸೋಂಕು ಹೋಗಿದೆಯೇ ಎಂದು ಖಚಿತಪಡಿಸಲು ಚಿಕಿತ್ಸೆಯ ನಂತರ ಮತ್ತೆ ಪರೀಕ್ಷೆ ಬೇಕೇ?", "ಇತರರಿಗೆ ಮತ್ತೆ ಯಾವಾಗ ಅಡುಗೆ ಮಾಡಬಹುದು?", "ನನ್ನ ಕುಟುಂಬ ಟೈಫಾಯ್ಡ್ ಲಸಿಕೆ ಹಾಕಿಸಿಕೊಳ್ಳಬೇಕೇ?"]
+      },
+      "sources": [{ "title": "WHO fact sheet: Typhoid", "url": "https://www.who.int/news-room/fact-sheets/detail/typhoid" }]
+    }
+  ],
+  "reminders": {
+    "about": "Only two tests have a cited interval. For every other test MedTrail shows only when it was last done.",
+    "rules": [
+      {
+        "id": "hba1c",
+        "tests": ["HbA1c"],
+        "applies": { "conditions": ["diabet"], "or_has_test": true },
+        "months": 6,
+        "text": {
+          "en": "The American Diabetes Association advises checking HbA1c at least twice a year when sugar is at the goal your doctor set, and about every 3 months when it is not at goal or the treatment changed.",
+          "hi": "अमेरिकन डायबिटीज़ एसोसिएशन के अनुसार, अगर शुगर डॉक्टर के तय लक्ष्य पर है तो HbA1c साल में कम से कम दो बार, और लक्ष्य पर न हो या इलाज बदला हो तो लगभग हर 3 महीने जांचना चाहिए।",
+          "kn": "ಅಮೆರಿಕನ್ ಡಯಾಬಿಟೀಸ್ ಅಸೋಸಿಯೇಷನ್ ಪ್ರಕಾರ, ಸಕ್ಕರೆ ವೈದ್ಯರು ನಿಗದಿಪಡಿಸಿದ ಗುರಿಯಲ್ಲಿದ್ದರೆ HbA1c ವರ್ಷಕ್ಕೆ ಕನಿಷ್ಠ ಎರಡು ಬಾರಿ, ಗುರಿಯಲ್ಲಿ ಇಲ್ಲದಿದ್ದರೆ ಅಥವಾ ಚಿಕಿತ್ಸೆ ಬದಲಾದರೆ ಸುಮಾರು ಪ್ರತಿ 3 ತಿಂಗಳಿಗೊಮ್ಮೆ ಪರೀಕ್ಷಿಸಬೇಕು."
+        },
+        "source": { "title": "ADA, Glycemic Targets: Standards of Care in Diabetes 2023 (recommendations 6.1 and 6.2)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9810469/" }
+      },
+      {
+        "id": "cholesterol",
+        "tests": ["Total Cholesterol", "LDL Cholesterol", "HDL Cholesterol", "Triglycerides"],
+        "applies": { "min_age": 21 },
+        "months_by_age": [
+          { "max_age": 44, "sex": "male", "months": 60 },
+          { "max_age": 54, "sex": "female", "months": 60 },
+          { "max_age": 65, "months": 24 },
+          { "max_age": 120, "months": 12 }
+        ],
+        "text": {
+          "en": "MedlinePlus: younger adults every 5 years; men 45 to 65 and women 55 to 65 every 1 to 2 years; over 65 every year. Your doctor may advise more often depending on your risk.",
+          "hi": "MedlinePlus: कम उम्र के वयस्क हर 5 साल; 45 से 65 साल के पुरुष और 55 से 65 साल की महिलाएँ हर 1 से 2 साल; 65 से ऊपर हर साल। जोखिम के हिसाब से डॉक्टर ज़्यादा बार कह सकते हैं।",
+          "kn": "MedlinePlus: ಕಿರಿಯ ವಯಸ್ಕರು ಪ್ರತಿ 5 ವರ್ಷ; 45 ರಿಂದ 65 ವರ್ಷದ ಪುರುಷರು ಮತ್ತು 55 ರಿಂದ 65 ವರ್ಷದ ಮಹಿಳೆಯರು ಪ್ರತಿ 1 ರಿಂದ 2 ವರ್ಷ; 65 ಮೇಲ್ಪಟ್ಟವರು ಪ್ರತಿ ವರ್ಷ. ನಿಮ್ಮ ಅಪಾಯವನ್ನು ಅವಲಂಬಿಸಿ ವೈದ್ಯರು ಹೆಚ್ಚು ಬಾರಿ ಹೇಳಬಹುದು."
+        },
+        "source": { "title": "MedlinePlus: Cholesterol Levels: What You Need to Know", "url": "https://medlineplus.gov/cholesterollevelswhatyouneedtoknow.html" }
+      }
+    ]
+  }
+}

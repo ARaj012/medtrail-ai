@@ -61,3 +61,13 @@ Postman: 22 requests, 30/30 checks (Newman).
 - *What if the OCR/ML service is down?* The function returns 502/504 with a readable message; the report goes to
   `failed` and can be retried; nothing half-saved.
 - *Is it a diagnosis?* No. Screening estimates and summaries are decision aids; the doctor decides.
+- *How are Positive/Negative tests (Dengue NS1, Malaria, Widal) stored?* In `qualitative_results`, not in
+  `test_results`, so the frozen number contract stays unchanged. The result is only the printed word; a Widal
+  titre alone is never turned into Positive/Negative: the patient chooses from the paper.
+- *Is family mode safe?* The parent invites by email; the child must log in with that email (OTP) and accept;
+  a pending invitation shows no health data. View and upload are separate permissions; the parent can end it at
+  any time and it stops at once. Every family view or upload is in the parent's access log, or it is refused.
+  33 automatic checks (`tests/family.test.mjs`), including a stranger and a view-only member trying to upload.
+- *Where do the doctor questions and test intervals come from?* `frontend/src/content/doctor-questions.json`:
+  paraphrased from MedlinePlus "what to ask your doctor" pages and WHO fact sheets; only two cited intervals
+  (ADA 2023 for HbA1c, MedlinePlus for cholesterol). Every other test shows only "last done". Questions, not advice.

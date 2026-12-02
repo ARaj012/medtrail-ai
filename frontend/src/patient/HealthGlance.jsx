@@ -1,9 +1,9 @@
-import { useState } from "react";
 import { Eye } from "lucide-react";
-import { Disclaimer, GroupTag, rangeStatus } from "../ui.jsx";
+import { Disclaimer, GroupTag, rangeStatus, WordBadge } from "../ui.jsx";
 import { groupOf, guidesFor, tidyName, tr } from "../content.js";
 import { groupTests } from "../shared/TestChart.jsx";
-import { GuideCards, LangSwitch, relevantConditions } from "./HealthGuides.jsx";
+import { LangSwitch, useLang } from "../i18n.jsx";
+import { GuideCards, relevantConditions } from "./HealthGuides.jsx";
 
 // "My health at a glance": plain words for a non-medical reader, built ONLY from get-records and the latest
 // analysis. Labels are UI words; medical facts are the record's own names, values, printed ranges and the
@@ -34,6 +34,24 @@ const T = {
     needAnalysis: "जांचों के बदलाव से बातें पाने के लिए नीचे “Analyse my records” दबाएं।",
     more: (n) => `+${n} और`,
   },
+  kn: {
+    title: "ನನ್ನ ಆರೋಗ್ಯ ಒಂದು ನೋಟದಲ್ಲಿ",
+    intro: "ನಿಮ್ಮ ಉಳಿಸಿದ ದಾಖಲೆಗಳು ಮತ್ತು ಇತ್ತೀಚಿನ ವಿಶ್ಲೇಷಣೆಯಿಂದ, ಸರಳ ಪದಗಳಲ್ಲಿ.",
+    now: "🩺 ಈಗಿನ ಕಾಯಿಲೆಗಳು", past: "✅ ಹಿಂದಿನ ಕಾಯಿಲೆಗಳು (ಗುಣವಾದವು)", watch: "⚠️ ಗಮನಿಸಬೇಕಾದ ಪರೀಕ್ಷೆಗಳು",
+    fine: "✓ ಸರಿಯಾಗಿರುವ ಪರೀಕ್ಷೆಗಳು", meds: "💊 ಔಷಧಿಗಳು", medsNow: "ಈಗ", medsStopped: "ನಿಲ್ಲಿಸಿದವು", allergies: "🚫 ಅಲರ್ಜಿಗಳು",
+    discuss: "🗣 ವೈದ್ಯರೊಂದಿಗೆ ಚರ್ಚಿಸಬೇಕಾದ ವಿಷಯಗಳು", helps: "ಏನು ಸಹಾಯ ಮಾಡಬಹುದು: ಆಹಾರ ಮತ್ತು ಅಭ್ಯಾಸಗಳು",
+    none: "ನಿಮ್ಮ ದಾಖಲೆಗಳಲ್ಲಿ ಇಲ್ಲ", noneTests: "ನಿಮ್ಮ ದಾಖಲೆಗಳಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ ಪರೀಕ್ಷೆ ಇಲ್ಲ",
+    since: "ಇಂದ", ended: "ಗುಣವಾಯಿತು", high: "ಮುದ್ರಿತ ಮಿತಿಗಿಂತ ಹೆಚ್ಚು", low: "ಮುದ್ರಿತ ಮಿತಿಗಿಂತ ಕಡಿಮೆ",
+    rising: "ಏರುತ್ತಿದೆ", falling: "ಇಳಿಯುತ್ತಿದೆ", fromTrends: "ನಿಮ್ಮ ಪರೀಕ್ಷೆಗಳ ಬದಲಾವಣೆಯಿಂದ:",
+    needAnalysis: "ಪರೀಕ್ಷೆಗಳ ಬದಲಾವಣೆಯಿಂದ ಅಂಶಗಳನ್ನು ಪಡೆಯಲು ಕೆಳಗೆ “Analyse my records” ಒತ್ತಿ.",
+    more: (n) => `+${n} ಇನ್ನಷ್ಟು`,
+  },
+};
+// Positive/Negative tests box (the result word itself comes from the report)
+const WORD_BOX = {
+  en: { title: "🧪 Infection tests (Positive / Negative)", note: "Latest result of each test, as printed on your report." },
+  hi: { title: "🧪 संक्रमण की जांच (पॉज़िटिव / नेगेटिव)", note: "हर जांच का सबसे नया नतीजा, जैसा रिपोर्ट पर छपा है।" },
+  kn: { title: "🧪 ಸೋಂಕು ಪರೀಕ್ಷೆಗಳು (ಪಾಸಿಟಿವ್ / ನೆಗೆಟಿವ್)", note: "ಪ್ರತಿ ಪರೀಕ್ಷೆಯ ಇತ್ತೀಚಿನ ಫಲಿತಾಂಶ, ವರದಿಯಲ್ಲಿ ಮುದ್ರಿಸಿದಂತೆ." },
 };
 
 const ARROW = { high: "↑", low: "↓", rising: "↑", falling: "↓" };
@@ -89,9 +107,18 @@ function Box({ title, tone, children }) {
   );
 }
 
-export default function HealthGlance({ records, analysis, summaryText, summaryLang }) {
-  const [lang, setLang] = useState(summaryLang === "hi" ? "hi" : "en");
-  const t = T[lang];
+export default function HealthGlance({ records, analysis, summaryText, summaryLang, canAnalyse = true }) {
+  const [lang] = useLang();
+  const t = T[lang] ?? T.en;
+  // newest result of each Positive/Negative test (records come newest first)
+  const words = [];
+  const seenWord = new Set();
+  for (const q of records.qualitative_results ?? []) {
+    if (!seenWord.has(q.test_name)) {
+      seenWord.add(q.test_name);
+      words.push(q);
+    }
+  }
 
   const conditions = records.conditions ?? [];
   const active = conditions.filter((c) => c.status === "active");
@@ -144,7 +171,7 @@ export default function HealthGlance({ records, analysis, summaryText, summaryLa
         <h2 id="glance-title" className="section-title" style={{ margin: 0 }}>
           <Eye size={20} aria-hidden="true" /> {t.title}
         </h2>
-        <LangSwitch lang={lang} setLang={setLang} label="Language of this box" />
+        <LangSwitch label="Language" />
       </div>
       <p className="small muted" style={{ margin: "0.3rem 0 0" }}>
         {t.intro}
@@ -177,6 +204,26 @@ export default function HealthGlance({ records, analysis, summaryText, summaryLa
             </ul>
           )}
         </Box>
+
+        {words.length > 0 && (
+          <Box title={WORD_BOX[lang]?.title ?? WORD_BOX.en.title} tone={words.some((w) => w.result === "positive") ? "watch" : "fine"}>
+            <ul>
+              {words.map((w) => (
+                <li key={w.test_name}>
+                  <strong>{w.test_name}</strong> <WordBadge result={w.result} />
+                  <div className="small muted">
+                    {w.detail ? `${w.detail} · ` : ""}
+                    {w.test_date}
+                    <Ids ids={[w.report_id]} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="small muted" style={{ margin: "0.3rem 0 0" }}>
+              {WORD_BOX[lang]?.note ?? WORD_BOX.en.note}
+            </p>
+          </Box>
+        )}
 
         <Box title={t.fine} tone="fine">
           {fine.length === 0 ? (
@@ -246,7 +293,7 @@ export default function HealthGlance({ records, analysis, summaryText, summaryLa
 
         <Box title={t.discuss} tone="discuss">
           {!analysis ? (
-            <p className="glance-empty">{t.needAnalysis}</p>
+            <p className="glance-empty">{canAnalyse ? t.needAnalysis : t.none}</p>
           ) : summaryPoints.length + trendPoints.length === 0 ? (
             <p className="glance-empty">{t.none}</p>
           ) : (

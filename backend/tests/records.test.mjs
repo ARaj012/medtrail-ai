@@ -70,7 +70,11 @@ check("patient sees own records", r.status === 200 && r.body.viewer === "patient
   JSON.stringify(r.body).slice(0, 300));
 check("no storage paths leak to the website", !JSON.stringify(r.body).includes("file_path"));
 r = await fn("get-records", other.token, { patient_id: patient.id });
-check("another patient asking for someone's id gets ONLY their own (empty) record",
+// (family mode: a patient_id means "someone else's record", allowed only with an accepted family link)
+check("another patient asking for someone's id is refused (403, no family access)",
+  r.status === 403 && r.body?.error === "no_family_access" && !JSON.stringify(r.body).includes("reports"), JSON.stringify(r.body));
+r = await fn("get-records", other.token, {});
+check("...and still gets only their own (empty) record without patient_id",
   r.status === 200 && r.body.reports.length === 0 && r.body.conditions.length === 0);
 
 // ---------- get-records: doctor (uses Member 3's REAL doctor_has_access, log_access, QR consent)

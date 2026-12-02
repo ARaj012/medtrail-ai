@@ -9,8 +9,8 @@
 // Who:   a logged-in PATIENT whose account has NO reports yet.
 // Only when the secret MEDTRAIL_DEMO_DATA=true (on for this college project; switch off for real use).
 // Request  {}
-// Response { "loaded": true, "reports": 12, "test_results": 49, "conditions": 10, "medications": 4,
-//            "allergies": 0, "bp_readings": 4, "shifted_days": n }
+// Response { "loaded": true, "reports": 12, "test_results": 49, "qualitative_results": 2, "conditions": 10,
+//            "medications": 4, "allergies": 0, "bp_readings": 4, "shifted_days": n }
 // Errors:  401, 403 not_allowed / demo_disabled, 409 already_has_records
 
 import { handle, HttpError, json } from "../_shared/http.ts";
@@ -55,6 +55,8 @@ Deno.serve(handle(async (req) => {
   try {
     const steps: [string, Row[]][] = [
       ["test_results", (demo.test_results as Row[]).map((t) => ({ ...t, ...own(t), test_date: shift(t.test_date) }))],
+      ["qualitative_results", ((demo.qualitative_results ?? []) as Row[]).map((q) => ({ ...own(q), test_name: q.test_name,
+        result: q.result, detail: q.detail ?? null, test_date: shift(q.test_date), lab_name: q.lab_name ?? null }))],
       ["conditions", (demo.conditions as Row[]).map((c) => ({ ...own(c), name: c.name, onset_date: shift(c.onset_date),
         end_date: shift(c.end_date), status: c.status }))],
       ["medications", (demo.medications as Row[]).map((m) => ({ ...own(m), name: m.name, start_date: shift(m.start_date),
@@ -83,6 +85,7 @@ Deno.serve(handle(async (req) => {
 
   return json({
     loaded: true, reports: demo.reports.length, test_results: demo.test_results.length,
+    qualitative_results: (demo.qualitative_results ?? []).length,
     conditions: demo.conditions.length, medications: demo.medications.length, allergies: demo.allergies.length,
     bp_readings: demo.bp_readings.length, shifted_days: shiftDays,
   });

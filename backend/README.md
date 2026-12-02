@@ -32,6 +32,8 @@ migrations in their own files in `supabase/migrations/`.
 | `doctors` | `id` = auth user id | registration number, hospital, `verified` (false until checked) |
 | `reports` | `report_id` (text, `R-xxxxxxxxxxxx`) | one uploaded document; `file_path` in the bucket; `status` uploaded → processing → extracted → confirmed / failed |
 | `test_results` | (`report_id`, `test_name`) | **exactly** the team data contract |
+| `qualitative_results` | (`report_id`, `test_name`) | Positive / Negative tests (Malaria, Dengue NS1, Widal …): `result` positive / negative / equivocal as printed, `detail` (titre, species) |
+| `family_links` | `id` | family mode: a patient lets a family member (own patient account) see, and if allowed upload, their records |
 | `summaries` | `id` | ML analysis (jsonb), patient and doctor summaries, source report ids, grounding status, `summary_status` |
 | `conditions`, `medications`, `allergies`, `bp_readings` | `id` | history items, each with its `report_id` (team proposal) |
 | `access_grants`, `audit_log`, `nominees` | — | designed by Member 3 |
@@ -72,13 +74,14 @@ Errors look like `{"error": "<code>", "message": "<readable text>"}`.
 
 | Function | Who | Request | Response | Status |
 |---|---|---|---|---|
-| `create-upload` | patient | `content_type` (`application/pdf` / `image/jpeg` / `image/png`); optional `report_date`, `report_type`, `facility`, `description` | `report_id`, `file_path`, `upload_token` | deployed |
-| `process-report` | patient (own report) | `report_id` | `source` (`ocr`/`mock`), `method`, `report_date`, `lab_name`, `test_results` (+ `raw_name`, `confidence`, `needs_review`), `unmatched_lines`, `warnings` (not saved yet) | deployed; online uses mock OCR until the OCR service is hosted |
-| `confirm-values` | patient (own report) | `report_id`, `test_results` (edited list) | `saved`, `status: confirmed` | deployed |
+| `create-upload` | patient / family member with upload rights | `content_type` (`application/pdf` / `image/jpeg` / `image/png`); optional `report_date`, `report_type`, `facility`, `description`, `patient_id` (family) | `report_id`, `file_path`, `upload_token` | deployed |
+| `process-report` | patient (own report) / family member with upload rights | `report_id`, `patient_id` (family) | `source` (`ocr`/`mock`), `method`, `report_date`, `lab_name`, `test_results` (+ `raw_name`, `confidence`, `needs_review`), `qualitative_results`, `diagnoses`, `unmatched_lines`, `warnings` (not saved yet) | deployed |
+| `confirm-values` | patient (own report) / family member with upload rights | `report_id`, `test_results` (edited list), optional `qualitative_results`, `conditions`, `patient_id` (family) | `saved`, `qualitative_saved`, `conditions_saved`, `status: confirmed` | deployed |
+| `manage-family` | patient | `action` list / invite / set_upload / end / accept / decline | `i_share`, `shared_with_me` | new (Dec 2026) |
 | `check-duplicates` | patient (own) / verified doctor with consent | `planned_tests`, `patient_id` (doctor) | checker answer, see `../ocr-service/README.md` | deployed; needs the hosted OCR service. Doctors need Member 3's `doctor_has_access(p_doctor, p_patient)`; refused until it exists |
 | `update-profile` | patient | profile fields (any subset; `{}` only reads) | `profile` | deployed |
 | `add-visit-record` | patient | `report_date`, `conditions`, `medications`, `allergies`, `bp_readings` | `report_id`, `saved` (all or nothing) | deployed |
-| `get-records` | patient (own) / verified doctor with consent + audit log | `patient_id` (doctor) | profile, reports (`has_file`), test results, history, `latest_summary` | deployed |
+| `get-records` | patient (own) / family member (active link) / verified doctor with consent + audit log | `patient_id` (doctor, family) | profile, reports (`has_file`), test results, `qualitative_results`, history, `latest_summary`, `viewer` | deployed |
 | `load-demo-data` | patient (empty account only) | `{}` | fills the account with SYNTHETIC Patient B history (12 reports, 49 results; dates shifted so the newest is 30 days old); needs `MEDTRAIL_DEMO_DATA=true` | deployed |
 | `get-report-file` | patient (own) / verified doctor with consent | `report_id`, optional `download` | `signed_url` (works **5 minutes**, one file only), `expires_in`, `file_name` | deployed |
 | `analyze-record` | patient | `language` (`en`/`hi`) | `summary_id`, `summary_status: pending`, `analysis` (risks, trends, screening, …), `source_report_ids` | deployed; needs the hosted ML service |
@@ -103,8 +106,12 @@ Local tests (need `npx supabase start` and `npx supabase functions serve`):
 | `node tests/ml-integration.test.mjs` | 19 | the ML container on port 8000 (loads synthetic Patient B) |
 | `node tests/otp-login.test.mjs` | 12 | local Mailpit inbox (reads the code from the email) |
 | `node tests/file-viewer.test.mjs` | 13 | `MEDTRAIL_PUBLIC_API_URL` in `supabase/functions/.env` |
-| `node tests/records.test.mjs` | 32 | local DB (adds TEST-ONLY stand-ins for Member 3's functions, then drops them) |
-| `node tests/demo-data.test.mjs` | 10 | `MEDTRAIL_DEMO_DATA=true` in `supabase/functions/.env` |
+| `node tests/records.test.mjs` | 35 | local DB with Member 3's real security functions |
+| `node tests/security.test.mjs` | 73 | Member 3's consent, nominees, break-the-glass and audit log |
+| `node tests/demo-data.test.mjs` | 11 | `MEDTRAIL_DEMO_DATA=true` in `supabase/functions/.env` |
+| `node tests/diagnosis.test.mjs` | 10 | `USE_MOCK_OCR=false` and the OCR container on port 8001 |
+| `node tests/words.test.mjs` | 19 | Positive/Negative tests; `USE_MOCK_OCR=false` and the OCR container on port 8001 |
+| `node tests/family.test.mjs` | 33 | family mode; `USE_MOCK_OCR=false` and the OCR container on port 8001 |
 | `node tests/online.test.mjs` | 35 | the LIVE project (creates and deletes 2 synthetic accounts) |
 
 Local containers (from the repository root; the keys come from gitignored `.env` files):

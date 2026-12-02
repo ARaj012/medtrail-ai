@@ -61,14 +61,14 @@ def main() -> None:
     ap.add_argument("--sample", type=int, default=0, help="documents per type (0 = all)")
     args = ap.parse_args()
 
-    stats, examples = {}, {"dx_misses": [], "leaks": [], "price_as_value": [], "bill_results": [], "discharge_results": [], "crashes": []}
+    stats, examples = {}, {"dx_misses": [], "leaks": [], "price_as_value": [], "bill_results": [], "discharge_results": [], "word_results": [], "crashes": []}
     for kind, (csv_name, folder) in SETS.items():
         rows = list(csv.DictReader(open(DATA / csv_name, encoding="utf-8")))
         if args.sample:
             rows = rows[: args.sample]
         s = stats[kind] = {"documents": 0, "crashes": 0, "leaks": 0, "docs_with_results": 0, "results": 0,
                            "price_as_value": 0, "unflagged_price_as_value": 0, "flagged_results": 0, "seconds": 0.0,
-                           "dx_found": 0, "dx_correct": 0, "dx_wrong": 0}
+                           "dx_found": 0, "dx_correct": 0, "dx_wrong": 0, "word_results": 0}
         for row in rows:
             truth = json.loads(row["json_data"])
             s["documents"] += 1
@@ -100,6 +100,10 @@ def main() -> None:
                 if got_dx:
                     s["dx_wrong"] += 1
                 examples["dx_misses"].append(f"{row['filename']}: truth '{truth_dx}', read {got_dx}")
+            # Positive/Negative results: these synthetic documents print none, so every one is a false reading
+            for w in out.get("qualitative_results", []):
+                s["word_results"] += 1
+                examples["word_results"].append(f"{row['filename']}: {w['raw_name']} -> {w['test_name']} = {w['result']}")
             results = out["test_results"]
             s["results"] += len(results)
             s["docs_with_results"] += bool(results)
@@ -118,11 +122,11 @@ def main() -> None:
     DOCS.mkdir(exist_ok=True)
     (DOCS / "kaggle_evaluation.json").write_text(json.dumps({"stats": stats, "examples": examples}, indent=2), encoding="utf-8")
     rows = ["| Type | Documents | Crashes | Privacy leaks | Docs with any test result | Test results | Flagged for review | "
-            "Price read as a value | ...of those NOT flagged | Diagnosis correct | Wrong diagnosis | Avg s/doc |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+            "Price read as a value | ...of those NOT flagged | Diagnosis correct | Wrong diagnosis | Positive/Negative read | Avg s/doc |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for kind, s in stats.items():
         rows.append(f"| {kind} | {s['documents']} | {s['crashes']} | {s['leaks']} | {s['docs_with_results']} | {s['results']} | "
                     f"{s['flagged_results']} | {s['price_as_value']} | {s['unflagged_price_as_value']} | "
-                    f"{s['dx_correct']}/{s['documents']} | {s['dx_wrong']} | "
+                    f"{s['dx_correct']}/{s['documents']} | {s['dx_wrong']} | {s['word_results']} | "
                     f"{s['seconds'] / max(s['documents'], 1):.2f} |")
     md = ["# Privacy and false-reading test: Kaggle noisy medical documents", "",
           "Dataset: *Noisy Medical Document Images (OCR)*, Devkumar Patel, Kaggle 2026, **CC BY-SA 4.0**, 100% synthetic "
@@ -131,6 +135,8 @@ def main() -> None:
           "- **Privacy leaks** must be 0: the documents print fake names, dates of birth, MRNs, NPIs and phone numbers.",
           "- **Bills hold no lab values**, so every test result from a bill is a false reading; it should at least be flagged.",
           "- Discharge summaries may print real-looking lab values; the dataset has no truth for them (listed for a human check).",
+          "- **Diagnosis correct**: the diagnosis printed on the document was read (misspellings fixed only when one known name is clearly closest).",
+          "- **Positive/Negative read** must be 0: these documents print no Malaria / Dengue / Widal style results.",
           "", "## Examples", ""]
     for key, items in examples.items():
         md.append(f"**{key}** ({len(items)}): " + ("; ".join(items[:10]) if items else "none"))

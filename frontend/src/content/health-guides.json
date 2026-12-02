@@ -1,211 +1,766 @@
 {
   "version": 1,
-  "about": "General food and habit guidance per condition, paraphrased ONLY from the cited public pages (read on 2 Dec 2026). Nothing added from elsewhere. Owner: Member 2. Review with a doctor before real use.",
+  "about": "General food and habit guidance per condition, paraphrased ONLY from the cited public pages (read on 2 Dec 2026). Nothing added from elsewhere. Owner: Member 2. Kannada (kn) translated by the team from the English text; have a native Kannada speaker review it. Review with a doctor before real use.",
   "disclaimer": {
     "en": "General information from public health sources, not personal medical advice. Your doctor's or dietitian's advice comes first. Do not stop or change any medicine on your own.",
-    "hi": "यह सार्वजनिक स्वास्थ्य स्रोतों से सामान्य जानकारी है, आपके लिए व्यक्तिगत चिकित्सा सलाह नहीं। आपके डॉक्टर या डाइटीशियन की सलाह सबसे ऊपर है। कोई भी दवा अपने आप बंद न करें और न बदलें।"
+    "hi": "यह सार्वजनिक स्वास्थ्य स्रोतों से सामान्य जानकारी है, आपके लिए व्यक्तिगत चिकित्सा सलाह नहीं। आपके डॉक्टर या डाइटीशियन की सलाह सबसे ऊपर है। कोई भी दवा अपने आप बंद न करें और न बदलें।",
+    "kn": "ಇದು ಸಾರ್ವಜನಿಕ ಆರೋಗ್ಯ ಮೂಲಗಳಿಂದ ಸಾಮಾನ್ಯ ಮಾಹಿತಿ, ನಿಮಗಾಗಿ ವೈಯಕ್ತಿಕ ವೈದ್ಯಕೀಯ ಸಲಹೆಯಲ್ಲ. ನಿಮ್ಮ ವೈದ್ಯರು ಅಥವಾ ಆಹಾರ ತಜ್ಞರ ಸಲಹೆಯೇ ಮೊದಲು. ಯಾವುದೇ ಔಷಧಿಯನ್ನು ನೀವೇ ನಿಲ್ಲಿಸಬೇಡಿ ಅಥವಾ ಬದಲಾಯಿಸಬೇಡಿ."
   },
   "guides": [
     {
       "id": "diabetes",
-      "match": ["diabetes", "diabetic", "prediabetes"],
-      "title": { "en": "Diabetes", "hi": "डायबिटीज़ (शुगर)" },
+      "match": [
+        "diabetes",
+        "diabetic",
+        "prediabetes"
+      ],
+      "title": {
+        "en": "Diabetes",
+        "hi": "डायबिटीज़ (शुगर)",
+        "kn": "ಮಧುಮೇಹ (ಸಕ್ಕರೆ ಕಾಯಿಲೆ)"
+      },
       "eat_more": {
-        "en": ["Fruits and vegetables", "Whole grains such as brown rice, barley, oats", "Proteins: fish, eggs, nuts, beans, lentils (dal), tofu, lean meat", "Low-fat milk and curd"],
-        "hi": ["फल और सब्ज़ियाँ", "साबुत अनाज जैसे ब्राउन राइस, जौ, ओट्स", "प्रोटीन: मछली, अंडे, मेवे, बीन्स, दालें, टोफू, कम चर्बी वाला मांस", "कम वसा वाला दूध और दही"]
+        "en": [
+          "Fruits and vegetables",
+          "Whole grains such as brown rice, barley, oats",
+          "Proteins: fish, eggs, nuts, beans, lentils (dal), tofu, lean meat",
+          "Low-fat milk and curd"
+        ],
+        "hi": [
+          "फल और सब्ज़ियाँ",
+          "साबुत अनाज जैसे ब्राउन राइस, जौ, ओट्स",
+          "प्रोटीन: मछली, अंडे, मेवे, बीन्स, दालें, टोफू, कम चर्बी वाला मांस",
+          "कम वसा वाला दूध और दही"
+        ],
+        "kn": [
+          "ಹಣ್ಣುಗಳು ಮತ್ತು ತರಕಾರಿಗಳು",
+          "ಕಂದು ಅಕ್ಕಿ, ಬಾರ್ಲಿ, ಓಟ್ಸ್‌ನಂತಹ ಪೂರ್ಣ ಧಾನ್ಯಗಳು",
+          "ಪ್ರೋಟೀನ್: ಮೀನು, ಮೊಟ್ಟೆ, ಬೀಜಗಳು, ಕಾಳುಗಳು, ಬೇಳೆ (ದಾಲ್), ಟೋಫು, ಕಡಿಮೆ ಕೊಬ್ಬಿನ ಮಾಂಸ",
+          "ಕಡಿಮೆ ಕೊಬ್ಬಿನ ಹಾಲು ಮತ್ತು ಮೊಸರು"
+        ]
       },
       "limit": {
-        "en": ["Sweets, cakes, ice cream, sweetened cereals", "Sugary drinks: juice, soft drinks, energy drinks", "White rice, white-flour bread; starchy vegetables like potato, corn, peas", "Fried food and foods high in saturated or trans fat", "Salty food", "Alcohol (at most 1 drink a day for women, 2 for men)"],
-        "hi": ["मिठाई, केक, आइसक्रीम, मीठे सीरियल", "मीठे पेय: जूस, कोल्ड ड्रिंक, एनर्जी ड्रिंक", "सफ़ेद चावल, मैदे की ब्रेड; स्टार्च वाली सब्ज़ियाँ जैसे आलू, मक्का, मटर", "तली हुई चीज़ें और ज़्यादा संतृप्त/ट्रांस वसा वाला खाना", "ज़्यादा नमक वाला खाना", "शराब (महिलाएँ दिन में अधिकतम 1, पुरुष अधिकतम 2 ड्रिंक)"]
+        "en": [
+          "Sweets, cakes, ice cream, sweetened cereals",
+          "Sugary drinks: juice, soft drinks, energy drinks",
+          "White rice, white-flour bread; starchy vegetables like potato, corn, peas",
+          "Fried food and foods high in saturated or trans fat",
+          "Salty food",
+          "Alcohol (at most 1 drink a day for women, 2 for men)"
+        ],
+        "hi": [
+          "मिठाई, केक, आइसक्रीम, मीठे सीरियल",
+          "मीठे पेय: जूस, कोल्ड ड्रिंक, एनर्जी ड्रिंक",
+          "सफ़ेद चावल, मैदे की ब्रेड; स्टार्च वाली सब्ज़ियाँ जैसे आलू, मक्का, मटर",
+          "तली हुई चीज़ें और ज़्यादा संतृप्त/ट्रांस वसा वाला खाना",
+          "ज़्यादा नमक वाला खाना",
+          "शराब (महिलाएँ दिन में अधिकतम 1, पुरुष अधिकतम 2 ड्रिंक)"
+        ],
+        "kn": [
+          "ಸಿಹಿತಿಂಡಿ, ಕೇಕ್, ಐಸ್‌ಕ್ರೀಮ್, ಸಿಹಿ ಸೀರಿಯಲ್",
+          "ಸಿಹಿ ಪಾನೀಯಗಳು: ಜ್ಯೂಸ್, ತಂಪು ಪಾನೀಯ, ಎನರ್ಜಿ ಡ್ರಿಂಕ್",
+          "ಬಿಳಿ ಅಕ್ಕಿ, ಮೈದಾ ಬ್ರೆಡ್; ಆಲೂಗಡ್ಡೆ, ಮೆಕ್ಕೆಜೋಳ, ಬಟಾಣಿಯಂತಹ ಪಿಷ್ಟದ ತರಕಾರಿಗಳು",
+          "ಕರಿದ ಆಹಾರ ಮತ್ತು ಸ್ಯಾಚುರೇಟೆಡ್ ಅಥವಾ ಟ್ರಾನ್ಸ್ ಕೊಬ್ಬು ಹೆಚ್ಚಿರುವ ಆಹಾರ",
+          "ಉಪ್ಪು ಹೆಚ್ಚಿರುವ ಆಹಾರ",
+          "ಮದ್ಯ (ಮಹಿಳೆಯರಿಗೆ ದಿನಕ್ಕೆ ಹೆಚ್ಚೆಂದರೆ 1, ಪುರುಷರಿಗೆ 2 ಡ್ರಿಂಕ್)"
+        ]
       },
       "habits": {
-        "en": ["Eat regular, balanced meals at the right times", "Keep carbohydrate amounts similar at each meal (ask your doctor)", "Plan how to follow your eating plan at home and when eating out", "If you use insulin, your doctor may teach you carbohydrate counting"],
-        "hi": ["सही समय पर नियमित, संतुलित भोजन करें", "हर भोजन में कार्बोहाइड्रेट की मात्रा लगभग एक जैसी रखें (डॉक्टर से पूछें)", "घर पर और बाहर खाते समय अपना खान-पान प्लान पहले से सोचें", "इंसुलिन लेते हैं तो डॉक्टर आपको कार्बोहाइड्रेट गिनना सिखा सकते हैं"]
+        "en": [
+          "Eat regular, balanced meals at the right times",
+          "Keep carbohydrate amounts similar at each meal (ask your doctor)",
+          "Plan how to follow your eating plan at home and when eating out",
+          "If you use insulin, your doctor may teach you carbohydrate counting"
+        ],
+        "hi": [
+          "सही समय पर नियमित, संतुलित भोजन करें",
+          "हर भोजन में कार्बोहाइड्रेट की मात्रा लगभग एक जैसी रखें (डॉक्टर से पूछें)",
+          "घर पर और बाहर खाते समय अपना खान-पान प्लान पहले से सोचें",
+          "इंसुलिन लेते हैं तो डॉक्टर आपको कार्बोहाइड्रेट गिनना सिखा सकते हैं"
+        ],
+        "kn": [
+          "ಸರಿಯಾದ ಸಮಯಕ್ಕೆ ನಿಯಮಿತ, ಸಮತೋಲನದ ಊಟ ಮಾಡಿ",
+          "ಪ್ರತಿ ಊಟದಲ್ಲೂ ಕಾರ್ಬೋಹೈಡ್ರೇಟ್ ಪ್ರಮಾಣ ಸುಮಾರು ಒಂದೇ ಇರಲಿ (ವೈದ್ಯರನ್ನು ಕೇಳಿ)",
+          "ಮನೆಯಲ್ಲೂ ಹೊರಗೆ ತಿನ್ನುವಾಗಲೂ ನಿಮ್ಮ ಆಹಾರ ಯೋಜನೆ ಪಾಲಿಸುವುದನ್ನು ಮೊದಲೇ ಯೋಜಿಸಿ",
+          "ನೀವು ಇನ್ಸುಲಿನ್ ಬಳಸುತ್ತಿದ್ದರೆ, ವೈದ್ಯರು ಕಾರ್ಬೋಹೈಡ್ರೇಟ್ ಎಣಿಕೆ ಕಲಿಸಬಹುದು"
+        ]
       },
       "see_doctor_if": {
-        "en": ["You have questions about your diet: no single diet fits everyone"],
-        "hi": ["खान-पान को लेकर कोई सवाल हो: हर व्यक्ति के लिए एक ही डाइट सही नहीं होती"]
+        "en": [
+          "You have questions about your diet: no single diet fits everyone"
+        ],
+        "hi": [
+          "खान-पान को लेकर कोई सवाल हो: हर व्यक्ति के लिए एक ही डाइट सही नहीं होती"
+        ],
+        "kn": [
+          "ನಿಮ್ಮ ಆಹಾರದ ಬಗ್ಗೆ ಪ್ರಶ್ನೆಗಳಿದ್ದರೆ: ಎಲ್ಲರಿಗೂ ಒಂದೇ ಆಹಾರ ಸರಿಹೊಂದುವುದಿಲ್ಲ"
+        ]
       },
-      "sources": [{ "name": "MedlinePlus: Diabetic Diet (U.S. National Library of Medicine)", "url": "https://medlineplus.gov/diabeticdiet.html" }]
+      "sources": [
+        {
+          "name": "MedlinePlus: Diabetic Diet (U.S. National Library of Medicine)",
+          "url": "https://medlineplus.gov/diabeticdiet.html"
+        }
+      ]
     },
     {
       "id": "high_blood_pressure",
-      "match": ["hypertension", "high blood pressure", "hypertensive"],
-      "title": { "en": "High blood pressure", "hi": "हाई ब्लड प्रेशर (बीपी)" },
+      "match": [
+        "hypertension",
+        "high blood pressure",
+        "hypertensive"
+      ],
+      "title": {
+        "en": "High blood pressure",
+        "hi": "हाई ब्लड प्रेशर (बीपी)",
+        "kn": "ಅಧಿಕ ರಕ್ತದೊತ್ತಡ (ಬಿಪಿ)"
+      },
       "eat_more": {
-        "en": ["Vegetables (4 to 5 servings a day)", "Fruits (4 to 5 servings a day)", "Low-fat or fat-free milk and curd (2 to 3 servings a day)", "Whole grains", "Beans, seeds and nuts (4 to 5 servings a week)", "Foods rich in potassium, calcium, magnesium and fibre"],
-        "hi": ["सब्ज़ियाँ (दिन में 4–5 सर्विंग)", "फल (दिन में 4–5 सर्विंग)", "कम वसा या बिना वसा का दूध और दही (दिन में 2–3 सर्विंग)", "साबुत अनाज", "बीन्स, बीज और मेवे (हफ़्ते में 4–5 सर्विंग)", "पोटैशियम, कैल्शियम, मैग्नीशियम और फ़ाइबर वाले खाद्य पदार्थ"]
+        "en": [
+          "Vegetables (4 to 5 servings a day)",
+          "Fruits (4 to 5 servings a day)",
+          "Low-fat or fat-free milk and curd (2 to 3 servings a day)",
+          "Whole grains",
+          "Beans, seeds and nuts (4 to 5 servings a week)",
+          "Foods rich in potassium, calcium, magnesium and fibre"
+        ],
+        "hi": [
+          "सब्ज़ियाँ (दिन में 4–5 सर्विंग)",
+          "फल (दिन में 4–5 सर्विंग)",
+          "कम वसा या बिना वसा का दूध और दही (दिन में 2–3 सर्विंग)",
+          "साबुत अनाज",
+          "बीन्स, बीज और मेवे (हफ़्ते में 4–5 सर्विंग)",
+          "पोटैशियम, कैल्शियम, मैग्नीशियम और फ़ाइबर वाले खाद्य पदार्थ"
+        ],
+        "kn": [
+          "ತರಕಾರಿಗಳು (ದಿನಕ್ಕೆ 4 ರಿಂದ 5 ಭಾಗ)",
+          "ಹಣ್ಣುಗಳು (ದಿನಕ್ಕೆ 4 ರಿಂದ 5 ಭಾಗ)",
+          "ಕಡಿಮೆ ಕೊಬ್ಬಿನ ಅಥವಾ ಕೊಬ್ಬುರಹಿತ ಹಾಲು ಮತ್ತು ಮೊಸರು (ದಿನಕ್ಕೆ 2 ರಿಂದ 3 ಭಾಗ)",
+          "ಪೂರ್ಣ ಧಾನ್ಯಗಳು",
+          "ಕಾಳುಗಳು, ಬೀಜಗಳು ಮತ್ತು ಒಣಹಣ್ಣು-ಬೀಜಗಳು (ವಾರಕ್ಕೆ 4 ರಿಂದ 5 ಭಾಗ)",
+          "ಪೊಟ್ಯಾಸಿಯಮ್, ಕ್ಯಾಲ್ಸಿಯಮ್, ಮೆಗ್ನೀಸಿಯಮ್ ಮತ್ತು ನಾರು ಹೆಚ್ಚಿರುವ ಆಹಾರ"
+        ]
       },
       "limit": {
-        "en": ["Salt: about 2,300 mg sodium a day for most people, 1,500 mg if your doctor advises", "Salty foods: pickles, olives, processed meat, ketchup, soy sauce", "Red meat, sweets and sugary drinks", "Alcohol (at most 1 drink a day for women, 1 to 2 for men; non-drinkers should not start)"],
-        "hi": ["नमक: ज़्यादातर लोगों के लिए दिन में लगभग 2,300 mg सोडियम, डॉक्टर कहें तो 1,500 mg", "नमकीन चीज़ें: अचार, जैतून, प्रोसेस्ड मांस, केचप, सोया सॉस", "लाल मांस, मिठाई और मीठे पेय", "शराब (महिलाएँ अधिकतम 1, पुरुष 1–2 ड्रिंक; जो नहीं पीते वे शुरू न करें)"]
+        "en": [
+          "Salt: about 2,300 mg sodium a day for most people, 1,500 mg if your doctor advises",
+          "Salty foods: pickles, olives, processed meat, ketchup, soy sauce",
+          "Red meat, sweets and sugary drinks",
+          "Alcohol (at most 1 drink a day for women, 1 to 2 for men; non-drinkers should not start)"
+        ],
+        "hi": [
+          "नमक: ज़्यादातर लोगों के लिए दिन में लगभग 2,300 mg सोडियम, डॉक्टर कहें तो 1,500 mg",
+          "नमकीन चीज़ें: अचार, जैतून, प्रोसेस्ड मांस, केचप, सोया सॉस",
+          "लाल मांस, मिठाई और मीठे पेय",
+          "शराब (महिलाएँ अधिकतम 1, पुरुष 1–2 ड्रिंक; जो नहीं पीते वे शुरू न करें)"
+        ],
+        "kn": [
+          "ಉಪ್ಪು: ಹೆಚ್ಚಿನವರಿಗೆ ದಿನಕ್ಕೆ ಸುಮಾರು 2,300 ಮಿ.ಗ್ರಾಂ ಸೋಡಿಯಂ, ವೈದ್ಯರು ಹೇಳಿದರೆ 1,500 ಮಿ.ಗ್ರಾಂ",
+          "ಉಪ್ಪಿನ ಆಹಾರ: ಉಪ್ಪಿನಕಾಯಿ, ಆಲಿವ್, ಸಂಸ್ಕರಿಸಿದ ಮಾಂಸ, ಕೆಚಪ್, ಸೋಯಾ ಸಾಸ್",
+          "ಕೆಂಪು ಮಾಂಸ, ಸಿಹಿತಿಂಡಿ ಮತ್ತು ಸಿಹಿ ಪಾನೀಯಗಳು",
+          "ಮದ್ಯ (ಮಹಿಳೆಯರಿಗೆ ದಿನಕ್ಕೆ ಹೆಚ್ಚೆಂದರೆ 1, ಪುರುಷರಿಗೆ 1 ರಿಂದ 2; ಕುಡಿಯದವರು ಶುರು ಮಾಡಬಾರದು)"
+        ]
       },
       "habits": {
-        "en": ["Change eating habits slowly, step by step", "At least 30 minutes of moderate exercise on most days", "Use herbs, spices, lemon or vinegar instead of salt", "Do not stop your BP medicine; tell your doctor about your diet"],
-        "hi": ["खान-पान की आदतें धीरे-धीरे बदलें", "ज़्यादातर दिनों में कम से कम 30 मिनट मध्यम व्यायाम", "नमक की जगह जड़ी-बूटी, मसाले, नींबू या सिरका इस्तेमाल करें", "बीपी की दवा बंद न करें; डॉक्टर को अपनी डाइट के बारे में बताएं"]
+        "en": [
+          "Change eating habits slowly, step by step",
+          "At least 30 minutes of moderate exercise on most days",
+          "Use herbs, spices, lemon or vinegar instead of salt",
+          "Do not stop your BP medicine; tell your doctor about your diet"
+        ],
+        "hi": [
+          "खान-पान की आदतें धीरे-धीरे बदलें",
+          "ज़्यादातर दिनों में कम से कम 30 मिनट मध्यम व्यायाम",
+          "नमक की जगह जड़ी-बूटी, मसाले, नींबू या सिरका इस्तेमाल करें",
+          "बीपी की दवा बंद न करें; डॉक्टर को अपनी डाइट के बारे में बताएं"
+        ],
+        "kn": [
+          "ಆಹಾರ ಅಭ್ಯಾಸಗಳನ್ನು ನಿಧಾನವಾಗಿ, ಹಂತ ಹಂತವಾಗಿ ಬದಲಾಯಿಸಿ",
+          "ಹೆಚ್ಚಿನ ದಿನಗಳಲ್ಲಿ ಕನಿಷ್ಠ 30 ನಿಮಿಷ ಮಧ್ಯಮ ವ್ಯಾಯಾಮ",
+          "ಉಪ್ಪಿನ ಬದಲು ಸೊಪ್ಪು, ಮಸಾಲೆ, ನಿಂಬೆ ಅಥವಾ ವಿನೆಗರ್ ಬಳಸಿ",
+          "ಬಿಪಿ ಔಷಧಿ ನಿಲ್ಲಿಸಬೇಡಿ; ನಿಮ್ಮ ಆಹಾರದ ಬಗ್ಗೆ ವೈದ್ಯರಿಗೆ ತಿಳಿಸಿ"
+        ]
       },
       "see_doctor_if": {
-        "en": ["You take blood pressure medicine and change your diet"],
-        "hi": ["आप बीपी की दवा लेते हैं और अपनी डाइट बदल रहे हैं"]
+        "en": [
+          "You take blood pressure medicine and change your diet"
+        ],
+        "hi": [
+          "आप बीपी की दवा लेते हैं और अपनी डाइट बदल रहे हैं"
+        ],
+        "kn": [
+          "ನೀವು ಬಿಪಿ ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದ್ದು ಆಹಾರ ಬದಲಾಯಿಸಿದರೆ"
+        ]
       },
-      "sources": [{ "name": "MedlinePlus: DASH diet to lower high blood pressure", "url": "https://medlineplus.gov/ency/patientinstructions/000770.htm" }]
+      "sources": [
+        {
+          "name": "MedlinePlus: DASH diet to lower high blood pressure",
+          "url": "https://medlineplus.gov/ency/patientinstructions/000770.htm"
+        }
+      ]
     },
     {
       "id": "kidney_disease",
-      "match": ["kidney", "renal", "nephropathy", "ckd"],
-      "title": { "en": "Chronic kidney disease", "hi": "किडनी की पुरानी बीमारी (CKD)" },
+      "match": [
+        "kidney",
+        "renal",
+        "nephropathy",
+        "ckd"
+      ],
+      "title": {
+        "en": "Chronic kidney disease",
+        "hi": "किडनी की पुरानी बीमारी (CKD)",
+        "kn": "ದೀರ್ಘಕಾಲದ ಮೂತ್ರಪಿಂಡ (ಕಿಡ್ನಿ) ಕಾಯಿಲೆ"
+      },
       "eat_more": {
-        "en": ["Enough calories to stay at a healthy weight (ask your doctor what it is)", "Healthier oils such as olive, canola or safflower oil", "If your doctor limits potassium: lower-potassium fruits (apple, pear, grapes, berries, pineapple, watermelon) and vegetables (cabbage, cauliflower, carrot, cucumber, onion)"],
-        "hi": ["स्वस्थ वज़न बनाए रखने लायक पर्याप्त कैलोरी (डॉक्टर से अपना सही वज़न पूछें)", "अच्छे तेल जैसे ऑलिव, कैनोला या सैफ़्लावर तेल", "अगर डॉक्टर पोटैशियम कम करने को कहें: कम पोटैशियम वाले फल (सेब, नाशपाती, अंगूर, बेरी, अनानास, तरबूज़) और सब्ज़ियाँ (पत्तागोभी, फूलगोभी, गाजर, खीरा, प्याज़)"]
+        "en": [
+          "Enough calories to stay at a healthy weight (ask your doctor what it is)",
+          "Healthier oils such as olive, canola or safflower oil",
+          "If your doctor limits potassium: lower-potassium fruits (apple, pear, grapes, berries, pineapple, watermelon) and vegetables (cabbage, cauliflower, carrot, cucumber, onion)"
+        ],
+        "hi": [
+          "स्वस्थ वज़न बनाए रखने लायक पर्याप्त कैलोरी (डॉक्टर से अपना सही वज़न पूछें)",
+          "अच्छे तेल जैसे ऑलिव, कैनोला या सैफ़्लावर तेल",
+          "अगर डॉक्टर पोटैशियम कम करने को कहें: कम पोटैशियम वाले फल (सेब, नाशपाती, अंगूर, बेरी, अनानास, तरबूज़) और सब्ज़ियाँ (पत्तागोभी, फूलगोभी, गाजर, खीरा, प्याज़)"
+        ],
+        "kn": [
+          "ಆರೋಗ್ಯಕರ ತೂಕದಲ್ಲಿರಲು ಸಾಕಷ್ಟು ಕ್ಯಾಲೊರಿ (ಎಷ್ಟು ಎಂದು ವೈದ್ಯರನ್ನು ಕೇಳಿ)",
+          "ಆಲಿವ್, ಕ್ಯಾನೋಲಾ ಅಥವಾ ಕುಸುಬೆ ಎಣ್ಣೆಯಂತಹ ಉತ್ತಮ ಎಣ್ಣೆಗಳು",
+          "ವೈದ್ಯರು ಪೊಟ್ಯಾಸಿಯಮ್ ಮಿತಿಗೊಳಿಸಿದರೆ: ಕಡಿಮೆ ಪೊಟ್ಯಾಸಿಯಮ್ ಹಣ್ಣುಗಳು (ಸೇಬು, ಪೇರಳೆ, ದ್ರಾಕ್ಷಿ, ಬೆರ್ರಿ, ಅನಾನಸ್, ಕಲ್ಲಂಗಡಿ) ಮತ್ತು ತರಕಾರಿಗಳು (ಎಲೆಕೋಸು, ಹೂಕೋಸು, ಕ್ಯಾರೆಟ್, ಸೌತೆಕಾಯಿ, ಈರುಳ್ಳಿ)"
+        ]
       },
       "limit": {
-        "en": ["Salt and salty foods; also salt substitutes, because they contain potassium", "Only if your doctor says so: high-potassium foods (orange, banana, tomato, potato, cooked spinach)", "Only if your doctor says so: milk, curd and cheese (high in phosphorus)", "Protein and fluids: the right amount depends on your stage; your doctor decides"],
-        "hi": ["नमक और नमकीन खाना; साथ ही 'नमक के विकल्प' भी, क्योंकि उनमें पोटैशियम होता है", "सिर्फ़ डॉक्टर कहें तो: ज़्यादा पोटैशियम वाले खाद्य (संतरा, केला, टमाटर, आलू, पका पालक)", "सिर्फ़ डॉक्टर कहें तो: दूध, दही और पनीर (इनमें फ़ॉस्फ़ोरस ज़्यादा होता है)", "प्रोटीन और पानी की मात्रा आपकी बीमारी की स्टेज पर निर्भर है; यह डॉक्टर तय करेंगे"]
+        "en": [
+          "Salt and salty foods; also salt substitutes, because they contain potassium",
+          "Only if your doctor says so: high-potassium foods (orange, banana, tomato, potato, cooked spinach)",
+          "Only if your doctor says so: milk, curd and cheese (high in phosphorus)",
+          "Protein and fluids: the right amount depends on your stage; your doctor decides"
+        ],
+        "hi": [
+          "नमक और नमकीन खाना; साथ ही 'नमक के विकल्प' भी, क्योंकि उनमें पोटैशियम होता है",
+          "सिर्फ़ डॉक्टर कहें तो: ज़्यादा पोटैशियम वाले खाद्य (संतरा, केला, टमाटर, आलू, पका पालक)",
+          "सिर्फ़ डॉक्टर कहें तो: दूध, दही और पनीर (इनमें फ़ॉस्फ़ोरस ज़्यादा होता है)",
+          "प्रोटीन और पानी की मात्रा आपकी बीमारी की स्टेज पर निर्भर है; यह डॉक्टर तय करेंगे"
+        ],
+        "kn": [
+          "ಉಪ್ಪು ಮತ್ತು ಉಪ್ಪಿನ ಆಹಾರ; ಉಪ್ಪಿನ ಬದಲಿಗಳೂ ಕೂಡ, ಏಕೆಂದರೆ ಅವುಗಳಲ್ಲಿ ಪೊಟ್ಯಾಸಿಯಮ್ ಇರುತ್ತದೆ",
+          "ವೈದ್ಯರು ಹೇಳಿದರೆ ಮಾತ್ರ: ಹೆಚ್ಚು ಪೊಟ್ಯಾಸಿಯಮ್ ಇರುವ ಆಹಾರ (ಕಿತ್ತಳೆ, ಬಾಳೆಹಣ್ಣು, ಟೊಮೆಟೊ, ಆಲೂಗಡ್ಡೆ, ಬೇಯಿಸಿದ ಪಾಲಕ್)",
+          "ವೈದ್ಯರು ಹೇಳಿದರೆ ಮಾತ್ರ: ಹಾಲು, ಮೊಸರು ಮತ್ತು ಚೀಸ್ (ಫಾಸ್ಫರಸ್ ಹೆಚ್ಚು)",
+          "ಪ್ರೋಟೀನ್ ಮತ್ತು ದ್ರವಗಳು: ಸರಿಯಾದ ಪ್ರಮಾಣ ನಿಮ್ಮ ಹಂತವನ್ನು ಅವಲಂಬಿಸಿದೆ; ವೈದ್ಯರು ನಿರ್ಧರಿಸುತ್ತಾರೆ"
+        ]
       },
       "habits": {
-        "en": ["Ask your doctor to refer you to a dietitian: kidney diets are individual", "Read labels; choose low-sodium or no-salt-added products", "Take calcium or vitamin D only if your doctor advises"],
-        "hi": ["डॉक्टर से डाइटीशियन के पास भेजने को कहें: किडनी की डाइट हर व्यक्ति के लिए अलग होती है", "लेबल पढ़ें; कम सोडियम या बिना नमक वाले उत्पाद चुनें", "कैल्शियम या विटामिन D सिर्फ़ डॉक्टर की सलाह पर लें"]
+        "en": [
+          "Ask your doctor to refer you to a dietitian: kidney diets are individual",
+          "Read labels; choose low-sodium or no-salt-added products",
+          "Take calcium or vitamin D only if your doctor advises"
+        ],
+        "hi": [
+          "डॉक्टर से डाइटीशियन के पास भेजने को कहें: किडनी की डाइट हर व्यक्ति के लिए अलग होती है",
+          "लेबल पढ़ें; कम सोडियम या बिना नमक वाले उत्पाद चुनें",
+          "कैल्शियम या विटामिन D सिर्फ़ डॉक्टर की सलाह पर लें"
+        ],
+        "kn": [
+          "ಆಹಾರ ತಜ್ಞರ ಬಳಿ ಕಳುಹಿಸಲು ವೈದ್ಯರನ್ನು ಕೇಳಿ: ಕಿಡ್ನಿ ಆಹಾರ ಪ್ರತಿಯೊಬ್ಬರಿಗೂ ಬೇರೆ",
+          "ಲೇಬಲ್ ಓದಿ; ಕಡಿಮೆ ಸೋಡಿಯಂ ಅಥವಾ ಉಪ್ಪು ಸೇರಿಸದ ಉತ್ಪನ್ನಗಳನ್ನು ಆರಿಸಿ",
+          "ವೈದ್ಯರು ಹೇಳಿದರೆ ಮಾತ್ರ ಕ್ಯಾಲ್ಸಿಯಮ್ ಅಥವಾ ವಿಟಮಿನ್ ಡಿ ತೆಗೆದುಕೊಳ್ಳಿ"
+        ]
       },
       "see_doctor_if": {
-        "en": ["Shortness of breath from fluid build-up: this is an emergency, get care immediately", "Signs of too much potassium can mean dangerous heart rhythm problems: follow your doctor's limits"],
-        "hi": ["शरीर में पानी जमा होने से साँस फूलना: यह आपात स्थिति है, तुरंत इलाज लें", "पोटैशियम ज़्यादा होने से दिल की धड़कन में ख़तरनाक गड़बड़ी हो सकती है: डॉक्टर की बताई सीमा मानें"]
+        "en": [
+          "Shortness of breath from fluid build-up: this is an emergency, get care immediately",
+          "Signs of too much potassium can mean dangerous heart rhythm problems: follow your doctor's limits"
+        ],
+        "hi": [
+          "शरीर में पानी जमा होने से साँस फूलना: यह आपात स्थिति है, तुरंत इलाज लें",
+          "पोटैशियम ज़्यादा होने से दिल की धड़कन में ख़तरनाक गड़बड़ी हो सकती है: डॉक्टर की बताई सीमा मानें"
+        ],
+        "kn": [
+          "ದ್ರವ ಶೇಖರಣೆಯಿಂದ ಉಸಿರಾಟದ ತೊಂದರೆ: ಇದು ತುರ್ತು ಪರಿಸ್ಥಿತಿ, ತಕ್ಷಣ ಚಿಕಿತ್ಸೆ ಪಡೆಯಿರಿ",
+          "ಪೊಟ್ಯಾಸಿಯಮ್ ಹೆಚ್ಚಾದರೆ ಅಪಾಯಕಾರಿ ಹೃದಯ ಬಡಿತದ ತೊಂದರೆ ಆಗಬಹುದು: ವೈದ್ಯರ ಮಿತಿಗಳನ್ನು ಪಾಲಿಸಿ"
+        ]
       },
-      "sources": [{ "name": "MedlinePlus: Diet - chronic kidney disease", "url": "https://medlineplus.gov/ency/article/002442.htm" }]
+      "sources": [
+        {
+          "name": "MedlinePlus: Diet - chronic kidney disease",
+          "url": "https://medlineplus.gov/ency/article/002442.htm"
+        }
+      ]
     },
     {
       "id": "high_cholesterol",
-      "match": ["cholesterol", "hyperlipid", "dyslipid", "hypertriglycerid", "lipid"],
-      "title": { "en": "High cholesterol", "hi": "हाई कोलेस्ट्रॉल" },
+      "match": [
+        "cholesterol",
+        "hyperlipid",
+        "dyslipid",
+        "hypertriglycerid",
+        "lipid"
+      ],
+      "title": {
+        "en": "High cholesterol",
+        "hi": "हाई कोलेस्ट्रॉल",
+        "kn": "ಅಧಿಕ ಕೊಲೆಸ್ಟ್ರಾಲ್"
+      },
       "eat_more": {
-        "en": ["A variety of healthy foods: fruits, vegetables, whole grains, lean protein", "Only enough calories to stay at a healthy weight"],
-        "hi": ["तरह-तरह का पौष्टिक खाना: फल, सब्ज़ियाँ, साबुत अनाज, कम चर्बी वाला प्रोटीन", "उतनी ही कैलोरी जितनी स्वस्थ वज़न के लिए ज़रूरी हो"]
+        "en": [
+          "A variety of healthy foods: fruits, vegetables, whole grains, lean protein",
+          "Only enough calories to stay at a healthy weight"
+        ],
+        "hi": [
+          "तरह-तरह का पौष्टिक खाना: फल, सब्ज़ियाँ, साबुत अनाज, कम चर्बी वाला प्रोटीन",
+          "उतनी ही कैलोरी जितनी स्वस्थ वज़न के लिए ज़रूरी हो"
+        ],
+        "kn": [
+          "ವಿವಿಧ ಆರೋಗ್ಯಕರ ಆಹಾರ: ಹಣ್ಣು, ತರಕಾರಿ, ಪೂರ್ಣ ಧಾನ್ಯ, ಕಡಿಮೆ ಕೊಬ್ಬಿನ ಪ್ರೋಟೀನ್",
+          "ಆರೋಗ್ಯಕರ ತೂಕದಲ್ಲಿರಲು ಬೇಕಾದಷ್ಟು ಕ್ಯಾಲೊರಿ ಮಾತ್ರ"
+        ]
       },
       "limit": {
-        "en": ["Saturated fat and trans fat", "Supplements without asking your doctor: many lack evidence and can interact with medicines"],
-        "hi": ["संतृप्त वसा (saturated fat) और ट्रांस वसा", "बिना डॉक्टर से पूछे सप्लीमेंट: कई का असर साबित नहीं है और ये दवाओं के साथ टकरा सकते हैं"]
+        "en": [
+          "Saturated fat and trans fat",
+          "Supplements without asking your doctor: many lack evidence and can interact with medicines"
+        ],
+        "hi": [
+          "संतृप्त वसा (saturated fat) और ट्रांस वसा",
+          "बिना डॉक्टर से पूछे सप्लीमेंट: कई का असर साबित नहीं है और ये दवाओं के साथ टकरा सकते हैं"
+        ],
+        "kn": [
+          "ಸ್ಯಾಚುರೇಟೆಡ್ ಕೊಬ್ಬು ಮತ್ತು ಟ್ರಾನ್ಸ್ ಕೊಬ್ಬು",
+          "ವೈದ್ಯರನ್ನು ಕೇಳದೆ ಪೂರಕಗಳು (ಸಪ್ಲಿಮೆಂಟ್): ಹಲವಕ್ಕೆ ಪುರಾವೆ ಇಲ್ಲ ಮತ್ತು ಔಷಧಿಗಳ ಜೊತೆ ಪ್ರತಿಕ್ರಿಯಿಸಬಹುದು"
+        ]
       },
       "habits": {
-        "en": ["Reach and keep a healthy weight", "Regular physical activity (ask your doctor what suits you)", "Do not smoke", "Manage stress; sleep 7 to 9 hours", "Keep these habits even if you take cholesterol medicine"],
-        "hi": ["स्वस्थ वज़न पाएं और बनाए रखें", "नियमित शारीरिक गतिविधि (डॉक्टर से पूछें कितनी सही है)", "धूम्रपान न करें", "तनाव कम करें; 7–9 घंटे की नींद लें", "कोलेस्ट्रॉल की दवा लेते हों तब भी ये आदतें जारी रखें"]
+        "en": [
+          "Reach and keep a healthy weight",
+          "Regular physical activity (ask your doctor what suits you)",
+          "Do not smoke",
+          "Manage stress; sleep 7 to 9 hours",
+          "Keep these habits even if you take cholesterol medicine"
+        ],
+        "hi": [
+          "स्वस्थ वज़न पाएं और बनाए रखें",
+          "नियमित शारीरिक गतिविधि (डॉक्टर से पूछें कितनी सही है)",
+          "धूम्रपान न करें",
+          "तनाव कम करें; 7–9 घंटे की नींद लें",
+          "कोलेस्ट्रॉल की दवा लेते हों तब भी ये आदतें जारी रखें"
+        ],
+        "kn": [
+          "ಆರೋಗ್ಯಕರ ತೂಕ ತಲುಪಿ ಕಾಪಾಡಿಕೊಳ್ಳಿ",
+          "ನಿಯಮಿತ ದೈಹಿಕ ಚಟುವಟಿಕೆ (ನಿಮಗೆ ಯಾವುದು ಸೂಕ್ತ ಎಂದು ವೈದ್ಯರನ್ನು ಕೇಳಿ)",
+          "ಧೂಮಪಾನ ಮಾಡಬೇಡಿ",
+          "ಒತ್ತಡ ನಿಯಂತ್ರಿಸಿ; 7 ರಿಂದ 9 ಗಂಟೆ ನಿದ್ರೆ ಮಾಡಿ",
+          "ಕೊಲೆಸ್ಟ್ರಾಲ್ ಔಷಧಿ ತೆಗೆದುಕೊಂಡರೂ ಈ ಅಭ್ಯಾಸಗಳನ್ನು ಮುಂದುವರಿಸಿ"
+        ]
       },
       "see_doctor_if": {
-        "en": ["Before starting any supplement or a new exercise plan"],
-        "hi": ["कोई भी सप्लीमेंट या नया व्यायाम शुरू करने से पहले"]
+        "en": [
+          "Before starting any supplement or a new exercise plan"
+        ],
+        "hi": [
+          "कोई भी सप्लीमेंट या नया व्यायाम शुरू करने से पहले"
+        ],
+        "kn": [
+          "ಯಾವುದೇ ಪೂರಕ ಅಥವಾ ಹೊಸ ವ್ಯಾಯಾಮ ಯೋಜನೆ ಶುರು ಮಾಡುವ ಮೊದಲು"
+        ]
       },
-      "sources": [{ "name": "MedlinePlus: How to Lower Cholesterol", "url": "https://medlineplus.gov/howtolowercholesterol.html" }]
+      "sources": [
+        {
+          "name": "MedlinePlus: How to Lower Cholesterol",
+          "url": "https://medlineplus.gov/howtolowercholesterol.html"
+        }
+      ]
     },
     {
       "id": "anaemia",
-      "match": ["anaemia", "anemia"],
-      "title": { "en": "Iron deficiency anaemia", "hi": "आयरन की कमी से खून की कमी (एनीमिया)" },
+      "match": [
+        "anaemia",
+        "anemia"
+      ],
+      "title": {
+        "en": "Iron deficiency anaemia",
+        "hi": "आयरन की कमी से खून की कमी (एनीमिया)",
+        "kn": "ಕಬ್ಬಿಣದ ಕೊರತೆಯ ರಕ್ತಹೀನತೆ (ಅನೀಮಿಯಾ)"
+      },
       "eat_more": {
-        "en": ["Dark-green leafy vegetables", "Pulses: beans, peas, lentils (dal), chickpeas", "Iron-fortified cereals and bread", "Dried fruit such as apricots, prunes, raisins", "Nuts; meat (if you eat it)"],
-        "hi": ["गहरे हरे पत्तेदार सब्ज़ियाँ", "दालें: बीन्स, मटर, दाल, छोले", "आयरन मिलाए गए सीरियल और ब्रेड", "सूखे मेवे जैसे खुबानी, आलूबुखारा, किशमिश", "मेवे; मांस (अगर खाते हैं)"]
+        "en": [
+          "Dark-green leafy vegetables",
+          "Pulses: beans, peas, lentils (dal), chickpeas",
+          "Iron-fortified cereals and bread",
+          "Dried fruit such as apricots, prunes, raisins",
+          "Nuts; meat (if you eat it)"
+        ],
+        "hi": [
+          "गहरे हरे पत्तेदार सब्ज़ियाँ",
+          "दालें: बीन्स, मटर, दाल, छोले",
+          "आयरन मिलाए गए सीरियल और ब्रेड",
+          "सूखे मेवे जैसे खुबानी, आलूबुखारा, किशमिश",
+          "मेवे; मांस (अगर खाते हैं)"
+        ],
+        "kn": [
+          "ಕಡು ಹಸಿರು ಸೊಪ್ಪು",
+          "ಬೇಳೆಕಾಳುಗಳು: ಕಾಳು, ಬಟಾಣಿ, ಬೇಳೆ (ದಾಲ್), ಕಡಲೆ",
+          "ಕಬ್ಬಿಣ ಸೇರಿಸಿದ ಸೀರಿಯಲ್ ಮತ್ತು ಬ್ರೆಡ್",
+          "ಏಪ್ರಿಕಾಟ್, ಒಣ ಪ್ಲಮ್, ಒಣದ್ರಾಕ್ಷಿಯಂತಹ ಒಣಹಣ್ಣುಗಳು",
+          "ಬೀಜಗಳು; ಮಾಂಸ (ನೀವು ತಿನ್ನುವುದಾದರೆ)"
+        ]
       },
       "limit": {
-        "en": ["Large amounts of tea and coffee: they make iron harder to absorb", "Large amounts of milk and dairy: same reason", "Painkillers like ibuprofen or aspirin without advice: they can cause bleeding"],
-        "hi": ["ज़्यादा चाय और कॉफ़ी: इनसे आयरन कम सोखा जाता है", "ज़्यादा दूध और डेयरी: इसी कारण से", "बिना सलाह के आइबुप्रोफ़ेन या एस्पिरिन जैसी दर्द की दवाएँ: इनसे ख़ून बह सकता है"]
+        "en": [
+          "Large amounts of tea and coffee: they make iron harder to absorb",
+          "Large amounts of milk and dairy: same reason",
+          "Painkillers like ibuprofen or aspirin without advice: they can cause bleeding"
+        ],
+        "hi": [
+          "ज़्यादा चाय और कॉफ़ी: इनसे आयरन कम सोखा जाता है",
+          "ज़्यादा दूध और डेयरी: इसी कारण से",
+          "बिना सलाह के आइबुप्रोफ़ेन या एस्पिरिन जैसी दर्द की दवाएँ: इनसे ख़ून बह सकता है"
+        ],
+        "kn": [
+          "ಹೆಚ್ಚು ಚಹಾ ಮತ್ತು ಕಾಫಿ: ಕಬ್ಬಿಣ ಹೀರಿಕೊಳ್ಳುವುದನ್ನು ಕಷ್ಟಗೊಳಿಸುತ್ತವೆ",
+          "ಹೆಚ್ಚು ಹಾಲು ಮತ್ತು ಹಾಲಿನ ಉತ್ಪನ್ನಗಳು: ಅದೇ ಕಾರಣ",
+          "ಸಲಹೆ ಇಲ್ಲದೆ ಐಬುಪ್ರೊಫೆನ್ ಅಥವಾ ಆಸ್ಪಿರಿನ್‌ನಂತಹ ನೋವು ನಿವಾರಕಗಳು: ರಕ್ತಸ್ರಾವ ಉಂಟುಮಾಡಬಹುದು"
+        ]
       },
       "habits": {
-        "en": ["If your doctor prescribes iron tablets, take them for as long as advised (often about 6 months)", "Take iron tablets with or soon after food if they upset your stomach", "Keep iron tablets away from children: an overdose can be fatal", "Expect repeat blood tests to check your levels"],
-        "hi": ["डॉक्टर आयरन की गोली दें तो जितने समय कहें उतना लें (अक्सर लगभग 6 महीने)", "पेट ख़राब हो तो गोली खाने के साथ या तुरंत बाद लें", "आयरन की गोलियाँ बच्चों से दूर रखें: ज़्यादा मात्रा जानलेवा हो सकती है", "स्तर जाँचने के लिए दोबारा ख़ून की जाँच होगी"]
+        "en": [
+          "If your doctor prescribes iron tablets, take them for as long as advised (often about 6 months)",
+          "Take iron tablets with or soon after food if they upset your stomach",
+          "Keep iron tablets away from children: an overdose can be fatal",
+          "Expect repeat blood tests to check your levels"
+        ],
+        "hi": [
+          "डॉक्टर आयरन की गोली दें तो जितने समय कहें उतना लें (अक्सर लगभग 6 महीने)",
+          "पेट ख़राब हो तो गोली खाने के साथ या तुरंत बाद लें",
+          "आयरन की गोलियाँ बच्चों से दूर रखें: ज़्यादा मात्रा जानलेवा हो सकती है",
+          "स्तर जाँचने के लिए दोबारा ख़ून की जाँच होगी"
+        ],
+        "kn": [
+          "ವೈದ್ಯರು ಕಬ್ಬಿಣದ ಮಾತ್ರೆ ಕೊಟ್ಟರೆ, ಹೇಳಿದಷ್ಟು ಕಾಲ ತೆಗೆದುಕೊಳ್ಳಿ (ಹೆಚ್ಚಾಗಿ ಸುಮಾರು 6 ತಿಂಗಳು)",
+          "ಹೊಟ್ಟೆ ಕೆಟ್ಟರೆ ಕಬ್ಬಿಣದ ಮಾತ್ರೆಯನ್ನು ಊಟದ ಜೊತೆ ಅಥವಾ ಊಟದ ನಂತರ ತೆಗೆದುಕೊಳ್ಳಿ",
+          "ಕಬ್ಬಿಣದ ಮಾತ್ರೆಗಳನ್ನು ಮಕ್ಕಳಿಂದ ದೂರ ಇಡಿ: ಅತಿಯಾದ ಪ್ರಮಾಣ ಪ್ರಾಣಾಪಾಯಕಾರಿ",
+          "ಮಟ್ಟ ಪರಿಶೀಲಿಸಲು ಮತ್ತೆ ರಕ್ತ ಪರೀಕ್ಷೆ ಆಗಬಹುದು"
+        ]
       },
       "see_doctor_if": {
-        "en": ["You have tiredness, breathlessness, a racing heartbeat, pale skin or headaches"],
-        "hi": ["थकान, साँस फूलना, तेज़ धड़कन, पीली त्वचा या सिरदर्द हो"]
+        "en": [
+          "You have tiredness, breathlessness, a racing heartbeat, pale skin or headaches"
+        ],
+        "hi": [
+          "थकान, साँस फूलना, तेज़ धड़कन, पीली त्वचा या सिरदर्द हो"
+        ],
+        "kn": [
+          "ಆಯಾಸ, ಉಸಿರು ಕಟ್ಟುವುದು, ವೇಗದ ಹೃದಯ ಬಡಿತ, ಬಿಳಿಚಿದ ಚರ್ಮ ಅಥವಾ ತಲೆನೋವು ಇದ್ದರೆ"
+        ]
       },
       "sources": [
-        { "name": "NHS: Iron deficiency anaemia", "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/" },
-        { "name": "NHS: Vitamins and minerals - Iron", "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/iron/" }
+        {
+          "name": "NHS: Iron deficiency anaemia",
+          "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/"
+        },
+        {
+          "name": "NHS: Vitamins and minerals - Iron",
+          "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/iron/"
+        }
       ]
     },
     {
       "id": "fatty_liver",
-      "match": ["fatty liver", "nafld", "masld", "steatosis"],
-      "title": { "en": "Fatty liver disease (NAFLD / MASLD)", "hi": "फैटी लिवर (NAFLD / MASLD)" },
+      "match": [
+        "fatty liver",
+        "nafld",
+        "masld",
+        "steatosis"
+      ],
+      "title": {
+        "en": "Fatty liver disease (NAFLD / MASLD)",
+        "hi": "फैटी लिवर (NAFLD / MASLD)",
+        "kn": "ಕೊಬ್ಬಿನ ಯಕೃತ್ತು (ಫ್ಯಾಟಿ ಲಿವರ್ / NAFLD / MASLD)"
+      },
       "eat_more": {
-        "en": ["A healthy, balanced diet"],
-        "hi": ["स्वस्थ, संतुलित आहार"]
+        "en": [
+          "A healthy, balanced diet"
+        ],
+        "hi": [
+          "स्वस्थ, संतुलित आहार"
+        ],
+        "kn": [
+          "ಆರೋಗ್ಯಕರ, ಸಮತೋಲನದ ಆಹಾರ"
+        ]
       },
       "limit": {
-        "en": ["Alcohol: no more than 14 units a week", "Smoking: do not smoke"],
-        "hi": ["शराब: हफ़्ते में 14 यूनिट से ज़्यादा नहीं", "धूम्रपान: न करें"]
+        "en": [
+          "Alcohol: no more than 14 units a week",
+          "Smoking: do not smoke"
+        ],
+        "hi": [
+          "शराब: हफ़्ते में 14 यूनिट से ज़्यादा नहीं",
+          "धूम्रपान: न करें"
+        ],
+        "kn": [
+          "ಮದ್ಯ: ವಾರಕ್ಕೆ 14 ಯುನಿಟ್‌ಗಿಂತ ಹೆಚ್ಚಿಲ್ಲ",
+          "ಧೂಮಪಾನ: ಮಾಡಬೇಡಿ"
+        ]
       },
       "habits": {
-        "en": ["Exercise at least 150 minutes a week", "Lose weight if you are overweight", "Go for regular check-ups as your doctor advises"],
-        "hi": ["हफ़्ते में कम से कम 150 मिनट व्यायाम", "वज़न ज़्यादा है तो कम करें", "डॉक्टर के बताए अनुसार नियमित जाँच कराएं"]
+        "en": [
+          "Exercise at least 150 minutes a week",
+          "Lose weight if you are overweight",
+          "Go for regular check-ups as your doctor advises"
+        ],
+        "hi": [
+          "हफ़्ते में कम से कम 150 मिनट व्यायाम",
+          "वज़न ज़्यादा है तो कम करें",
+          "डॉक्टर के बताए अनुसार नियमित जाँच कराएं"
+        ],
+        "kn": [
+          "ವಾರಕ್ಕೆ ಕನಿಷ್ಠ 150 ನಿಮಿಷ ವ್ಯಾಯಾಮ",
+          "ತೂಕ ಹೆಚ್ಚಿದ್ದರೆ ಕಡಿಮೆ ಮಾಡಿ",
+          "ವೈದ್ಯರು ಹೇಳಿದಂತೆ ನಿಯಮಿತ ತಪಾಸಣೆಗೆ ಹೋಗಿ"
+        ]
       },
       "see_doctor_if": {
-        "en": ["You feel very tired or unwell, or have pain in the upper right side of the tummy"],
-        "hi": ["बहुत थकान या अस्वस्थ महसूस हो, या पेट के ऊपरी दाएं हिस्से में दर्द हो"]
+        "en": [
+          "You feel very tired or unwell, or have pain in the upper right side of the tummy"
+        ],
+        "hi": [
+          "बहुत थकान या अस्वस्थ महसूस हो, या पेट के ऊपरी दाएं हिस्से में दर्द हो"
+        ],
+        "kn": [
+          "ತುಂಬಾ ಆಯಾಸ ಅಥವಾ ಅಸ್ವಸ್ಥತೆ, ಅಥವಾ ಹೊಟ್ಟೆಯ ಮೇಲಿನ ಬಲಭಾಗದಲ್ಲಿ ನೋವು ಇದ್ದರೆ"
+        ]
       },
-      "sources": [{ "name": "NHS: Non-alcoholic fatty liver disease (NAFLD)", "url": "https://www.nhs.uk/conditions/non-alcoholic-fatty-liver-disease/" }]
+      "sources": [
+        {
+          "name": "NHS: Non-alcoholic fatty liver disease (NAFLD)",
+          "url": "https://www.nhs.uk/conditions/non-alcoholic-fatty-liver-disease/"
+        }
+      ]
     },
     {
       "id": "typhoid",
-      "match": ["typhoid", "enteric fever"],
-      "title": { "en": "Typhoid", "hi": "टाइफ़ाइड" },
+      "match": [
+        "typhoid",
+        "enteric fever"
+      ],
+      "title": {
+        "en": "Typhoid",
+        "hi": "टाइफ़ाइड",
+        "kn": "ಟೈಫಾಯ್ಡ್"
+      },
       "eat_more": {
-        "en": ["Food that is properly cooked and still hot when served", "Only boiled or pasteurised milk", "Safe water: boil or disinfect it if you are not sure"],
-        "hi": ["अच्छी तरह पका और परोसते समय गरम खाना", "सिर्फ़ उबला या पाश्चराइज़्ड दूध", "सुरक्षित पानी: भरोसा न हो तो उबालें या साफ़ करें"]
+        "en": [
+          "Food that is properly cooked and still hot when served",
+          "Only boiled or pasteurised milk",
+          "Safe water: boil or disinfect it if you are not sure"
+        ],
+        "hi": [
+          "अच्छी तरह पका और परोसते समय गरम खाना",
+          "सिर्फ़ उबला या पाश्चराइज़्ड दूध",
+          "सुरक्षित पानी: भरोसा न हो तो उबालें या साफ़ करें"
+        ],
+        "kn": [
+          "ಚೆನ್ನಾಗಿ ಬೇಯಿಸಿದ, ಬಡಿಸುವಾಗ ಇನ್ನೂ ಬಿಸಿಯಾಗಿರುವ ಆಹಾರ",
+          "ಕಾಯಿಸಿದ ಅಥವಾ ಪಾಶ್ಚರೀಕರಿಸಿದ ಹಾಲು ಮಾತ್ರ",
+          "ಸುರಕ್ಷಿತ ನೀರು: ಖಚಿತವಿಲ್ಲದಿದ್ದರೆ ಕುದಿಸಿ ಅಥವಾ ಶುದ್ಧೀಕರಿಸಿ"
+        ]
       },
       "limit": {
-        "en": ["Raw milk and products made from raw milk", "Ice, unless made from safe water", "Unwashed fruit and vegetables: wash them, and peel them if possible", "Preparing or serving food for others while you are being treated"],
-        "hi": ["कच्चा दूध और उससे बनी चीज़ें", "बर्फ़, जब तक वह सुरक्षित पानी से न बनी हो", "बिना धुले फल-सब्ज़ियाँ: धोएं, और हो सके तो छीलें", "इलाज चलने के दौरान दूसरों के लिए खाना बनाना या परोसना"]
+        "en": [
+          "Raw milk and products made from raw milk",
+          "Ice, unless made from safe water",
+          "Unwashed fruit and vegetables: wash them, and peel them if possible",
+          "Preparing or serving food for others while you are being treated"
+        ],
+        "hi": [
+          "कच्चा दूध और उससे बनी चीज़ें",
+          "बर्फ़, जब तक वह सुरक्षित पानी से न बनी हो",
+          "बिना धुले फल-सब्ज़ियाँ: धोएं, और हो सके तो छीलें",
+          "इलाज चलने के दौरान दूसरों के लिए खाना बनाना या परोसना"
+        ],
+        "kn": [
+          "ಹಸಿ ಹಾಲು ಮತ್ತು ಹಸಿ ಹಾಲಿನ ಉತ್ಪನ್ನಗಳು",
+          "ಸುರಕ್ಷಿತ ನೀರಿನಿಂದ ಮಾಡದ ಐಸ್",
+          "ತೊಳೆಯದ ಹಣ್ಣು ಮತ್ತು ತರಕಾರಿ: ತೊಳೆಯಿರಿ, ಸಾಧ್ಯವಾದರೆ ಸಿಪ್ಪೆ ತೆಗೆಯಿರಿ",
+          "ಚಿಕಿತ್ಸೆ ನಡೆಯುತ್ತಿರುವಾಗ ಇತರರಿಗೆ ಆಹಾರ ತಯಾರಿಸುವುದು ಅಥವಾ ಬಡಿಸುವುದು"
+        ]
       },
       "habits": {
-        "en": ["Take the antibiotics for the full time your doctor prescribes", "Wash hands with soap after using the toilet", "Your doctor may test again to confirm the infection is gone", "A typhoid vaccine exists: ask your doctor"],
-        "hi": ["डॉक्टर ने जितने दिन एंटीबायोटिक बताई है, पूरी लें", "शौचालय के बाद साबुन से हाथ धोएं", "संक्रमण ख़त्म होने की पुष्टि के लिए डॉक्टर दोबारा जाँच कर सकते हैं", "टाइफ़ाइड का टीका उपलब्ध है: डॉक्टर से पूछें"]
+        "en": [
+          "Take the antibiotics for the full time your doctor prescribes",
+          "Wash hands with soap after using the toilet",
+          "Your doctor may test again to confirm the infection is gone",
+          "A typhoid vaccine exists: ask your doctor"
+        ],
+        "hi": [
+          "डॉक्टर ने जितने दिन एंटीबायोटिक बताई है, पूरी लें",
+          "शौचालय के बाद साबुन से हाथ धोएं",
+          "संक्रमण ख़त्म होने की पुष्टि के लिए डॉक्टर दोबारा जाँच कर सकते हैं",
+          "टाइफ़ाइड का टीका उपलब्ध है: डॉक्टर से पूछें"
+        ],
+        "kn": [
+          "ವೈದ್ಯರು ಹೇಳಿದ ಪೂರ್ಣ ಅವಧಿಗೆ ಆಂಟಿಬಯೋಟಿಕ್ ತೆಗೆದುಕೊಳ್ಳಿ",
+          "ಶೌಚಾಲಯ ಬಳಸಿದ ನಂತರ ಸೋಪಿನಿಂದ ಕೈ ತೊಳೆಯಿರಿ",
+          "ಸೋಂಕು ಹೋಗಿದೆಯೇ ಎಂದು ಖಚಿತಪಡಿಸಲು ವೈದ್ಯರು ಮತ್ತೆ ಪರೀಕ್ಷಿಸಬಹುದು",
+          "ಟೈಫಾಯ್ಡ್ ಲಸಿಕೆ ಇದೆ: ವೈದ್ಯರನ್ನು ಕೇಳಿ"
+        ]
       },
       "see_doctor_if": {
-        "en": ["Long-lasting high fever, tiredness, headache, nausea or stomach pain"],
-        "hi": ["लंबे समय तक तेज़ बुख़ार, थकान, सिरदर्द, जी मिचलाना या पेट दर्द"]
+        "en": [
+          "Long-lasting high fever, tiredness, headache, nausea or stomach pain"
+        ],
+        "hi": [
+          "लंबे समय तक तेज़ बुख़ार, थकान, सिरदर्द, जी मिचलाना या पेट दर्द"
+        ],
+        "kn": [
+          "ದೀರ್ಘಕಾಲದ ಹೆಚ್ಚಿನ ಜ್ವರ, ಆಯಾಸ, ತಲೆನೋವು, ವಾಕರಿಕೆ ಅಥವಾ ಹೊಟ್ಟೆನೋವು"
+        ]
       },
-      "sources": [{ "name": "WHO: Typhoid fact sheet", "url": "https://www.who.int/news-room/fact-sheets/detail/typhoid" }]
+      "sources": [
+        {
+          "name": "WHO: Typhoid fact sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/typhoid"
+        }
+      ]
     },
     {
       "id": "dengue",
-      "match": ["dengue"],
-      "title": { "en": "Dengue", "hi": "डेंगू" },
+      "match": [
+        "dengue"
+      ],
+      "title": {
+        "en": "Dengue",
+        "hi": "डेंगू",
+        "kn": "ಡೆಂಗ್ಯೂ"
+      },
       "eat_more": {
-        "en": ["Drink plenty of liquids", "Rest"],
-        "hi": ["ख़ूब तरल पदार्थ पिएं", "आराम करें"]
+        "en": [
+          "Drink plenty of liquids",
+          "Rest"
+        ],
+        "hi": [
+          "ख़ूब तरल पदार्थ पिएं",
+          "आराम करें"
+        ],
+        "kn": [
+          "ಸಾಕಷ್ಟು ದ್ರವ ಕುಡಿಯಿರಿ",
+          "ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ"
+        ]
       },
       "limit": {
-        "en": ["Painkillers like ibuprofen and aspirin (NSAIDs): they can increase the risk of bleeding. WHO advises paracetamol for pain"],
-        "hi": ["आइबुप्रोफ़ेन और एस्पिरिन जैसी दर्द की दवाएँ (NSAIDs): इनसे ख़ून बहने का ख़तरा बढ़ता है। दर्द के लिए WHO पैरासिटामॉल की सलाह देता है"]
+        "en": [
+          "Painkillers like ibuprofen and aspirin (NSAIDs): they can increase the risk of bleeding. WHO advises paracetamol for pain"
+        ],
+        "hi": [
+          "आइबुप्रोफ़ेन और एस्पिरिन जैसी दर्द की दवाएँ (NSAIDs): इनसे ख़ून बहने का ख़तरा बढ़ता है। दर्द के लिए WHO पैरासिटामॉल की सलाह देता है"
+        ],
+        "kn": [
+          "ಐಬುಪ್ರೊಫೆನ್ ಮತ್ತು ಆಸ್ಪಿರಿನ್‌ನಂತಹ ನೋವು ನಿವಾರಕಗಳು (NSAIDs): ರಕ್ತಸ್ರಾವದ ಅಪಾಯ ಹೆಚ್ಚಿಸಬಹುದು. ನೋವಿಗೆ WHO ಪ್ಯಾರಾಸಿಟಮಾಲ್ ಸೂಚಿಸುತ್ತದೆ"
+        ]
       },
       "habits": {
-        "en": ["Avoid mosquito bites, especially during the day: full-sleeve clothes, nets, window screens, repellent", "Empty, clean and cover water containers every week; remove standing water"],
-        "hi": ["मच्छरों से बचें, ख़ासकर दिन में: पूरी बाँह के कपड़े, मच्छरदानी, जाली, रिपेलेंट", "हर हफ़्ते पानी के बर्तन ख़ाली करें, साफ़ करें और ढकें; जमा पानी हटाएं"]
+        "en": [
+          "Avoid mosquito bites, especially during the day: full-sleeve clothes, nets, window screens, repellent",
+          "Empty, clean and cover water containers every week; remove standing water"
+        ],
+        "hi": [
+          "मच्छरों से बचें, ख़ासकर दिन में: पूरी बाँह के कपड़े, मच्छरदानी, जाली, रिपेलेंट",
+          "हर हफ़्ते पानी के बर्तन ख़ाली करें, साफ़ करें और ढकें; जमा पानी हटाएं"
+        ],
+        "kn": [
+          "ಸೊಳ್ಳೆ ಕಡಿತ ತಪ್ಪಿಸಿ, ವಿಶೇಷವಾಗಿ ಹಗಲಿನಲ್ಲಿ: ಪೂರ್ಣ ತೋಳಿನ ಬಟ್ಟೆ, ಸೊಳ್ಳೆಪರದೆ, ಕಿಟಕಿ ಜಾಳಿಗೆ, ರಿಪೆಲ್ಲೆಂಟ್",
+          "ಪ್ರತಿ ವಾರ ನೀರಿನ ಪಾತ್ರೆಗಳನ್ನು ಖಾಲಿ ಮಾಡಿ, ತೊಳೆದು ಮುಚ್ಚಿ; ನಿಂತ ನೀರು ತೆಗೆಯಿರಿ"
+        ]
       },
       "see_doctor_if": {
-        "en": ["Get care IMMEDIATELY for: severe stomach pain, repeated vomiting, fast breathing, bleeding gums or nose, blood in vomit or stool, cold pale skin, great weakness", "These signs often come AFTER the fever goes away"],
-        "hi": ["तुरंत इलाज लें अगर: तेज़ पेट दर्द, बार-बार उल्टी, तेज़ साँस, मसूड़ों या नाक से ख़ून, उल्टी या मल में ख़ून, ठंडी पीली त्वचा, बहुत कमज़ोरी", "ये लक्षण अक्सर बुख़ार उतरने के बाद आते हैं"]
+        "en": [
+          "Get care IMMEDIATELY for: severe stomach pain, repeated vomiting, fast breathing, bleeding gums or nose, blood in vomit or stool, cold pale skin, great weakness",
+          "These signs often come AFTER the fever goes away"
+        ],
+        "hi": [
+          "तुरंत इलाज लें अगर: तेज़ पेट दर्द, बार-बार उल्टी, तेज़ साँस, मसूड़ों या नाक से ख़ून, उल्टी या मल में ख़ून, ठंडी पीली त्वचा, बहुत कमज़ोरी",
+          "ये लक्षण अक्सर बुख़ार उतरने के बाद आते हैं"
+        ],
+        "kn": [
+          "ಇವುಗಳಿಗೆ ತಕ್ಷಣ ಚಿಕಿತ್ಸೆ ಪಡೆಯಿರಿ: ತೀವ್ರ ಹೊಟ್ಟೆನೋವು, ಮತ್ತೆ ಮತ್ತೆ ವಾಂತಿ, ವೇಗದ ಉಸಿರಾಟ, ಒಸಡು ಅಥವಾ ಮೂಗಿನಿಂದ ರಕ್ತ, ವಾಂತಿ ಅಥವಾ ಮಲದಲ್ಲಿ ರಕ್ತ, ತಣ್ಣನೆಯ ಬಿಳಿಚಿದ ಚರ್ಮ, ತೀವ್ರ ದೌರ್ಬಲ್ಯ",
+          "ಈ ಲಕ್ಷಣಗಳು ಹೆಚ್ಚಾಗಿ ಜ್ವರ ಹೋದ ನಂತರ ಬರುತ್ತವೆ"
+        ]
       },
-      "sources": [{ "name": "WHO: Dengue and severe dengue fact sheet", "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue" }]
+      "sources": [
+        {
+          "name": "WHO: Dengue and severe dengue fact sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+        }
+      ]
     },
     {
       "id": "malaria",
-      "match": ["malaria"],
-      "title": { "en": "Malaria", "hi": "मलेरिया" },
+      "match": [
+        "malaria"
+      ],
+      "title": {
+        "en": "Malaria",
+        "hi": "मलेरिया",
+        "kn": "ಮಲೇರಿಯಾ"
+      },
       "eat_more": {
-        "en": ["The WHO page gives no special food advice: follow your doctor's treatment"],
-        "hi": ["WHO के पेज पर खाने की कोई ख़ास सलाह नहीं है: डॉक्टर का बताया इलाज पूरा करें"]
+        "en": [
+          "The WHO page gives no special food advice: follow your doctor's treatment"
+        ],
+        "hi": [
+          "WHO के पेज पर खाने की कोई ख़ास सलाह नहीं है: डॉक्टर का बताया इलाज पूरा करें"
+        ],
+        "kn": [
+          "WHO ಪುಟದಲ್ಲಿ ವಿಶೇಷ ಆಹಾರ ಸಲಹೆ ಇಲ್ಲ: ವೈದ್ಯರ ಚಿಕಿತ್ಸೆ ಪಾಲಿಸಿ"
+        ]
       },
       "limit": {
-        "en": ["Mosquito bites after dusk"],
-        "hi": ["शाम के बाद मच्छरों का काटना"]
+        "en": [
+          "Mosquito bites after dusk"
+        ],
+        "hi": [
+          "शाम के बाद मच्छरों का काटना"
+        ],
+        "kn": [
+          "ಸಂಜೆಯ ನಂತರ ಸೊಳ್ಳೆ ಕಡಿತ"
+        ]
       },
       "habits": {
-        "en": ["Sleep under a mosquito net", "Use repellent after dusk; coils, protective clothing, window screens", "Before travelling to a malaria area, ask your doctor about preventive medicine"],
-        "hi": ["मच्छरदानी में सोएं", "शाम के बाद रिपेलेंट, कॉइल, ढके कपड़े, खिड़की पर जाली का इस्तेमाल करें", "मलेरिया वाले इलाक़े में जाने से पहले डॉक्टर से बचाव की दवा के बारे में पूछें"]
+        "en": [
+          "Sleep under a mosquito net",
+          "Use repellent after dusk; coils, protective clothing, window screens",
+          "Before travelling to a malaria area, ask your doctor about preventive medicine"
+        ],
+        "hi": [
+          "मच्छरदानी में सोएं",
+          "शाम के बाद रिपेलेंट, कॉइल, ढके कपड़े, खिड़की पर जाली का इस्तेमाल करें",
+          "मलेरिया वाले इलाक़े में जाने से पहले डॉक्टर से बचाव की दवा के बारे में पूछें"
+        ],
+        "kn": [
+          "ಸೊಳ್ಳೆಪರದೆಯ ಒಳಗೆ ಮಲಗಿ",
+          "ಸಂಜೆಯ ನಂತರ ರಿಪೆಲ್ಲೆಂಟ್ ಬಳಸಿ; ಕಾಯಿಲ್, ರಕ್ಷಣಾತ್ಮಕ ಬಟ್ಟೆ, ಕಿಟಕಿ ಜಾಳಿಗೆ",
+          "ಮಲೇರಿಯಾ ಇರುವ ಪ್ರದೇಶಕ್ಕೆ ಪ್ರಯಾಣಿಸುವ ಮೊದಲು ತಡೆಗಟ್ಟುವ ಔಷಧಿಯ ಬಗ್ಗೆ ವೈದ್ಯರನ್ನು ಕೇಳಿ"
+        ]
       },
       "see_doctor_if": {
-        "en": ["Fever, chills or headache: get tested", "EMERGENCY care right away for: extreme tiredness, confusion, fits (convulsions), difficulty breathing, dark or bloody urine, yellow eyes or skin, unusual bleeding"],
-        "hi": ["बुख़ार, ठंड लगना या सिरदर्द: जाँच कराएं", "तुरंत आपात इलाज लें अगर: बहुत थकान, बेहोशी या भ्रम, दौरे, साँस लेने में दिक़्क़त, गहरा या ख़ून वाला पेशाब, आँखें या त्वचा पीली, असामान्य ख़ून बहना"]
+        "en": [
+          "Fever, chills or headache: get tested",
+          "EMERGENCY care right away for: extreme tiredness, confusion, fits (convulsions), difficulty breathing, dark or bloody urine, yellow eyes or skin, unusual bleeding"
+        ],
+        "hi": [
+          "बुख़ार, ठंड लगना या सिरदर्द: जाँच कराएं",
+          "तुरंत आपात इलाज लें अगर: बहुत थकान, बेहोशी या भ्रम, दौरे, साँस लेने में दिक़्क़त, गहरा या ख़ून वाला पेशाब, आँखें या त्वचा पीली, असामान्य ख़ून बहना"
+        ],
+        "kn": [
+          "ಜ್ವರ, ಚಳಿ ಅಥವಾ ತಲೆನೋವು: ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ",
+          "ಇವುಗಳಿಗೆ ತಕ್ಷಣ ತುರ್ತು ಚಿಕಿತ್ಸೆ: ತೀವ್ರ ಆಯಾಸ, ಗೊಂದಲ, ಸೆಳೆತ (ಫಿಟ್ಸ್), ಉಸಿರಾಟದ ತೊಂದರೆ, ಕಪ್ಪು ಅಥವಾ ರಕ್ತದ ಮೂತ್ರ, ಹಳದಿ ಕಣ್ಣು ಅಥವಾ ಚರ್ಮ, ಅಸಾಮಾನ್ಯ ರಕ್ತಸ್ರಾವ"
+        ]
       },
-      "sources": [{ "name": "WHO: Malaria fact sheet", "url": "https://www.who.int/news-room/fact-sheets/detail/malaria" }]
+      "sources": [
+        {
+          "name": "WHO: Malaria fact sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria"
+        }
+      ]
     }
   ]
 }

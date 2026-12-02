@@ -2,13 +2,16 @@ import { useState } from "react";
 import { Info } from "lucide-react";
 import { call, supabase, ApiError } from "../api.js";
 import { ErrorBox, GroupTag, RangeBadge, rangeStatus, Spinner } from "../ui.jsx";
+import { wordTests } from "../content.js";
 
 const TYPES = ["application/pdf", "image/jpeg", "image/png"];
 const MAX_MB = 10;
 
 // Upload -> read (OCR) -> check and correct -> confirm. Nothing is saved as a result until the
 // patient presses "Confirm and save".
-export default function UploadReport({ onDone }) {
+export default function UploadReport({ onDone, patientId = null, forLabel = null }) {
+  // family mode: every call carries the parent's id; the server checks the family permission
+  const who = patientId ? { patient_id: patientId } : {};
   const [file, setFile] = useState(null);
   const [reportDate, setReportDate] = useState("");
   const [facility, setFacility] = useState("");
@@ -21,11 +24,23 @@ export default function UploadReport({ onDone }) {
   const [savedCount, setSavedCount] = useState(0);
   // diagnoses printed on the report (process-report `diagnoses`), each ticked, active, dated with the report date
   const [diags, setDiags] = useState([]);
+  // Positive/Negative tests (process-report `qualitative_results`); result "" = not printed, the patient chooses
+  const [words, setWords] = useState([]);
+  const [savedWords, setSavedWords] = useState(0);
 
   async function read(id) {
     setError(null);
     setStage("reading");
-    const data = await call("process-report", { report_id: id });
+    const data = await call("process-report", { report_id: id, ...who });
+    setWords(
+      (data.qualitative_results ?? []).map((q) => ({
+        ...q,
+        result: q.result ?? "",
+        detail: q.detail ?? "",
+        test_date: q.test_date ?? data.report_date ?? "",
+        lab_name: q.lab_name ?? data.lab_name ?? "",
+      })),
+    );
     setExtracted(data);
     setRows(
       (data.test_results ?? []).map((r) => ({
@@ -55,7 +70,7 @@ export default function UploadReport({ onDone }) {
     let uploaded = false;
     try {
       setStage("uploading");
-      const body = { content_type: file.type };
+      const body = { content_type: file.type, ...who };
       if (reportDate) body.report_date = reportDate;
       if (facility.trim()) body.facility = facility.trim();
       if (description.trim()) body.description = description.trim();
@@ -99,6 +114,10 @@ export default function UploadReport({ onDone }) {
       },
     ]);
 
+  const editWord = (i, k) => (e) => setWords(words.map((w, j) => (j === i ? { ...w, [k]: e.target.value } : w)));
+  const addWord = () =>
+    setWords([...words, { test_name: "", result: "", detail: "", test_date: extracted?.report_date ?? "", lab_name: extracted?.lab_name ?? "" }]);
+
   async function confirm() {
     setError(null);
     const unchecked = rows.filter((r) => r.needs_review && !r.edited).map((r) => r.test_name);
@@ -106,6 +125,9 @@ export default function UploadReport({ onDone }) {
     const chosen = diags.filter((d) => d.include);
     if (chosen.some((d) => !d.onset_date || (d.status === "resolved" && !d.end_date))) {
       return setError({ message: "Each ticked diagnosis needs a date (and an end date when it is resolved)." });
+    }
+    if (words.some((w) => !w.test_name || !w.result || !w.test_date)) {
+      return setError({ message: "Each Positive/Negative test needs a test name, a result (as printed on your paper) and a date." });
     }
     setStage("saving");
     try {
@@ -121,6 +143,14 @@ export default function UploadReport({ onDone }) {
         : {};
       const data = await call("confirm-values", {
         ...extra,
+        ...who,
+        qualitative_results: words.map((w) => ({
+          test_name: w.test_name,
+          result: w.result,
+          detail: String(w.detail ?? "").trim() || null,
+          test_date: w.test_date,
+          lab_name: String(w.lab_name ?? "").trim() || null,
+        })),
         report_id: reportId,
         test_results: rows.map((r) => ({
           test_name: String(r.test_name).trim(),
@@ -133,6 +163,7 @@ export default function UploadReport({ onDone }) {
         })),
       });
       setSavedCount(data.saved);
+      setSavedWords(data.qualitative_saved ?? 0);
       setStage("done");
     } catch (err) {
       setError(err);
@@ -145,21 +176,29 @@ export default function UploadReport({ onDone }) {
       <section className="card" aria-labelledby="up-title">
         <h2 id="up-title">Saved ✓</h2>
         <p className="ok" role="status">
-          {savedCount} result(s) from report {reportId} are saved.
+          {savedCount} result(s){savedWords > 0 ? ` and ${savedWords} Positive/Negative test(s)` : ""} from report {reportId} are
+          saved{forLabel ? ` in ${forLabel}'s record` : ""}.
         </p>
-        <div className="note">
-          <strong>What happens next</strong>
-          <ol>
-            <li>Open the <strong>Dashboard</strong> and press <strong>Analyse</strong>.</li>
-            <li>You get, at once: values outside the printed range, how each test changed across your reports, and
-              screening estimates (where enough data exists).</li>
-            <li>A summary in simple words (English or हिन्दी) follows; every sentence names the report it comes from.</li>
-          </ol>
-          <p className="small muted">The more reports you add over time, the more useful the trends become.</p>
-        </div>
+        {forLabel ? (
+          <p className="small muted">
+            {forLabel} sees these values on their own dashboard; they can press <strong>Analyse</strong> there for trends and a
+            summary. Every upload you make is shown in their Access log.
+          </p>
+        ) : (
+          <div className="note">
+            <strong>What happens next</strong>
+            <ol>
+              <li>Open the <strong>Dashboard</strong> and press <strong>Analyse</strong>.</li>
+              <li>You get, at once: values outside the printed range, how each test changed across your reports, and
+                screening estimates (where enough data exists).</li>
+              <li>A summary in simple words (English or हिन्दी) follows; every sentence names the report it comes from.</li>
+            </ol>
+            <p className="small muted">The more reports you add over time, the more useful the trends become.</p>
+          </div>
+        )}
         <div className="row">
           <button type="button" onClick={onDone}>
-            Go to dashboard
+            {forLabel ? `Back to ${forLabel}'s records` : "Go to dashboard"}
           </button>
         </div>
       </section>
@@ -296,6 +335,74 @@ export default function UploadReport({ onDone }) {
             </tbody>
           </table>
         </div>
+        {words.length > 0 && (
+          <fieldset>
+            <legend>Positive / Negative tests</legend>
+            <p className="callout small">
+              <Info size={16} aria-hidden="true" />
+              <span>
+                Tests such as Malaria, Dengue NS1 or Widal print a <strong>word</strong>, not a number. Check each result against
+                your paper. Where the paper shows only a titre (like 1:160) and no word, choose what the paper or your doctor says;
+                MedTrail never decides it.
+              </span>
+            </p>
+            <div className="table-wrap">
+              <table className="edit-table">
+                <caption className="sr-only">Positive or Negative test results, editable</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Test</th>
+                    <th scope="col">Result</th>
+                    <th scope="col">Detail (titre, species)</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">
+                      <span className="sr-only">Remove</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {words.map((w, i) => (
+                    <tr key={i} className={!w.result ? "review" : ""}>
+                      <td>
+                        <select className="word-test" aria-label={`Positive/Negative row ${i + 1} test`} value={w.test_name} onChange={editWord(i, "test_name")}>
+                          <option value="">Choose a test…</option>
+                          {wordTests.map((n) => (
+                            <option key={n} value={n}>
+                              {n}
+                            </option>
+                          ))}
+                        </select>
+                        {w.raw_name && w.raw_name.toLowerCase() !== String(w.test_name).toLowerCase() && (
+                          <div className="small muted">Printed as: {w.raw_name}</div>
+                        )}
+                      </td>
+                      <td>
+                        <select className="word-result" aria-label={`Positive/Negative row ${i + 1} result`} value={w.result} onChange={editWord(i, "result")}>
+                          <option value="">Choose from your paper…</option>
+                          <option value="positive">Positive / Reactive / Detected</option>
+                          <option value="negative">Negative / Non-reactive / Not seen</option>
+                          <option value="equivocal">Equivocal / Borderline</option>
+                        </select>
+                        {!w.result && <div className="small warn-text">No word was printed: choose it</div>}
+                      </td>
+                      <td>
+                        <input className="word-detail" aria-label={`Positive/Negative row ${i + 1} detail`} value={w.detail} maxLength={60} onChange={editWord(i, "detail")} />
+                      </td>
+                      <td>
+                        <input aria-label={`Positive/Negative row ${i + 1} date`} type="date" value={w.test_date} onChange={editWord(i, "test_date")} />
+                      </td>
+                      <td>
+                        <button type="button" className="secondary small-btn" onClick={() => setWords(words.filter((_, j) => j !== i))} aria-label={`Remove Positive/Negative row ${i + 1}`}>
+                          ✕
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </fieldset>
+        )}
         {diags.length > 0 && (
           <fieldset>
             <legend>Diagnoses written on this report</legend>
@@ -358,7 +465,14 @@ export default function UploadReport({ onDone }) {
           <button type="button" className="secondary" onClick={addRow}>
             + Add a row
           </button>
-          <button type="button" onClick={confirm} disabled={stage === "saving" || (rows.length === 0 && !diags.some((d) => d.include))}>
+          <button type="button" className="secondary" onClick={addWord}>
+            + Add a Positive/Negative test
+          </button>
+          <button
+            type="button"
+            onClick={confirm}
+            disabled={stage === "saving" || (rows.length === 0 && words.length === 0 && !diags.some((d) => d.include))}
+          >
             {stage === "saving" ? "Saving…" : "Confirm and save"}
           </button>
         </div>

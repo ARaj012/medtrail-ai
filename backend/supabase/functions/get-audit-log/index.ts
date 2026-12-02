@@ -2,11 +2,13 @@
 //
 // Request  {}  or  { "limit": 50, "before": "<'at' of the last entry, for the next page>" }
 //          limit 1-200, default 100
-// Response { "entries": [ { id, at, action, actor_role ('you' | 'doctor' | 'nominee' | 'system'),
+// Response { "entries": [ { id, at, action, actor_role ('you' | 'doctor' | 'family' | 'nominee' | 'system'),
 //            actor_id, doctor_registration_number, doctor_hospital, detail } ] }  newest first
 //   actions: view_records, view_file, check_duplicates, grant_created, grant_redeemed, grant_revoked,
 //            nominee_added, nominee_removed, nominee_verified, break_glass_requested, break_glass
-//            (approved), break_glass_denied. Doctor views in an emergency session have detail.break_glass = true.
+//            (approved), break_glass_denied, family_invited, family_accepted, family_declined, family_ended,
+//            family_upload_changed, family_view_records, family_view_file, family_upload, family_read_report,
+//            family_confirm_values. A family member's entries carry family_email (the member's email). Doctor views in an emergency session have detail.break_glass = true.
 // Errors:  400 invalid_input (limit / before), 401, 403 (not a patient)
 
 import { handle, HttpError, json, readJson } from "../_shared/http.ts";
@@ -39,12 +41,24 @@ Deno.serve(handle(async (req) => {
     for (const d of ds ?? []) doctors.set(d.id, d);
   }
 
+  // family members who acted on this record: show their email so the patient knows who it was
+  const family = new Map<string, string>();
+  const nonDoctors = others.filter((a) => !doctors.has(a));
+  if (nonDoctors.length) {
+    const { data: fs, error: fErr } = await db.from("family_links").select("member_id, member_email")
+      .eq("patient_id", caller.userId).in("member_id", nonDoctors);
+    if (fErr) throw new Error("family_lookup_failed");
+    for (const f of fs ?? []) if (f.member_id) family.set(f.member_id, f.member_email);
+  }
+
   return json({
     entries: rows.map((r) => {
       const doc = r.actor_id ? doctors.get(r.actor_id) : undefined;
       return {
         ...r,
-        actor_role: r.actor_id === caller.userId ? "you" : doc ? "doctor" : r.actor_id ? "nominee" : "system",
+        actor_role: r.actor_id === caller.userId ? "you" : doc ? "doctor" : r.actor_id && family.has(r.actor_id) ? "family"
+          : r.actor_id ? "nominee" : "system",
+        family_email: r.actor_id ? family.get(r.actor_id) ?? null : null,
         doctor_registration_number: doc?.registration_number ?? null,
         doctor_hospital: doc?.hospital ?? null,
       };

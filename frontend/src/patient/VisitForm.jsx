@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { call } from "../api.js";
 import { Info } from "lucide-react";
-import { ErrorBox } from "../ui.jsx";
+import { ErrorBox, localDate } from "../ui.jsx";
 
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => localDate();
 
 const EMPTY = {
   conditions: { name: "", onset_date: "", end_date: "", status: "active" },

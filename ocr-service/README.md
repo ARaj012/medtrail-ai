@@ -35,10 +35,26 @@ Interactive docs: `http://127.0.0.1:8001/docs`.
      "ref_low": 4.0, "ref_high": 5.6, "test_date": "2026-10-20", "lab_name": "City Diagnostics Laboratory",
      "confidence": 0.97, "needs_review": false}
   ],
-  "unmatched_lines": ["Vitamin B12 450 pg/mL 200 - 900"],
+  "qualitative_results": [
+    {"test_name": "Dengue NS1 Antigen", "raw_name": "Dengue NS1 Antigen", "result": "negative", "detail": null,
+     "test_date": "2026-10-20", "lab_name": "City Diagnostics Laboratory", "confidence": 0.97, "needs_review": false},
+    {"test_name": "Widal: S. Typhi O", "raw_name": "S. Typhi O", "result": null, "detail": "1:160", "...": "..."}
+  ],
+  "diagnoses": [{"text": "Hyperlipidemia", "raw_line": "Final Diagnosis: hypertipidemia", "confidence": 0.91}],
+  "unmatched_lines": ["Serum Amylase 80 U/L 28 - 100"],
   "warnings": ["Potassium: 43 is far outside the printed range; please check the decimal point."]
 }
 ```
+
+- **Positive / Negative tests** (`app/qualitative.py`): Malaria smear / antigen, Dengue NS1 / IgM / IgG, Widal,
+  Typhidot, Chikungunya, Leptospira, Scrub typhus, HBsAg, Anti-HCV. `result` comes ONLY from a printed word
+  (positive, reactive, detected, seen / negative, non-reactive, not seen, nil / equivocal). A titre alone
+  (Widal `1:160`) gives `result: null` and a warning: the patient chooses from the paper. Notes such as
+  "NS1 positive indicates…" and diagnosis lines are not read as results. `detail` holds only a titre, a malaria
+  species or "weak", never free text.
+- **Diagnoses** (`find_diagnoses`): the text after "Diagnosis / Final diagnosis / Impression". A near-certain OCR
+  misspelling of ONE well-known name is fixed (`app/diagnosis_names.py`: whole text, score ≥ 90, clearly better
+  than the next name, numbers never changed); `raw_line` keeps what was printed. The patient confirms every diagnosis.
 
 - The Edge Function adds `report_id` and `patient_id`; together with these fields that is the data contract.
 - `needs_review: true` → highlight the row on the confirm screen. Reasons: low OCR confidence on the number,

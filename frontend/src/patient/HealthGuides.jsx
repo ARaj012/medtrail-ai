@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { BookOpen, ExternalLink, Info } from "lucide-react";
 import { call } from "../api.js";
-import { ErrorBox } from "../ui.jsx";
+import { ErrorBox, localDate } from "../ui.jsx";
 import { EmptyState, Skeleton } from "../shell.jsx";
 import { guidesAvailable, guidesDisclaimer, guidesFor, healthGuides, tidyName, tr } from "../content.js";
+import { LangSwitch, pick, useLang } from "../i18n.jsx";
 
 // Food and habit guides from src/content/health-guides.json (written by the team, with sources).
 // The code only picks which guide matches a condition name; every sentence shown comes from that file.
@@ -19,12 +20,19 @@ const L = {
     for: "आपके रिकॉर्ड में:", sources: "स्रोत:", none: "आपके रिकॉर्ड की बीमारियों के लिए अभी कोई गाइड नहीं है।",
     missing: "इस वेबसाइट पर अभी हेल्थ गाइड उपलब्ध नहीं हैं।",
   },
+  kn: {
+    eat_more: "ಹೆಚ್ಚು ತಿನ್ನಿ", limit: "ಕಡಿಮೆ ಮಾಡಿ", habits: "ಉಪಯುಕ್ತ ಅಭ್ಯಾಸಗಳು", see_doctor_if: "ಇವಿದ್ದರೆ ಬೇಗ ವೈದ್ಯರನ್ನು ಕಾಣಿ",
+    for: "ನಿಮ್ಮ ದಾಖಲೆಗಳಲ್ಲಿ:", sources: "ಮೂಲಗಳು:", none: "ನಿಮ್ಮ ದಾಖಲೆಗಳ ಕಾಯಿಲೆಗಳಿಗೆ ಇನ್ನೂ ಯಾವುದೇ ಮಾರ್ಗದರ್ಶಿ ಇಲ್ಲ.",
+    missing: "ಈ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಇನ್ನೂ ಆರೋಗ್ಯ ಮಾರ್ಗದರ್ಶಿಗಳು ಲಭ್ಯವಿಲ್ಲ.",
+  },
 };
+const ENDED = { en: "ended", hi: "ठीक हुई", kn: "ಗುಣವಾಯಿತು" };
+const PAGE_TITLE = { en: "What may help: food and habits", hi: "क्या मदद कर सकता है: खाना और आदतें", kn: "ಏನು ಸಹಾಯ ಮಾಡಬಹುದು: ಆಹಾರ ಮತ್ತು ಅಭ್ಯಾಸಗಳು" };
 const SECTIONS = ["eat_more", "limit", "habits", "see_doctor_if"];
 
 /** Active conditions, plus resolved ones that ended in the last 12 months. */
 export function relevantConditions(conditions = []) {
-  const yearAgo = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10);
+  const yearAgo = localDate(new Date(Date.now() - 365 * 86400000));
   return conditions.filter((c) => c.status === "active" || (c.status === "resolved" && c.end_date && c.end_date >= yearAgo));
 }
 
@@ -34,7 +42,7 @@ export function matchGuides(conditions, lang = "en") {
   for (const c of conditions) {
     for (const g of guidesFor(c.name)) {
       if (!found.has(g.id)) found.set(g.id, { guide: g, names: new Set() });
-      const ended = c.status === "resolved" && c.end_date ? ` (${lang === "hi" ? "ठीक हुई" : "ended"} ${c.end_date})` : "";
+      const ended = c.status === "resolved" && c.end_date ? ` (${ENDED[lang] ?? ENDED.en} ${c.end_date})` : "";
       found.get(g.id).names.add(tidyName(c.name) + ended);
     }
   }
@@ -110,7 +118,9 @@ function Guide({ guide, names, lang, open }) {
 }
 
 /** Guide cards for these conditions. `open` shows them expanded (Health guides page). */
-export function GuideCards({ conditions, lang = "en", open = false }) {
+export function GuideCards({ conditions, lang: given, open = false }) {
+  const [current] = useLang();
+  const lang = given ?? current;
   const t = L[lang] ?? L.en;
   if (!guidesAvailable) return <p className="glance-empty">{t.missing}</p>;
   const matched = matchGuides(conditions, lang);
@@ -129,14 +139,12 @@ export function GuideCards({ conditions, lang = "en", open = false }) {
 export default function HealthGuidesPage({ goTo }) {
   const [records, setRecords] = useState(null);
   const [error, setError] = useState(null);
-  const [lang, setLang] = useState("en");
+  const [lang] = useLang();
 
   const load = useCallback(async () => {
     setError(null);
     try {
-      const r = await call("get-records", {});
-      setRecords(r);
-      if (r.latest_summary?.language === "hi") setLang("hi");
+      setRecords(await call("get-records", {}));
     } catch (e) {
       setError(e);
     }
@@ -184,23 +192,10 @@ export default function HealthGuidesPage({ goTo }) {
   return (
     <section className="card">
       <div className="chart-head">
-        <h2 style={{ margin: 0 }}>{lang === "hi" ? "क्या मदद कर सकता है: खाना और आदतें" : "What may help: food and habits"}</h2>
-        <LangSwitch lang={lang} setLang={setLang} />
+        <h2 style={{ margin: 0 }} lang={lang}>{pick(PAGE_TITLE, lang)}</h2>
+        <LangSwitch />
       </div>
       <GuideCards conditions={conditions} lang={lang} open />
     </section>
-  );
-}
-
-export function LangSwitch({ lang, setLang, label = "Language" }) {
-  return (
-    <div className="segmented" role="group" aria-label={label}>
-      <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>
-        English
-      </button>
-      <button type="button" aria-pressed={lang === "hi"} onClick={() => setLang("hi")} lang="hi">
-        हिन्दी
-      </button>
-    </div>
   );
 }

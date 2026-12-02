@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { configMissing, supabase } from "./api.js";
 import Login from "./Login.jsx";
 import { Brand, Skeleton, ThemeToggle } from "./shell.jsx";
+import { LangPicker } from "./i18n.jsx";
 
 // Loaded only after login, so the login page stays small and fast.
 const PatientApp = lazy(() => import("./patient/PatientApp.jsx"));
@@ -13,6 +14,7 @@ function SimpleTop() {
       <div className="topbar-inner">
         <Brand />
         <span className="spacer" />
+        <LangPicker />
         <ThemeToggle />
       </div>
     </header>

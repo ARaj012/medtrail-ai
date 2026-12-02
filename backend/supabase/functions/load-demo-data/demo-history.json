@@ -1,5 +1,5 @@
 {
- "source": "Synthetic Patient B (Synthea-based, no real person), ai-ml-service/datasets/synthetic_patients/patient_B_kidney.json",
+ "source": "Synthetic Patient B (Synthea-based, no real person), ai-ml-service/datasets/synthetic_patients/patient_B_kidney.json. qualitative_results were added by the MedTrail team (also synthetic, not from Synthea) to show Positive/Negative tests.",
  "profile": {
   "age": 57,
   "sex": "female",
@@ -586,6 +586,24 @@
    "ref_high": 5.6,
    "test_date": "2021-11-07",
    "lab_name": "SIGNATURE HEALTHCARE BROCKTON HOSPITAL"
+  }
+ ],
+ "qualitative_results": [
+  {
+   "report_id": "B-R09",
+   "test_name": "Dengue NS1 Antigen",
+   "result": "negative",
+   "detail": null,
+   "test_date": "2019-10-13",
+   "lab_name": "GOOD SAMARITAN MEDICAL CENTER"
+  },
+  {
+   "report_id": "B-R09",
+   "test_name": "Malaria Parasite (Smear)",
+   "result": "negative",
+   "detail": null,
+   "test_date": "2019-10-13",
+   "lab_name": "GOOD SAMARITAN MEDICAL CENTER"
   }
  ],
  "conditions": [

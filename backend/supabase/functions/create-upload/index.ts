@@ -1,6 +1,6 @@
 // create-upload: step 1 of the upload pipeline (owner: Member 2).
 //
-// Who:   a logged-in PATIENT.
+// Who:   a logged-in PATIENT, or a family member allowed to upload for them ("patient_id").
 // Does:  creates a row in `reports` (status 'uploaded') and returns a one-time signed
 //        upload link for the private "reports" bucket at <patient_id>/<report_id>.<ext>.
 // Why:   the website never gets write access to storage; it can only put ONE file in
@@ -9,7 +9,8 @@
 // Request  (POST, Authorization: Bearer <user access token>)
 //   { "content_type": "application/pdf" | "image/jpeg" | "image/png",   required
 //     "report_date": "2026-10-20", "report_type": "lab report" | "visit record",
-//     "facility": "City Diagnostics", "description": "Blood test" }      optional
+//     "facility": "City Diagnostics", "description": "Blood test",
+//     "patient_id": "<uuid>"  (family mode: upload for a parent who allowed it) }      optional
 // Response 200
 //   { "report_id": "R-…", "file_path": "<patient_id>/R-….pdf", "upload_token": "…" }
 // Website then calls:
@@ -18,6 +19,7 @@
 
 import { handle, HttpError, json, optionalDate, optionalText, readJson } from "../_shared/http.ts";
 import { adminClient, requireCaller } from "../_shared/auth.ts";
+import { resolvePatient } from "../_shared/patient-access.ts";
 
 const EXTENSIONS: Record<string, string> = {
   "application/pdf": "pdf",
@@ -38,13 +40,14 @@ Deno.serve(handle(async (req) => {
     throw new HttpError(400, "invalid_input", "report_type must be 'lab report' or 'visit record'.");
   }
 
+  const { patientId } = await resolvePatient(caller, body.patient_id, "upload", "family_upload");
   const db = adminClient();
 
   // 1. Create the report row; the database generates report_id.
   const { data: report, error: insertError } = await db
     .from("reports")
     .insert({
-      patient_id: caller.userId,
+      patient_id: patientId,
       report_date: optionalDate(body.report_date, "report_date"),
       report_type: reportType,
       facility: optionalText(body.facility, "facility"),
@@ -56,7 +59,7 @@ Deno.serve(handle(async (req) => {
   if (insertError || !report) throw new Error("report_insert_failed");
 
   // 2. Fix the file path and create the one-time upload link.
-  const filePath = `${caller.userId}/${report.report_id}.${ext}`;
+  const filePath = `${patientId}/${report.report_id}.${ext}`;
   const { data: signed, error: signError } = await db.storage.from("reports").createSignedUploadUrl(filePath);
   if (signError || !signed) {
     await db.from("reports").delete().eq("report_id", report.report_id); // do not leave an orphan row
