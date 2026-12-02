@@ -474,6 +474,7 @@
     "update-profile": { "verify_jwt": false },
     "add-visit-record": { "verify_jwt": false },
     "get-records": { "verify_jwt": false },
+    "load-demo-data": { "verify_jwt": false },
     "create-consent-qr": { "verify_jwt": false },
     "redeem-consent-qr": { "verify_jwt": false },
     "list-grants": { "verify_jwt": false },

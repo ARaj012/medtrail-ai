@@ -149,6 +149,13 @@ try {
     (r.body?.patient_summary?.length ?? 0) > 50 && (r.body?.doctor_summary?.length ?? 0) > 50, JSON.stringify(r.body));
   check("login id not inside the summaries", !JSON.stringify(r.body).includes(patient.id));
 
+  // 4c. Demo data for an empty account (synthetic Patient B)
+  const demoUser = await makeUser("patient"); users.push(demoUser.id);
+  r = await fn("load-demo-data", demoUser.token, {});
+  check("demo data loads online (12 reports, 49 results)", r.status === 200 && r.body?.reports === 12 && r.body?.test_results === 49, JSON.stringify(r.body));
+  r = await fn("load-demo-data", demoUser.token, {});
+  check("demo data refused for a non-empty account", r.status === 409, `${r.status}`);
+
   // 5. Locked doors
   r = await fn("analyze-record", null, {});
   check("no login -> 401", r.status === 401, `${r.status}`);

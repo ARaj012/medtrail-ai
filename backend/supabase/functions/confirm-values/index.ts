@@ -2,11 +2,15 @@
 //
 // Who:   a logged-in PATIENT, for one of THEIR OWN reports.
 // Does:  saves the values the patient checked (and maybe corrected) on the confirm screen
-//        into test_results, then marks the report 'confirmed'. All or nothing.
+//        into test_results, plus any diagnoses written on the report that the patient ticked,
+//        then marks the report 'confirmed'. All or nothing.
 //
-// Request  { "report_id": "R-…", "test_results": [ {test_name, value, unit, ref_low, ref_high,
-//            test_date, lab_name}, … ] }       (report_id / patient_id per row are NOT accepted)
-// Response { "report_id": "R-…", "saved": 4, "status": "confirmed" }
+// Request  { "report_id": "R-…",
+//            "test_results": [ {test_name, value, unit, ref_low, ref_high, test_date, lab_name}, … ],
+//            "conditions":   [ {name, onset_date, end_date|null, status: "active"|"resolved"}, … ]  (optional) }
+//          (report_id / patient_id per row are NOT accepted; the server sets them)
+//          test_results may be empty when at least one condition is sent (e.g. a discharge summary).
+// Response { "report_id": "R-…", "saved": 4, "conditions_saved": 1, "status": "confirmed" }
 // Errors:  400 invalid_input (with the row number), 401, 403, 404 report_not_found,
 //          409 already_confirmed
 
@@ -14,18 +18,50 @@ import { handle, HttpError, json, readJson } from "../_shared/http.ts";
 import { adminClient, requireCaller } from "../_shared/auth.ts";
 import { validateResults } from "../_shared/test-results.ts";
 
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function validateConditions(v: unknown) {
+  if (v === undefined || v === null) return [];
+  if (!Array.isArray(v) || v.length > 10) throw new HttpError(400, "invalid_input", "conditions must be a list of at most 10.");
+  const today = new Date().toISOString().slice(0, 10);
+  const date = (x: unknown, where: string, optional: boolean) => {
+    if (optional && (x === null || x === undefined || x === "")) return null;
+    if (typeof x !== "string" || !DATE_RE.test(x) || isNaN(Date.parse(x)) || x > today) {
+      throw new HttpError(400, "invalid_input", `${where} must be a past date like 2026-10-20.`);
+    }
+    return x;
+  };
+  return v.map((c, i) => {
+    const w = `conditions[${i + 1}]`;
+    if (!c || typeof c !== "object") throw new HttpError(400, "invalid_input", `${w} is not an object.`);
+    const r = c as Record<string, unknown>;
+    const name = typeof r.name === "string" ? r.name.trim() : "";
+    if (!name || name.length > 200) throw new HttpError(400, "invalid_input", `${w}.name is required (at most 200 characters).`);
+    if (r.status !== "active" && r.status !== "resolved") {
+      throw new HttpError(400, "invalid_input", `${w}.status must be 'active' or 'resolved'.`);
+    }
+    const onset = date(r.onset_date, `${w}.onset_date`, false)!;
+    const end = date(r.end_date, `${w}.end_date`, true);
+    if (end && end < onset) throw new HttpError(400, "invalid_input", `${w}: end date is before the start date.`);
+    return { name, onset_date: onset, end_date: end, status: r.status };
+  });
+}
+
 Deno.serve(handle(async (req) => {
   const caller = await requireCaller(req, ["patient"]);
   const body = await readJson(req);
   const reportId = typeof body.report_id === "string" ? body.report_id.trim() : "";
   if (!/^R-[0-9a-f]{12}$/.test(reportId)) throw new HttpError(400, "invalid_input", "report_id is missing or invalid.");
 
-  const rows = validateResults(body.test_results);
+  const conditions = validateConditions(body.conditions);
+  const noResults = Array.isArray(body.test_results) && body.test_results.length === 0;
+  const rows = noResults && conditions.length ? [] : validateResults(body.test_results);
 
   const { data: saved, error } = await adminClient().rpc("confirm_test_results", {
     p_report_id: reportId,
     p_patient_id: caller.userId,
     p_rows: rows,
+    p_conditions: conditions,
   });
   if (error) {
     if (error.message.includes("report_not_found")) throw new HttpError(404, "report_not_found", "Report not found.");
@@ -33,5 +69,5 @@ Deno.serve(handle(async (req) => {
     if (error.code === "23514") throw new HttpError(400, "invalid_input", "A value breaks a rule (for example the reference range).");
     throw new Error("confirm_failed");
   }
-  return json({ report_id: reportId, saved, status: "confirmed" });
+  return json({ report_id: reportId, saved, conditions_saved: conditions.length, status: "confirmed" });
 }));

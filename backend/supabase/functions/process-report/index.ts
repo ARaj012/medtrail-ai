@@ -122,7 +122,7 @@ Deno.serve(handle(async (req) => {
     if (Deno.env.get("USE_MOCK_OCR") === "true") {
       const date = report.report_date ?? today;
       answer = { source: "mock", method: "mock", report_date: date, lab_name: report.facility,
-                 test_results: mockResults(date, report.facility), unmatched_lines: [], warnings: [] };
+                 test_results: mockResults(date, report.facility), diagnoses: [], unmatched_lines: [], warnings: [] };
     } else {
       const form = new FormData();
       form.append("file", file, report.file_path.split("/").pop()!);
@@ -135,6 +135,14 @@ Deno.serve(handle(async (req) => {
       answer = {
         source: "ocr", method: str(ocr.method, 20), report_date: date, lab_name: lab,
         test_results: cleanOcrRows(ocr.test_results, date, lab),
+        // diagnoses WRITTEN on the report by the doctor; the patient confirms them (never decided by MedTrail)
+        diagnoses: (Array.isArray(ocr.diagnoses) ? ocr.diagnoses : []).slice(0, 10)
+          .filter((d: Record<string, unknown>) => d && typeof d.text === "string" && d.text.trim())
+          .map((d: Record<string, unknown>) => ({
+            text: String(d.text).trim().slice(0, 200),
+            raw_line: str(d.raw_line, 240),
+            confidence: Math.max(0, Math.min(1, num(d.confidence) ?? 0)),
+          })),
         unmatched_lines: textList(ocr.unmatched_lines, 30),
         warnings: textList(ocr.warnings, 30),
       };

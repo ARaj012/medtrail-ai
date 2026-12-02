@@ -1,0 +1,16 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "medtrail-website",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "../frontend", "run", "dev"],
+      "port": 5173
+    },
+    {
+      "name": "medtrail-website-running",
+      "url": "http://localhost:5173",
+      "port": 5173
+    }
+  ]
+}

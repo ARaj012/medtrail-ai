@@ -79,6 +79,7 @@ Errors look like `{"error": "<code>", "message": "<readable text>"}`.
 | `update-profile` | patient | profile fields (any subset; `{}` only reads) | `profile` | deployed |
 | `add-visit-record` | patient | `report_date`, `conditions`, `medications`, `allergies`, `bp_readings` | `report_id`, `saved` (all or nothing) | deployed |
 | `get-records` | patient (own) / verified doctor with consent + audit log | `patient_id` (doctor) | profile, reports (`has_file`), test results, history, `latest_summary` | deployed |
+| `load-demo-data` | patient (empty account only) | `{}` | fills the account with SYNTHETIC Patient B history (12 reports, 49 results; dates shifted so the newest is 30 days old); needs `MEDTRAIL_DEMO_DATA=true` | deployed |
 | `get-report-file` | patient (own) / verified doctor with consent | `report_id`, optional `download` | `signed_url` (works **5 minutes**, one file only), `expires_in`, `file_name` | deployed |
 | `analyze-record` | patient | `language` (`en`/`hi`) | `summary_id`, `summary_status: pending`, `analysis` (risks, trends, screening, …), `source_report_ids` | deployed; needs the hosted ML service |
 | `summarize-record` | patient (own row) | `summary_id` | `patient_summary`, `doctor_summary`, `source_report_ids`, `grounding_status`, `summary_status: done` | deployed; needs the hosted ML service |
@@ -103,7 +104,8 @@ Local tests (need `npx supabase start` and `npx supabase functions serve`):
 | `node tests/otp-login.test.mjs` | 12 | local Mailpit inbox (reads the code from the email) |
 | `node tests/file-viewer.test.mjs` | 13 | `MEDTRAIL_PUBLIC_API_URL` in `supabase/functions/.env` |
 | `node tests/records.test.mjs` | 32 | local DB (adds TEST-ONLY stand-ins for Member 3's functions, then drops them) |
-| `node tests/online.test.mjs` | 25 | the LIVE project (creates and deletes 2 synthetic accounts) |
+| `node tests/demo-data.test.mjs` | 10 | `MEDTRAIL_DEMO_DATA=true` in `supabase/functions/.env` |
+| `node tests/online.test.mjs` | 35 | the LIVE project (creates and deletes 2 synthetic accounts) |
 
 Local containers (from the repository root; the keys come from gitignored `.env` files):
 
