@@ -1,11 +1,12 @@
 // ONLINE end-to-end test against the LIVE project (Supabase + Render). Synthetic data only.
-// Creates 2 synthetic accounts (syn-...@example.test), runs the whole pipeline, then DELETES the
+// Creates 4 synthetic accounts (syn-...@example.test), runs the whole pipeline, then DELETES the
 // accounts (cascade removes their rows) and their uploaded files.
 // Run from backend/:   node tests/online.test.mjs
 // Keys are read through the Supabase CLI into memory only; nothing secret is printed.
 import { execSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { textPdf } from "./pdf.mjs";
 
 const REF = "kmotcjgskbwdovseyzcz";
 const API = `https://${REF}.supabase.co`;
@@ -34,7 +35,7 @@ async function makeUser(role) {
   r = await fetch(`${API}/auth/v1/token?grant_type=password`, { method: "POST",
     headers: { apikey: ANON, "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
   const s = await r.json();
-  return { token: s.access_token, id: s.user.id };
+  return { token: s.access_token, id: s.user.id, email };
 }
 async function fn(name, token, body) {
   const r = await fetch(`${API}/functions/v1/${name}`, { method: "POST",
@@ -155,6 +156,38 @@ try {
   check("demo data loads online (12 reports, 49 results)", r.status === 200 && r.body?.reports === 12 && r.body?.test_results === 49, JSON.stringify(r.body));
   r = await fn("load-demo-data", demoUser.token, {});
   check("demo data refused for a non-empty account", r.status === 409, `${r.status}`);
+
+  // 4d. Positive/Negative tests + family mode (the demo user is the parent, a new child account helps)
+  const child = await makeUser("patient"); users.push(child.id);
+  r = await fn("manage-family", demoUser.token, { action: "invite", email: child.email, can_upload: true });
+  const linkId = r.body?.i_share?.[0]?.id;
+  check("family: parent invites a child", r.status === 200 && !!linkId, JSON.stringify(r.body));
+  r = await fn("get-records", child.token, { patient_id: demoUser.id });
+  check("family: no access before accepting (403)", r.status === 403, `${r.status}`);
+  r = await fn("manage-family", child.token, { action: "accept", link_id: linkId, label: "Papa" });
+  check("family: child accepts", r.status === 200 && r.body?.shared_with_me?.[0]?.status === "active", JSON.stringify(r.body));
+  r = await fn("get-records", child.token, { patient_id: demoUser.id });
+  check("family: child sees the parent's records (with 2 demo Positive/Negative results)", r.status === 200 && r.body?.viewer === "family" &&
+    r.body?.reports?.length === 12 && r.body?.qualitative_results?.length === 2, JSON.stringify(r.body).slice(0, 200));
+  r = await fn("create-upload", child.token, { content_type: "application/pdf", patient_id: demoUser.id });
+  const fam = r.body ?? {};
+  if (fam.file_path) files.push(fam.file_path);
+  await fetch(`${API}/storage/v1/object/upload/sign/reports/${fam.file_path}?token=${fam.upload_token}`, { method: "PUT",
+    headers: { apikey: ANON, "Content-Type": "application/pdf" },
+    body: textPdf(["SYNTHETIC TEST LAB", "Report Date: 20/11/2026", "Dengue NS1 Antigen   Positive", "Malaria Parasite (MP)   Not seen"]) });
+  r = await fn("process-report", child.token, { report_id: fam.report_id, patient_id: demoUser.id });
+  const w = Object.fromEntries((r.body?.qualitative_results ?? []).map((x) => [x.test_name, x.result]));
+  check("online OCR 1.6 reads Positive/Negative words", r.status === 200 && w["Dengue NS1 Antigen"] === "positive" &&
+    w["Malaria Parasite (Smear)"] === "negative", JSON.stringify(r.body));
+  r = await fn("confirm-values", child.token, { report_id: fam.report_id, patient_id: demoUser.id, test_results: [],
+    qualitative_results: (r.body?.qualitative_results ?? []).map(({ test_name, result, detail, test_date, lab_name }) => ({ test_name, result, detail, test_date, lab_name })) });
+  check("family: child saves them in the parent's record", r.status === 200 && r.body?.qualitative_saved === 2, JSON.stringify(r.body));
+  r = await fn("get-audit-log", demoUser.token, {});
+  check("family: the parent's access log shows the child", (r.body?.entries ?? []).some((e) => e.actor_role === "family" && e.action === "family_confirm_values"),
+    JSON.stringify(r.body).slice(0, 300));
+  r = await fn("manage-family", demoUser.token, { action: "end", link_id: linkId });
+  r = await fn("get-records", child.token, { patient_id: demoUser.id });
+  check("family: after the parent ends it, access stops at once (403)", r.status === 403, `${r.status}`);
 
   // 5. Locked doors
   r = await fn("analyze-record", null, {});

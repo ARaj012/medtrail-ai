@@ -112,7 +112,7 @@ Local tests (need `npx supabase start` and `npx supabase functions serve`):
 | `node tests/diagnosis.test.mjs` | 10 | `USE_MOCK_OCR=false` and the OCR container on port 8001 |
 | `node tests/words.test.mjs` | 19 | Positive/Negative tests; `USE_MOCK_OCR=false` and the OCR container on port 8001 |
 | `node tests/family.test.mjs` | 33 | family mode; `USE_MOCK_OCR=false` and the OCR container on port 8001 |
-| `node tests/online.test.mjs` | 35 | the LIVE project (creates and deletes 2 synthetic accounts) |
+| `node tests/online.test.mjs` | 44 | the LIVE project (creates and deletes 4 synthetic accounts; includes family mode and Positive/Negative) |
 
 Local containers (from the repository root; the keys come from gitignored `.env` files):
 
