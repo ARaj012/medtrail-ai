@@ -9,10 +9,11 @@
       "price_as_value": 0,
       "unflagged_price_as_value": 0,
       "flagged_results": 0,
-      "seconds": 489.5290539330081,
+      "seconds": 556.1277474209692,
       "dx_found": 496,
       "dx_correct": 496,
-      "dx_wrong": 0
+      "dx_wrong": 0,
+      "word_results": 0
     },
     "discharge_summary": {
       "documents": 500,
@@ -23,10 +24,11 @@
       "price_as_value": 0,
       "unflagged_price_as_value": 0,
       "flagged_results": 0,
-      "seconds": 719.9945415990105,
+      "seconds": 781.7224227330044,
       "dx_found": 499,
-      "dx_correct": 495,
-      "dx_wrong": 4
+      "dx_correct": 499,
+      "dx_wrong": 0,
+      "word_results": 0
     }
   },
   "examples": {
@@ -35,16 +37,13 @@
       "med_doc_bill_100244_noisy.jpg: truth 'type 2 diabetes mellitus', read []",
       "med_doc_bill_100440_noisy.jpg: truth 'essential hypertension', read []",
       "med_doc_bill_100442_noisy.jpg: truth 'type 2 diabetes mellitus', read []",
-      "med_doc_discharge_summary_200057_noisy.jpg: truth 'hyperlipidemia', read ['hypertipidemia']",
-      "med_doc_discharge_summary_200084_noisy.jpg: truth 'type 2 diabetes mellitus', read ['type 2 diabetes meilitus']",
-      "med_doc_discharge_summary_200156_noisy.jpg: truth 'hyperlipidemia', read ['hypertipidemia (1cd-10: \u00a378.5)']",
-      "med_doc_discharge_summary_200197_noisy.jpg: truth 'hyperlipidemia', read ['hypertipidemia']",
       "med_doc_discharge_summary_200424_noisy.jpg: truth 'osteoarthritis of knee', read []"
     ],
     "leaks": [],
     "price_as_value": [],
     "bill_results": [],
     "discharge_results": [],
+    "word_results": [],
     "crashes": []
   }
 }
