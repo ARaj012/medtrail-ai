@@ -13,6 +13,7 @@ platform secret stores. `.env.example` files hold placeholders.
 | `MEDTRAIL_SERVICE_KEY` | Edge Functions, OCR, ML | same; containers get it with `--env-file` | Supabase secret + Render env (both services) |
 | `USE_MOCK_OCR` | Edge Functions | same (`true` = no OCR service needed) | Supabase secret (`false`) |
 | `MEDTRAIL_PUBLIC_API_URL` | Edge Functions | same (local only) | not set |
+| `MEDTRAIL_DEMO_DATA` | Edge Functions (`load-demo-data`) | same (`true`) | Supabase secret (`true` for the college demo; `false` for real use) |
 | `MEDTRAIL_SYNTHETIC_ONLY` | Edge Functions | optional (default true) | optional |
 | `GEMINI_API_KEY` | ML service | `ai-ml-service/.env` | Render env (`medtrail-ml`) |
 | `MEDTRAIL_CORS_ORIGINS`, `MEDTRAIL_CACHE_DIR` | ML service | optional | optional |

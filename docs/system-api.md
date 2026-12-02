@@ -30,6 +30,7 @@ with 400 (bad input, message names the field), 401 (log in again), 403 (not allo
 | `check-duplicates` | patient / doctor* | `planned_tests`, `patient_id` (doctor) | per test: latest result, days since, `still_valid`, message; note "The doctor decides…" |
 | `analyze-record` | patient | `language` | `summary_id`, `analysis` (risks, trends, screening) |
 | `summarize-record` | patient | `summary_id` | `patient_summary`, `doctor_summary`, `grounding_status` (can take ~2 min) |
+| `load-demo-data` | patient (empty account) | `{}` | synthetic demo history for demos; 409 if the account has reports |
 | `get-records` | patient / doctor* | `patient_id` (doctor) | profile, reports, test results, history, `latest_summary` |
 
 \* doctors: verified + patient's consent + audit log (Member 3, see `member3-interface.md`).
