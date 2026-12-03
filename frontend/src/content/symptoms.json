@@ -1,0 +1,1434 @@
+{
+  "_meta": {
+    "purpose": "Symptom diary: warning signs (when to get help) and self-care steps. NOT a diagnosis and NOT a prescription. MedTrail never chooses a medicine or a dose.",
+    "how_made": "Paraphrased (not copied) from the pages listed in each symptom's sources, read on 4 Dec 2026. 999/A&E in the NHS pages = 112 / 108 in India; 'urgent GP / NHS 111' = see a doctor today. Hindi and Kannada are MedTrail translations: have a native speaker check them.",
+    "rule": "Any EMERGENCY sign ticked -> emergency. Any URGENT sign ticked, or the problem lasted longer than days_limit -> urgent. Otherwise self-care, with the 'see a doctor if' list."
+  },
+  "emergency_numbers": {
+    "en": "Emergency: call 112 (all emergencies) or 108 (ambulance). Do not drive yourself.",
+    "hi": "इमरजेंसी: 112 (सभी इमरजेंसी) या 108 (एम्बुलेंस) पर कॉल करें। खुद गाड़ी चलाकर न जाएँ।",
+    "kn": "ತುರ್ತು: 112 (ಎಲ್ಲಾ ತುರ್ತು) ಅಥವಾ 108 (ಆಂಬ್ಯುಲೆನ್ಸ್) ಗೆ ಕರೆ ಮಾಡಿ. ನೀವೇ ವಾಹನ ಚಲಾಯಿಸಬೇಡಿ."
+  },
+  "medicine_rule": {
+    "en": "MedTrail does not choose medicines or doses. Before taking any medicine, read the leaflet or ask a pharmacist or doctor, especially for children, in pregnancy, or if you have a long-term illness or take other medicines.",
+    "hi": "MedTrail दवा या उसकी मात्रा तय नहीं करता। कोई भी दवा लेने से पहले पर्चा पढ़ें या फार्मासिस्ट/डॉक्टर से पूछें, खासकर बच्चों, गर्भावस्था, लंबी बीमारी या दूसरी दवाओं के साथ।",
+    "kn": "MedTrail ಔಷಧಿ ಅಥವಾ ಪ್ರಮಾಣವನ್ನು ಆರಿಸುವುದಿಲ್ಲ. ಯಾವುದೇ ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳುವ ಮೊದಲು ಚೀಟಿ ಓದಿ ಅಥವಾ ಫಾರ್ಮಸಿಸ್ಟ್/ವೈದ್ಯರನ್ನು ಕೇಳಿ, ವಿಶೇಷವಾಗಿ ಮಕ್ಕಳು, ಗರ್ಭಾವಸ್ಥೆ, ದೀರ್ಘಕಾಲದ ಕಾಯಿಲೆ ಅಥವಾ ಬೇರೆ ಔಷಧಿಗಳಿದ್ದರೆ."
+  },
+  "children_rule": {
+    "en": "For a baby or a child under 5, ask a doctor or pharmacist early: these steps are written for adults.",
+    "hi": "शिशु या 5 साल से छोटे बच्चे के लिए जल्दी डॉक्टर या फार्मासिस्ट से पूछें: ये कदम बड़ों के लिए हैं।",
+    "kn": "ಶಿಶು ಅಥವಾ 5 ವರ್ಷದೊಳಗಿನ ಮಗುವಿಗೆ ಬೇಗ ವೈದ್ಯರು ಅಥವಾ ಫಾರ್ಮಸಿಸ್ಟ್ ಅವರನ್ನು ಕೇಳಿ: ಈ ಹಂತಗಳು ವಯಸ್ಕರಿಗಾಗಿ."
+  },
+  "body_parts": [
+    {
+      "id": "head",
+      "en": "Head",
+      "hi": "सिर",
+      "kn": "ತಲೆ"
+    },
+    {
+      "id": "face",
+      "en": "Face",
+      "hi": "चेहरा",
+      "kn": "ಮುಖ"
+    },
+    {
+      "id": "eye",
+      "en": "Eye",
+      "hi": "आँख",
+      "kn": "ಕಣ್ಣು"
+    },
+    {
+      "id": "neck",
+      "en": "Neck",
+      "hi": "गर्दन",
+      "kn": "ಕುತ್ತಿಗೆ"
+    },
+    {
+      "id": "chest",
+      "en": "Chest",
+      "hi": "छाती",
+      "kn": "ಎದೆ"
+    },
+    {
+      "id": "back",
+      "en": "Back",
+      "hi": "पीठ",
+      "kn": "ಬೆನ್ನು"
+    },
+    {
+      "id": "stomach",
+      "en": "Stomach",
+      "hi": "पेट",
+      "kn": "ಹೊಟ್ಟೆ"
+    },
+    {
+      "id": "arm",
+      "en": "Arm",
+      "hi": "बाँह",
+      "kn": "ತೋಳು"
+    },
+    {
+      "id": "hand",
+      "en": "Hand / fingers",
+      "hi": "हाथ / उंगलियाँ",
+      "kn": "ಕೈ / ಬೆರಳುಗಳು"
+    },
+    {
+      "id": "leg",
+      "en": "Leg",
+      "hi": "पैर",
+      "kn": "ಕಾಲು"
+    },
+    {
+      "id": "knee",
+      "en": "Knee",
+      "hi": "घुटना",
+      "kn": "ಮಂಡಿ"
+    },
+    {
+      "id": "ankle",
+      "en": "Ankle",
+      "hi": "टखना",
+      "kn": "ಪಾದದ ಗಂಟು"
+    },
+    {
+      "id": "foot",
+      "en": "Foot / toes",
+      "hi": "पंजा / अंगूठे",
+      "kn": "ಪಾದ / ಕಾಲ್ಬೆರಳು"
+    },
+    {
+      "id": "other",
+      "en": "Other",
+      "hi": "अन्य",
+      "kn": "ಇತರ"
+    }
+  ],
+  "symptoms": [
+    {
+      "key": "fever",
+      "icon": "thermometer",
+      "name": {
+        "en": "Fever / high temperature",
+        "hi": "बुखार",
+        "kn": "ಜ್ವರ"
+      },
+      "asks_temperature": true,
+      "photo": "thermometer",
+      "high_temp_c": 38,
+      "days_limit": 3,
+      "days_text": {
+        "en": "A high temperature for more than 3 days: see a doctor.",
+        "hi": "3 दिन से ज़्यादा तेज़ बुखार: डॉक्टर को दिखाएँ।",
+        "kn": "3 ದಿನಕ್ಕಿಂತ ಹೆಚ್ಚು ಜ್ವರ: ವೈದ್ಯರನ್ನು ನೋಡಿ."
+      },
+      "emergency": [
+        {
+          "id": "dengue_belly",
+          "en": "Severe pain in the stomach",
+          "hi": "पेट में तेज़ दर्द",
+          "kn": "ಹೊಟ್ಟೆಯಲ್ಲಿ ತೀವ್ರ ನೋವು"
+        },
+        {
+          "id": "dengue_vomit",
+          "en": "Vomiting again and again",
+          "hi": "बार-बार उल्टी",
+          "kn": "ಮತ್ತೆ ಮತ್ತೆ ವಾಂತಿ"
+        },
+        {
+          "id": "dengue_bleed",
+          "en": "Bleeding gums or nose, or blood in vomit or stool",
+          "hi": "मसूड़ों या नाक से खून, या उल्टी/मल में खून",
+          "kn": "ಒಸಡು ಅಥವಾ ಮೂಗಿನಿಂದ ರಕ್ತ, ಅಥವಾ ವಾಂತಿ/ಮಲದಲ್ಲಿ ರಕ್ತ"
+        },
+        {
+          "id": "dengue_breath",
+          "en": "Fast breathing",
+          "hi": "तेज़ साँस चलना",
+          "kn": "ವೇಗದ ಉಸಿರಾಟ"
+        },
+        {
+          "id": "dengue_cold_skin",
+          "en": "Pale, cold skin, very weak or restless",
+          "hi": "पीली, ठंडी त्वचा, बहुत कमज़ोरी या बेचैनी",
+          "kn": "ಬಿಳುಚಿದ, ತಣ್ಣನೆಯ ಚರ್ಮ, ತುಂಬಾ ದುರ್ಬಲ ಅಥವಾ ಚಡಪಡಿಕೆ"
+        },
+        {
+          "id": "rash_glass",
+          "en": "A rash that does not fade when a glass is pressed on it",
+          "hi": "दाने जो गिलास दबाने पर भी नहीं मिटते",
+          "kn": "ಗ್ಲಾಸ್ ಒತ್ತಿದರೂ ಮಾಸದ ದದ್ದು"
+        },
+        {
+          "id": "stiff_neck",
+          "en": "Stiff neck, or bright light hurts the eyes",
+          "hi": "गर्दन अकड़ना, या तेज़ रोशनी से आँखों में दर्द",
+          "kn": "ಕುತ್ತಿಗೆ ಬಿಗಿತ, ಅಥವಾ ಪ್ರಖರ ಬೆಳಕಿನಿಂದ ಕಣ್ಣು ನೋವು"
+        },
+        {
+          "id": "confused",
+          "en": "Confused or very drowsy",
+          "hi": "उलझन या बहुत ज़्यादा नींद आना",
+          "kn": "ಗೊಂದಲ ಅಥವಾ ತುಂಬಾ ನಿದ್ದೆ ಮಂಪರು"
+        }
+      ],
+      "urgent": [
+        {
+          "id": "not_improving",
+          "en": "Not getting better, or getting worse, despite rest and fluids",
+          "hi": "आराम और पानी के बाद भी ठीक नहीं हो रहा या बढ़ रहा है",
+          "kn": "ವಿಶ್ರಾಂತಿ ಮತ್ತು ನೀರಿನ ನಂತರವೂ ಸುಧಾರಿಸುತ್ತಿಲ್ಲ ಅಥವಾ ಹೆಚ್ಚುತ್ತಿದೆ"
+        },
+        {
+          "id": "shivery",
+          "en": "Very hot, or feeling cold and shivery",
+          "hi": "बहुत गर्म, या ठंड लगकर काँपना",
+          "kn": "ತುಂಬಾ ಬಿಸಿ, ಅಥವಾ ಚಳಿಯಿಂದ ನಡುಕ"
+        },
+        {
+          "id": "breath_chest",
+          "en": "Short of breath or chest pain",
+          "hi": "साँस फूलना या छाती में दर्द",
+          "kn": "ಉಸಿರು ಕಟ್ಟುವುದು ಅಥವಾ ಎದೆ ನೋವು"
+        },
+        {
+          "id": "long_term",
+          "en": "I have diabetes, a heart, lung or kidney disease, or weak immunity",
+          "hi": "मुझे डायबिटीज़, दिल, फेफड़े या किडनी की बीमारी, या कमज़ोर इम्युनिटी है",
+          "kn": "ನನಗೆ ಮಧುಮೇಹ, ಹೃದಯ, ಶ್ವಾಸಕೋಶ ಅಥವಾ ಮೂತ್ರಪಿಂಡ ಕಾಯಿಲೆ, ಅಥವಾ ದುರ್ಬಲ ರೋಗನಿರೋಧಕ ಶಕ್ತಿ ಇದೆ"
+        }
+      ],
+      "self_care": [
+        {
+          "en": "Rest.",
+          "hi": "आराम करें।",
+          "kn": "ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ."
+        },
+        {
+          "en": "Drink plenty of fluids, mainly water, so that your urine is light yellow and clear.",
+          "hi": "खूब पानी पिएँ ताकि पेशाब हल्का पीला और साफ़ रहे।",
+          "kn": "ಮೂತ್ರ ತಿಳಿ ಹಳದಿ ಮತ್ತು ಸ್ಪಷ್ಟವಾಗಿರುವಂತೆ ಸಾಕಷ್ಟು ನೀರು ಕುಡಿಯಿರಿ."
+        },
+        {
+          "en": "Stay at home and away from other people until the high temperature has gone.",
+          "hi": "बुखार उतरने तक घर पर रहें और दूसरों से दूर रहें।",
+          "kn": "ಜ್ವರ ಇಳಿಯುವವರೆಗೆ ಮನೆಯಲ್ಲೇ ಇದ್ದು ಇತರರಿಂದ ದೂರವಿರಿ."
+        },
+        {
+          "en": "Write your temperature here once or twice a day, so a doctor can see how it changed.",
+          "hi": "दिन में एक-दो बार तापमान यहाँ लिखें, ताकि डॉक्टर बदलाव देख सके।",
+          "kn": "ವೈದ್ಯರು ಬದಲಾವಣೆ ನೋಡಲು ದಿನಕ್ಕೆ ಒಂದೆರಡು ಬಾರಿ ತಾಪಮಾನ ಇಲ್ಲಿ ಬರೆಯಿರಿ."
+        }
+      ],
+      "medicines": [
+        {
+          "en": "The NHS says paracetamol or ibuprofen can help if you feel uncomfortable. Follow the leaflet or a pharmacist for the dose.",
+          "hi": "NHS के अनुसार असहज लगे तो पैरासिटामोल या आइबुप्रोफेन मदद कर सकती है। मात्रा पर्चे या फार्मासिस्ट के अनुसार लें।",
+          "kn": "NHS ಪ್ರಕಾರ ಅಸೌಖ್ಯವಾದರೆ ಪ್ಯಾರಾಸಿಟಮಾಲ್ ಅಥವಾ ಐಬುಪ್ರೊಫೆನ್ ಸಹಾಯ ಮಾಡಬಹುದು. ಪ್ರಮಾಣ ಚೀಟಿ ಅಥವಾ ಫಾರ್ಮಸಿಸ್ಟ್ ಪ್ರಕಾರ."
+        },
+        {
+          "en": "Dengue warning (WHO): if dengue is possible, do NOT take ibuprofen or aspirin, because they can increase bleeding. Paracetamol can be used for pain.",
+          "hi": "डेंगू चेतावनी (WHO): डेंगू की आशंका हो तो आइबुप्रोफेन या एस्पिरिन न लें, इनसे खून बहने का खतरा बढ़ता है। दर्द के लिए पैरासिटामोल ली जा सकती है।",
+          "kn": "ಡೆಂಗ್ಯೂ ಎಚ್ಚರಿಕೆ (WHO): ಡೆಂಗ್ಯೂ ಸಾಧ್ಯತೆ ಇದ್ದರೆ ಐಬುಪ್ರೊಫೆನ್ ಅಥವಾ ಆಸ್ಪಿರಿನ್ ತೆಗೆದುಕೊಳ್ಳಬೇಡಿ, ರಕ್ತಸ್ರಾವದ ಅಪಾಯ ಹೆಚ್ಚುತ್ತದೆ. ನೋವಿಗೆ ಪ್ಯಾರಾಸಿಟಮಾಲ್ ಬಳಸಬಹುದು."
+        },
+        {
+          "en": "Do not give aspirin to anyone under 16.",
+          "hi": "16 साल से कम उम्र वालों को एस्पिरिन न दें।",
+          "kn": "16 ವರ್ಷದೊಳಗಿನವರಿಗೆ ಆಸ್ಪಿರಿನ್ ಕೊಡಬೇಡಿ."
+        }
+      ],
+      "notes": [
+        {
+          "en": "A high temperature is usually 38°C (100.4°F) or more. You can also have one below 38°C if you feel hot, cold or shivery.",
+          "hi": "तेज़ बुखार आमतौर पर 38°C (100.4°F) या ज़्यादा होता है। 38°C से कम पर भी गर्म, ठंड या कँपकँपी लगे तो बुखार हो सकता है।",
+          "kn": "ಹೆಚ್ಚಿನ ಜ್ವರ ಸಾಮಾನ್ಯವಾಗಿ 38°C (100.4°F) ಅಥವಾ ಹೆಚ್ಚು. 38°C ಗಿಂತ ಕಡಿಮೆಯಿದ್ದರೂ ಬಿಸಿ, ಚಳಿ ಅಥವಾ ನಡುಕ ಇದ್ದರೆ ಜ್ವರ ಇರಬಹುದು."
+        },
+        {
+          "en": "Dengue warning signs often come AFTER the fever goes down (WHO): keep watching for the red signs above for a few days.",
+          "hi": "डेंगू के खतरे के संकेत अक्सर बुखार उतरने के बाद आते हैं (WHO): कुछ दिन ऊपर के लाल संकेतों पर नज़र रखें।",
+          "kn": "ಡೆಂಗ್ಯೂ ಅಪಾಯದ ಚಿಹ್ನೆಗಳು ಹೆಚ್ಚಾಗಿ ಜ್ವರ ಇಳಿದ ನಂತರ ಬರುತ್ತವೆ (WHO): ಕೆಲವು ದಿನ ಮೇಲಿನ ಕೆಂಪು ಚಿಹ್ನೆಗಳನ್ನು ಗಮನಿಸಿ."
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHS: High temperature (fever) in adults",
+          "url": "https://www.nhs.uk/conditions/fever-in-adults/"
+        },
+        {
+          "name": "NHS: Common cold (more than 3 days)",
+          "url": "https://www.nhs.uk/conditions/common-cold/"
+        },
+        {
+          "name": "NHS: Headaches (rash, stiff neck)",
+          "url": "https://www.nhs.uk/conditions/headaches/"
+        },
+        {
+          "name": "WHO: Dengue and severe dengue",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+        }
+      ]
+    },
+    {
+      "key": "headache",
+      "icon": "brain",
+      "name": {
+        "en": "Headache",
+        "hi": "सिर दर्द",
+        "kn": "ತಲೆನೋವು"
+      },
+      "emergency": [
+        {
+          "id": "sudden_severe",
+          "en": "Came on suddenly and is extremely painful",
+          "hi": "अचानक शुरू हुआ और बहुत तेज़ दर्द है",
+          "kn": "ಇದ್ದಕ್ಕಿದ್ದಂತೆ ಬಂದ ಅತಿ ತೀವ್ರ ನೋವು"
+        },
+        {
+          "id": "weak_numb",
+          "en": "Numbness or weakness in the face, arm or leg",
+          "hi": "चेहरे, हाथ या पैर में सुन्नपन या कमज़ोरी",
+          "kn": "ಮುಖ, ತೋಳು ಅಥವಾ ಕಾಲಿನಲ್ಲಿ ಮರಗಟ್ಟುವಿಕೆ ಅಥವಾ ದೌರ್ಬಲ್ಯ"
+        },
+        {
+          "id": "speech",
+          "en": "Trouble speaking, walking, balancing or remembering",
+          "hi": "बोलने, चलने, संतुलन या याद रखने में दिक्कत",
+          "kn": "ಮಾತನಾಡಲು, ನಡೆಯಲು, ಸಮತೋಲನ ಅಥವಾ ನೆನಪಿಗೆ ತೊಂದರೆ"
+        },
+        {
+          "id": "vision_loss",
+          "en": "Loss of vision",
+          "hi": "दिखना बंद होना",
+          "kn": "ದೃಷ್ಟಿ ನಷ್ಟ"
+        },
+        {
+          "id": "fit",
+          "en": "A fit (seizure)",
+          "hi": "दौरा (मिर्गी जैसा)",
+          "kn": "ಸೆಳವು (ಫಿಟ್ಸ್)"
+        },
+        {
+          "id": "confused",
+          "en": "Confused or very drowsy",
+          "hi": "उलझन या बहुत ज़्यादा नींद",
+          "kn": "ಗೊಂದಲ ಅಥವಾ ತುಂಬಾ ನಿದ್ದೆ ಮಂಪರು"
+        },
+        {
+          "id": "recent_head_injury",
+          "en": "A head injury in the last 3 months",
+          "hi": "पिछले 3 महीनों में सिर पर चोट",
+          "kn": "ಕಳೆದ 3 ತಿಂಗಳಲ್ಲಿ ತಲೆಗೆ ಪೆಟ್ಟು"
+        },
+        {
+          "id": "fever_neck",
+          "en": "Very high temperature with a stiff neck, a rash that does not fade under a glass, or bright light hurting the eyes",
+          "hi": "बहुत तेज़ बुखार के साथ गर्दन अकड़ना, गिलास से न मिटने वाले दाने, या रोशनी से आँखों में दर्द",
+          "kn": "ಅತಿ ಹೆಚ್ಚು ಜ್ವರದೊಂದಿಗೆ ಕುತ್ತಿಗೆ ಬಿಗಿತ, ಗ್ಲಾಸ್ ಒತ್ತಿದರೂ ಮಾಸದ ದದ್ದು, ಅಥವಾ ಬೆಳಕಿನಿಂದ ಕಣ್ಣು ನೋವು"
+        }
+      ],
+      "urgent": [
+        {
+          "id": "eye_problem",
+          "en": "Problems with vision or the eyes",
+          "hi": "देखने या आँखों में परेशानी",
+          "kn": "ದೃಷ್ಟಿ ಅಥವಾ ಕಣ್ಣಿನ ತೊಂದರೆ"
+        },
+        {
+          "id": "cough_trigger",
+          "en": "Starts or gets worse when coughing, sneezing, bending or exercising",
+          "hi": "खाँसने, छींकने, झुकने या कसरत से शुरू होता या बढ़ता है",
+          "kn": "ಕೆಮ್ಮು, ಸೀನು, ಬಗ್ಗುವುದು ಅಥವಾ ವ್ಯಾಯಾಮದಿಂದ ಶುರುವಾಗುತ್ತದೆ ಅಥವಾ ಹೆಚ್ಚುತ್ತದೆ"
+        },
+        {
+          "id": "vomiting",
+          "en": "Headache with vomiting",
+          "hi": "सिर दर्द के साथ उल्टी",
+          "kn": "ತಲೆನೋವಿನೊಂದಿಗೆ ವಾಂತಿ"
+        },
+        {
+          "id": "jaw_scalp",
+          "en": "Jaw pain when eating, or a sore, tender scalp",
+          "hi": "खाते समय जबड़े में दर्द, या सिर की त्वचा छूने पर दर्द",
+          "kn": "ತಿನ್ನುವಾಗ ದವಡೆ ನೋವು, ಅಥವಾ ನೆತ್ತಿ ಮುಟ್ಟಿದರೆ ನೋವು"
+        }
+      ],
+      "see_doctor": [
+        {
+          "en": "Self-care is not helping or it is getting worse.",
+          "hi": "घरेलू देखभाल से फ़ायदा नहीं या दर्द बढ़ रहा है।",
+          "kn": "ಮನೆ ಆರೈಕೆ ಸಹಾಯ ಮಾಡುತ್ತಿಲ್ಲ ಅಥವಾ ಹೆಚ್ಚುತ್ತಿದೆ."
+        },
+        {
+          "en": "You get headaches regularly.",
+          "hi": "सिर दर्द बार-बार होता है।",
+          "kn": "ತಲೆನೋವು ಆಗಾಗ ಬರುತ್ತದೆ."
+        }
+      ],
+      "self_care": [
+        {
+          "en": "Drink plenty of water.",
+          "hi": "खूब पानी पिएँ।",
+          "kn": "ಸಾಕಷ್ಟು ನೀರು ಕುಡಿಯಿರಿ."
+        },
+        {
+          "en": "Rest (especially with a cold or flu) and try to relax.",
+          "hi": "आराम करें (खासकर सर्दी-ज़ुकाम में) और तनाव कम करें।",
+          "kn": "ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ (ವಿಶೇಷವಾಗಿ ಶೀತ/ಜ್ವರದಲ್ಲಿ) ಮತ್ತು ಒತ್ತಡ ಕಡಿಮೆ ಮಾಡಿ."
+        },
+        {
+          "en": "Do not skip meals and do not oversleep.",
+          "hi": "खाना न छोड़ें और ज़रूरत से ज़्यादा न सोएँ।",
+          "kn": "ಊಟ ಬಿಡಬೇಡಿ ಮತ್ತು ಅತಿಯಾಗಿ ನಿದ್ದೆ ಮಾಡಬೇಡಿ."
+        },
+        {
+          "en": "Take breaks from screens and avoid alcohol.",
+          "hi": "स्क्रीन से ब्रेक लें और शराब से बचें।",
+          "kn": "ಪರದೆಯಿಂದ ವಿರಾಮ ತೆಗೆದುಕೊಳ್ಳಿ ಮತ್ತು ಮದ್ಯ ತಪ್ಪಿಸಿ."
+        },
+        {
+          "en": "Keep a headache diary here to find what triggers it.",
+          "hi": "कारण पहचानने के लिए यहाँ सिर दर्द की डायरी रखें।",
+          "kn": "ಕಾರಣ ಕಂಡುಹಿಡಿಯಲು ಇಲ್ಲಿ ತಲೆನೋವಿನ ದಿನಚರಿ ಇಡಿ."
+        }
+      ],
+      "medicines": [
+        {
+          "en": "The NHS says paracetamol or ibuprofen can help. Follow the leaflet or a pharmacist for the dose.",
+          "hi": "NHS के अनुसार पैरासिटामोल या आइबुप्रोफेन मदद कर सकती है। मात्रा पर्चे या फार्मासिस्ट के अनुसार।",
+          "kn": "NHS ಪ್ರಕಾರ ಪ್ಯಾರಾಸಿಟಮಾಲ್ ಅಥವಾ ಐಬುಪ್ರೊಫೆನ್ ಸಹಾಯ ಮಾಡಬಹುದು. ಪ್ರಮಾಣ ಚೀಟಿ/ಫಾರ್ಮಸಿಸ್ಟ್ ಪ್ರಕಾರ."
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHS: Headaches",
+          "url": "https://www.nhs.uk/conditions/headaches/"
+        }
+      ]
+    },
+    {
+      "key": "cough_cold",
+      "icon": "wind",
+      "name": {
+        "en": "Cough / cold",
+        "hi": "खाँसी / ज़ुकाम",
+        "kn": "ಕೆಮ್ಮು / ಶೀತ"
+      },
+      "days_limit": 10,
+      "days_text": {
+        "en": "A cold not better after 10 days, or a cough lasting more than 3 weeks: see a doctor.",
+        "hi": "10 दिन में ज़ुकाम ठीक न हो, या खाँसी 3 हफ़्ते से ज़्यादा रहे: डॉक्टर को दिखाएँ।",
+        "kn": "10 ದಿನದಲ್ಲಿ ಶೀತ ಗುಣವಾಗದಿದ್ದರೆ, ಅಥವಾ ಕೆಮ್ಮು 3 ವಾರಕ್ಕಿಂತ ಹೆಚ್ಚಾದರೆ: ವೈದ್ಯರನ್ನು ನೋಡಿ."
+      },
+      "emergency": [
+        {
+          "id": "severe_breath",
+          "en": "Severe difficulty breathing, or fast short breaths",
+          "hi": "साँस लेने में बहुत ज़्यादा दिक्कत, या तेज़-छोटी साँसें",
+          "kn": "ಉಸಿರಾಡಲು ತೀವ್ರ ತೊಂದರೆ, ಅಥವಾ ವೇಗದ ಸಣ್ಣ ಉಸಿರು"
+        },
+        {
+          "id": "blue_lips",
+          "en": "Blue, grey or very pale lips or skin",
+          "hi": "होंठ या त्वचा नीली, स्लेटी या बहुत पीली",
+          "kn": "ತುಟಿ ಅಥವಾ ಚರ್ಮ ನೀಲಿ, ಬೂದು ಅಥವಾ ತುಂಬಾ ಬಿಳುಚು"
+        }
+      ],
+      "urgent": [
+        {
+          "id": "bad_cough",
+          "en": "A very bad cough that is quickly getting worse, or feeling very unwell",
+          "hi": "बहुत तेज़ खाँसी जो जल्दी बढ़ रही है, या बहुत बीमार लगना",
+          "kn": "ವೇಗವಾಗಿ ಹೆಚ್ಚುತ್ತಿರುವ ತೀವ್ರ ಕೆಮ್ಮು, ಅಥವಾ ತುಂಬಾ ಅಸ್ವಸ್ಥ"
+        },
+        {
+          "id": "chest_pain",
+          "en": "Chest pain or difficulty breathing",
+          "hi": "छाती में दर्द या साँस लेने में दिक्कत",
+          "kn": "ಎದೆ ನೋವು ಅಥವಾ ಉಸಿರಾಟದ ತೊಂದರೆ"
+        },
+        {
+          "id": "blood",
+          "en": "Coughing up blood",
+          "hi": "खाँसी में खून आना",
+          "kn": "ಕೆಮ್ಮಿನಲ್ಲಿ ರಕ್ತ"
+        },
+        {
+          "id": "glands",
+          "en": "Painful swollen glands in the neck",
+          "hi": "गर्दन में दर्दनाक सूजी गाँठें",
+          "kn": "ಕುತ್ತಿಗೆಯಲ್ಲಿ ನೋವಿನ ಊದಿದ ಗ್ರಂಥಿಗಳು"
+        },
+        {
+          "id": "high_temp_3d",
+          "en": "A high temperature for more than 3 days",
+          "hi": "3 दिन से ज़्यादा तेज़ बुखार",
+          "kn": "3 ದಿನಕ್ಕಿಂತ ಹೆಚ್ಚು ಜ್ವರ"
+        },
+        {
+          "id": "long_term",
+          "en": "I have diabetes, a heart, lung or kidney disease, or weak immunity",
+          "hi": "मुझे डायबिटीज़, दिल, फेफड़े या किडनी की बीमारी, या कमज़ोर इम्युनिटी है",
+          "kn": "ನನಗೆ ಮಧುಮೇಹ, ಹೃದಯ, ಶ್ವಾಸಕೋಶ ಅಥವಾ ಮೂತ್ರಪಿಂಡ ಕಾಯಿಲೆ, ಅಥವಾ ದುರ್ಬಲ ರೋಗನಿರೋಧಕ ಶಕ್ತಿ ಇದೆ"
+        }
+      ],
+      "see_doctor": [
+        {
+          "en": "Cough for more than 3 weeks, or losing weight without trying.",
+          "hi": "3 हफ़्ते से ज़्यादा खाँसी, या बिना कारण वज़न घटना।",
+          "kn": "3 ವಾರಕ್ಕಿಂತ ಹೆಚ್ಚು ಕೆಮ್ಮು, ಅಥವಾ ಕಾರಣವಿಲ್ಲದೆ ತೂಕ ಇಳಿಕೆ."
+        },
+        {
+          "en": "Cold symptoms getting worse, or not better after 10 days.",
+          "hi": "ज़ुकाम बढ़ रहा है या 10 दिन में ठीक नहीं हुआ।",
+          "kn": "ಶೀತ ಹೆಚ್ಚುತ್ತಿದೆ ಅಥವಾ 10 ದಿನದಲ್ಲಿ ಗುಣವಾಗಿಲ್ಲ."
+        }
+      ],
+      "self_care": [
+        {
+          "en": "Rest, drink plenty of fluids and eat healthy food.",
+          "hi": "आराम करें, खूब पानी पिएँ और पौष्टिक खाना खाएँ।",
+          "kn": "ವಿಶ್ರಾಂತಿ, ಸಾಕಷ್ಟು ನೀರು ಮತ್ತು ಪೌಷ್ಟಿಕ ಆಹಾರ."
+        },
+        {
+          "en": "A warm drink of lemon and honey may soothe (no honey for babies under 1 year).",
+          "hi": "नींबू-शहद का गुनगुना पानी आराम दे सकता है (1 साल से छोटे बच्चों को शहद नहीं)।",
+          "kn": "ನಿಂಬೆ-ಜೇನಿನ ಬಿಸಿ ಪಾನೀಯ ಆರಾಮ ನೀಡಬಹುದು (1 ವರ್ಷದೊಳಗಿನ ಶಿಶುಗಳಿಗೆ ಜೇನು ಬೇಡ)."
+        },
+        {
+          "en": "Gargle with warm salt water for a sore throat (not for children).",
+          "hi": "गले के लिए नमक वाले गुनगुने पानी से गरारे करें (बच्चों के लिए नहीं)।",
+          "kn": "ಗಂಟಲಿಗೆ ಬೆಚ್ಚಗಿನ ಉಪ್ಪುನೀರಿನ ಗಾರ್ಗಲ್ (ಮಕ್ಕಳಿಗೆ ಬೇಡ)."
+        },
+        {
+          "en": "Breathe in steam for a blocked nose, for example in a bathroom with hot water running (do not let children use a bowl of hot water).",
+          "hi": "बंद नाक के लिए भाप लें, जैसे गर्म पानी चलते बाथरूम में (बच्चों को गर्म पानी के कटोरे से भाप न दिलाएँ)।",
+          "kn": "ಮೂಗು ಕಟ್ಟಿದರೆ ಹಬೆ ತೆಗೆದುಕೊಳ್ಳಿ (ಮಕ್ಕಳಿಗೆ ಬಿಸಿನೀರಿನ ಬಟ್ಟಲಿನಿಂದ ಬೇಡ)."
+        },
+        {
+          "en": "Stay home if you have a high temperature, and do not smoke.",
+          "hi": "तेज़ बुखार हो तो घर पर रहें, और धूम्रपान न करें।",
+          "kn": "ಜ್ವರವಿದ್ದರೆ ಮನೆಯಲ್ಲೇ ಇರಿ, ಧೂಮಪಾನ ಮಾಡಬೇಡಿ."
+        }
+      ],
+      "medicines": [
+        {
+          "en": "A pharmacist can advise on paracetamol or ibuprofen for aches or a temperature, and on cough or nose medicines.",
+          "hi": "दर्द या बुखार के लिए पैरासिटामोल/आइबुप्रोफेन और खाँसी या नाक की दवा पर फार्मासिस्ट सलाह दे सकते हैं।",
+          "kn": "ನೋವು/ಜ್ವರಕ್ಕೆ ಪ್ಯಾರಾಸಿಟಮಾಲ್/ಐಬುಪ್ರೊಫೆನ್ ಮತ್ತು ಕೆಮ್ಮು/ಮೂಗಿನ ಔಷಧಿಗಳ ಬಗ್ಗೆ ಫಾರ್ಮಸಿಸ್ಟ್ ಸಲಹೆ ನೀಡಬಹುದು."
+        },
+        {
+          "en": "Do not take other cough and cold medicines together with paracetamol or ibuprofen tablets: you may take too much.",
+          "hi": "पैरासिटामोल या आइबुप्रोफेन के साथ दूसरी खाँसी-ज़ुकाम की दवाएँ न लें: मात्रा ज़्यादा हो सकती है।",
+          "kn": "ಪ್ಯಾರಾಸಿಟಮಾಲ್/ಐಬುಪ್ರೊಫೆನ್ ಜೊತೆ ಬೇರೆ ಕೆಮ್ಮು-ಶೀತ ಔಷಧಿ ಸೇರಿಸಬೇಡಿ: ಪ್ರಮಾಣ ಹೆಚ್ಚಾಗಬಹುದು."
+        },
+        {
+          "en": "Nose sprays: not for more than a week. Decongestants: not for children under 6. Some cough medicines are not for children under 12.",
+          "hi": "नाक का स्प्रे: एक हफ़्ते से ज़्यादा नहीं। डीकंजेस्टेंट: 6 साल से छोटे बच्चों को नहीं। कुछ खाँसी की दवाएँ 12 साल से छोटों के लिए नहीं।",
+          "kn": "ಮೂಗಿನ ಸ್ಪ್ರೇ: ಒಂದು ವಾರಕ್ಕಿಂತ ಹೆಚ್ಚು ಬೇಡ. ಡಿಕಂಜೆಸ್ಟೆಂಟ್: 6 ವರ್ಷದೊಳಗಿನವರಿಗೆ ಬೇಡ. ಕೆಲವು ಕೆಮ್ಮು ಔಷಧಿ 12 ವರ್ಷದೊಳಗಿನವರಿಗೆ ಅಲ್ಲ."
+        },
+        {
+          "en": "Antibiotics are not normally needed for a cough or a cold.",
+          "hi": "खाँसी या ज़ुकाम में आमतौर पर एंटीबायोटिक की ज़रूरत नहीं होती।",
+          "kn": "ಕೆಮ್ಮು ಅಥವಾ ಶೀತಕ್ಕೆ ಸಾಮಾನ್ಯವಾಗಿ ಆಂಟಿಬಯೋಟಿಕ್ ಬೇಕಿಲ್ಲ."
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHS: Cough",
+          "url": "https://www.nhs.uk/conditions/cough/"
+        },
+        {
+          "name": "NHS: Common cold",
+          "url": "https://www.nhs.uk/conditions/common-cold/"
+        },
+        {
+          "name": "NHS: Diarrhoea and vomiting (breathing, skin colour)",
+          "url": "https://www.nhs.uk/conditions/diarrhoea-and-vomiting/"
+        }
+      ]
+    },
+    {
+      "key": "sore_throat",
+      "icon": "mic-off",
+      "name": {
+        "en": "Sore throat",
+        "hi": "गले में खराश",
+        "kn": "ಗಂಟಲು ನೋವು"
+      },
+      "days_limit": 7,
+      "days_text": {
+        "en": "A sore throat not better after a week: see a doctor.",
+        "hi": "एक हफ़्ते में गले की खराश ठीक न हो: डॉक्टर को दिखाएँ।",
+        "kn": "ಒಂದು ವಾರದಲ್ಲಿ ಗಂಟಲು ನೋವು ಗುಣವಾಗದಿದ್ದರೆ: ವೈದ್ಯರನ್ನು ನೋಡಿ."
+      },
+      "emergency": [
+        {
+          "id": "cannot_swallow",
+          "en": "Difficulty breathing, or unable to swallow",
+          "hi": "साँस लेने में दिक्कत, या निगल न पाना",
+          "kn": "ಉಸಿರಾಟದ ತೊಂದರೆ, ಅಥವಾ ನುಂಗಲು ಆಗದಿರುವುದು"
+        },
+        {
+          "id": "drooling",
+          "en": "Drooling",
+          "hi": "मुँह से लार टपकना",
+          "kn": "ಜೊಲ್ಲು ಸುರಿಯುವುದು"
+        },
+        {
+          "id": "stridor",
+          "en": "A high-pitched sound when breathing",
+          "hi": "साँस लेते समय सीटी जैसी आवाज़",
+          "kn": "ಉಸಿರಾಡುವಾಗ ಸೀಟಿಯಂತಹ ಶಬ್ದ"
+        },
+        {
+          "id": "fast_worse",
+          "en": "Severe symptoms getting worse quickly",
+          "hi": "गंभीर लक्षण जो तेज़ी से बढ़ रहे हैं",
+          "kn": "ವೇಗವಾಗಿ ಹೆಚ್ಚುತ್ತಿರುವ ತೀವ್ರ ಲಕ್ಷಣಗಳು"
+        }
+      ],
+      "urgent": [
+        {
+          "id": "very_hot",
+          "en": "Very high temperature, or feeling hot, cold or shivery",
+          "hi": "बहुत तेज़ बुखार, या गर्मी, ठंड या कँपकँपी",
+          "kn": "ಅತಿ ಹೆಚ್ಚು ಜ್ವರ, ಅಥವಾ ಬಿಸಿ, ಚಳಿ ಅಥವಾ ನಡುಕ"
+        },
+        {
+          "id": "dehydrated",
+          "en": "Peeing less, or dark, strong-smelling pee",
+          "hi": "पेशाब कम आना, या गहरा और तेज़ गंध वाला पेशाब",
+          "kn": "ಮೂತ್ರ ಕಡಿಮೆ, ಅಥವಾ ಗಾಢ, ತೀಕ್ಷ್ಣ ವಾಸನೆಯ ಮೂತ್ರ"
+        },
+        {
+          "id": "weak_immunity",
+          "en": "I have weak immunity (for example chemotherapy)",
+          "hi": "मेरी इम्युनिटी कमज़ोर है (जैसे कीमोथेरेपी)",
+          "kn": "ನನ್ನ ರೋಗನಿರೋಧಕ ಶಕ್ತಿ ದುರ್ಬಲ (ಉದಾ: ಕೀಮೋಥೆರಪಿ)"
+        }
+      ],
+      "see_doctor": [
+        {
+          "en": "Not better after a week, or you get sore throats often.",
+          "hi": "एक हफ़्ते में ठीक न हो, या बार-बार गला खराब हो।",
+          "kn": "ಒಂದು ವಾರದಲ್ಲಿ ಗುಣವಾಗದಿದ್ದರೆ, ಅಥವಾ ಆಗಾಗ ಗಂಟಲು ನೋವು."
+        },
+        {
+          "en": "A lump in the mouth or neck, or a mouth ulcer, lasting more than 3 weeks.",
+          "hi": "मुँह या गर्दन में गाँठ, या मुँह का छाला, 3 हफ़्ते से ज़्यादा।",
+          "kn": "ಬಾಯಿ ಅಥವಾ ಕುತ್ತಿಗೆಯಲ್ಲಿ ಗಡ್ಡೆ, ಅಥವಾ ಬಾಯಿ ಹುಣ್ಣು, 3 ವಾರಕ್ಕಿಂತ ಹೆಚ್ಚು."
+        }
+      ],
+      "self_care": [
+        {
+          "en": "Gargle with warm salt water (not for children).",
+          "hi": "नमक वाले गुनगुने पानी से गरारे करें (बच्चों के लिए नहीं)।",
+          "kn": "ಬೆಚ್ಚಗಿನ ಉಪ್ಪುನೀರಿನ ಗಾರ್ಗಲ್ (ಮಕ್ಕಳಿಗೆ ಬೇಡ)."
+        },
+        {
+          "en": "Drink plenty of water, eat cool or soft food, and rest.",
+          "hi": "खूब पानी पिएँ, ठंडा या नरम खाना खाएँ और आराम करें।",
+          "kn": "ಸಾಕಷ್ಟು ನೀರು, ತಣ್ಣನೆಯ ಅಥವಾ ಮೃದು ಆಹಾರ, ವಿಶ್ರಾಂತಿ."
+        },
+        {
+          "en": "Avoid smoking and smoky places.",
+          "hi": "धूम्रपान और धुएँ वाली जगहों से बचें।",
+          "kn": "ಧೂಮಪಾನ ಮತ್ತು ಹೊಗೆಯ ಸ್ಥಳ ತಪ್ಪಿಸಿ."
+        },
+        {
+          "en": "Sucking ice cubes or hard sweets may help (not for young children: choking risk).",
+          "hi": "बर्फ़ या सख़्त टॉफ़ी चूसना मदद कर सकता है (छोटे बच्चों को नहीं: गले में अटक सकती है)।",
+          "kn": "ಐಸ್ ಅಥವಾ ಗಟ್ಟಿ ಮಿಠಾಯಿ ಚೀಪುವುದು ಸಹಾಯ ಮಾಡಬಹುದು (ಚಿಕ್ಕ ಮಕ್ಕಳಿಗೆ ಬೇಡ: ಉಸಿರುಗಟ್ಟುವ ಅಪಾಯ)."
+        }
+      ],
+      "medicines": [
+        {
+          "en": "A pharmacist can advise on paracetamol or ibuprofen, and on throat lozenges or sprays.",
+          "hi": "पैरासिटामोल/आइबुप्रोफेन और गले की गोली या स्प्रे पर फार्मासिस्ट सलाह दे सकते हैं।",
+          "kn": "ಪ್ಯಾರಾಸಿಟಮಾಲ್/ಐಬುಪ್ರೊಫೆನ್ ಮತ್ತು ಗಂಟಲಿನ ಮಾತ್ರೆ/ಸ್ಪ್ರೇ ಬಗ್ಗೆ ಫಾರ್ಮಸಿಸ್ಟ್ ಸಲಹೆ ನೀಡಬಹುದು."
+        },
+        {
+          "en": "Antibiotics are not normally needed; a doctor gives them only if a bacterial infection is possible.",
+          "hi": "आमतौर पर एंटीबायोटिक की ज़रूरत नहीं; बैक्टीरिया का संक्रमण संभव हो तभी डॉक्टर देते हैं।",
+          "kn": "ಸಾಮಾನ್ಯವಾಗಿ ಆಂಟಿಬಯೋಟಿಕ್ ಬೇಡ; ಬ್ಯಾಕ್ಟೀರಿಯಾ ಸೋಂಕು ಸಾಧ್ಯವಿದ್ದರೆ ಮಾತ್ರ ವೈದ್ಯರು ಕೊಡುತ್ತಾರೆ."
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHS: Sore throat",
+          "url": "https://www.nhs.uk/conditions/sore-throat/"
+        }
+      ]
+    },
+    {
+      "key": "stomach_pain",
+      "icon": "circle-dot",
+      "name": {
+        "en": "Stomach pain",
+        "hi": "पेट दर्द",
+        "kn": "ಹೊಟ್ಟೆ ನೋವು"
+      },
+      "emergency": [
+        {
+          "id": "sudden_severe",
+          "en": "Pain that started suddenly and is severe",
+          "hi": "अचानक शुरू हुआ तेज़ दर्द",
+          "kn": "ಇದ್ದಕ್ಕಿದ್ದಂತೆ ಶುರುವಾದ ತೀವ್ರ ನೋವು"
+        },
+        {
+          "id": "vomit_blood",
+          "en": "Vomiting blood, or vomit that is green or looks like coffee grounds",
+          "hi": "खून की उल्टी, या हरी या कॉफ़ी जैसी उल्टी",
+          "kn": "ರಕ್ತದ ವಾಂತಿ, ಅಥವಾ ಹಸಿರು ಅಥವಾ ಕಾಫಿ ಪುಡಿಯಂತಹ ವಾಂತಿ"
+        },
+        {
+          "id": "black_stool",
+          "en": "A lot of blood from the bottom, or black, sticky stool",
+          "hi": "मल द्वार से बहुत खून, या काला चिपचिपा मल",
+          "kn": "ಗುದದಿಂದ ಹೆಚ್ಚು ರಕ್ತ, ಅಥವಾ ಕಪ್ಪು ಅಂಟು ಮಲ"
+        },
+        {
+          "id": "no_pee_poo",
+          "en": "Unable to pee at all, or unable to pass stool or wind at all",
+          "hi": "बिल्कुल पेशाब न आना, या मल या गैस बिल्कुल न निकलना",
+          "kn": "ಮೂತ್ರ ಆಗದಿರುವುದು, ಅಥವಾ ಮಲ/ಗಾಳಿ ಹೋಗದಿರುವುದು"
+        },
+        {
+          "id": "rash_glass",
+          "en": "A spotty or bruise-like rash that does not fade when pressed",
+          "hi": "दबाने पर न मिटने वाले दाने या नील जैसे निशान",
+          "kn": "ಒತ್ತಿದರೂ ಮಾಸದ ಚುಕ್ಕೆ ಅಥವಾ ಗಾಯದಂತಹ ದದ್ದು"
+        },
+        {
+          "id": "breathing",
+          "en": "Difficulty breathing",
+          "hi": "साँस लेने में दिक्कत",
+          "kn": "ಉಸಿರಾಟದ ತೊಂದರೆ"
+        }
+      ],
+      "urgent": [
+        {
+          "id": "much_worse",
+          "en": "The pain suddenly got much worse",
+          "hi": "दर्द अचानक बहुत बढ़ गया",
+          "kn": "ನೋವು ಇದ್ದಕ್ಕಿದ್ದಂತೆ ತುಂಬಾ ಹೆಚ್ಚಾಯಿತು"
+        },
+        {
+          "id": "pregnant",
+          "en": "I am pregnant",
+          "hi": "मैं गर्भवती हूँ",
+          "kn": "ನಾನು ಗರ್ಭಿಣಿ"
+        },
+        {
+          "id": "blood_stool",
+          "en": "Blood in the stool",
+          "hi": "मल में खून",
+          "kn": "ಮಲದಲ್ಲಿ ರಕ್ತ"
+        },
+        {
+          "id": "vaginal",
+          "en": "Unusual vaginal bleeding or discharge",
+          "hi": "असामान्य योनि से खून या स्राव",
+          "kn": "ಅಸಾಮಾನ್ಯ ಯೋನಿ ರಕ್ತಸ್ರಾವ ಅಥವಾ ಸ್ರಾವ"
+        },
+        {
+          "id": "dv_days",
+          "en": "Diarrhoea or vomiting that has not gone after a few days",
+          "hi": "दस्त या उल्टी जो कुछ दिनों में ठीक नहीं हुई",
+          "kn": "ಕೆಲವು ದಿನಗಳಲ್ಲಿ ಗುಣವಾಗದ ಭೇದಿ ಅಥವಾ ವಾಂತಿ"
+        }
+      ],
+      "see_doctor": [
+        {
+          "en": "Pain, bloating or indigestion that does not go away or keeps coming back.",
+          "hi": "दर्द, पेट फूलना या अपच जो ठीक न हो या बार-बार हो।",
+          "kn": "ಗುಣವಾಗದ ಅಥವಾ ಮತ್ತೆ ಮತ್ತೆ ಬರುವ ನೋವು, ಉಬ್ಬುವಿಕೆ ಅಥವಾ ಅಜೀರ್ಣ."
+        },
+        {
+          "en": "A lump in the tummy.",
+          "hi": "पेट में गाँठ।",
+          "kn": "ಹೊಟ್ಟೆಯಲ್ಲಿ ಗಡ್ಡೆ."
+        }
+      ],
+      "self_care": [
+        {
+          "en": "The NHS page gives no home treatment for stomach pain: a pharmacist can help find the likely cause and what may help.",
+          "hi": "NHS पेज पेट दर्द का घरेलू इलाज नहीं बताता: फार्मासिस्ट संभावित कारण और उपाय बता सकते हैं।",
+          "kn": "NHS ಪುಟ ಹೊಟ್ಟೆ ನೋವಿಗೆ ಮನೆಮದ್ದು ಹೇಳುವುದಿಲ್ಲ: ಫಾರ್ಮಸಿಸ್ಟ್ ಕಾರಣ ಮತ್ತು ಪರಿಹಾರ ಹೇಳಬಹುದು."
+        },
+        {
+          "en": "If you also have loose motions or vomiting, use the 'Loose motions / vomiting' steps.",
+          "hi": "साथ में दस्त या उल्टी हो तो 'दस्त / उल्टी' के कदम देखें।",
+          "kn": "ಭೇದಿ ಅಥವಾ ವಾಂತಿಯೂ ಇದ್ದರೆ 'ಭೇದಿ / ವಾಂತಿ' ಹಂತಗಳನ್ನು ನೋಡಿ."
+        }
+      ],
+      "medicines": [
+        {
+          "en": "A pharmacist can advise on medicines for indigestion or constipation.",
+          "hi": "अपच या कब्ज़ की दवा पर फार्मासिस्ट सलाह दे सकते हैं।",
+          "kn": "ಅಜೀರ್ಣ ಅಥವಾ ಮಲಬದ್ಧತೆಗೆ ಔಷಧಿ ಬಗ್ಗೆ ಫಾರ್ಮಸಿಸ್ಟ್ ಸಲಹೆ ನೀಡಬಹುದು."
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHS: Stomach ache",
+          "url": "https://www.nhs.uk/conditions/stomach-ache/"
+        }
+      ]
+    },
+    {
+      "key": "diarrhoea_vomiting",
+      "icon": "droplets",
+      "name": {
+        "en": "Loose motions / vomiting",
+        "hi": "दस्त / उल्टी",
+        "kn": "ಭೇದಿ / ವಾಂತಿ"
+      },
+      "days_limit": 2,
+      "days_text": {
+        "en": "Vomiting for more than 2 days, or diarrhoea for more than 7 days: see a doctor.",
+        "hi": "2 दिन से ज़्यादा उल्टी, या 7 दिन से ज़्यादा दस्त: डॉक्टर को दिखाएँ।",
+        "kn": "2 ದಿನಕ್ಕಿಂತ ಹೆಚ್ಚು ವಾಂತಿ, ಅಥವಾ 7 ದಿನಕ್ಕಿಂತ ಹೆಚ್ಚು ಭೇದಿ: ವೈದ್ಯರನ್ನು ನೋಡಿ."
+      },
+      "emergency": [
+        {
+          "id": "vomit_blood",
+          "en": "Vomiting blood, vomit like coffee grounds, or green vomit",
+          "hi": "खून की उल्टी, कॉफ़ी जैसी या हरी उल्टी",
+          "kn": "ರಕ್ತದ, ಕಾಫಿ ಪುಡಿಯಂತಹ ಅಥವಾ ಹಸಿರು ವಾಂತಿ"
+        },
+        {
+          "id": "poisoning",
+          "en": "Possible poisoning",
+          "hi": "ज़हर का शक",
+          "kn": "ವಿಷ ಸೇವನೆಯ ಸಂಶಯ"
+        },
+        {
+          "id": "neck_light",
+          "en": "Stiff neck, with pain when looking at bright light",
+          "hi": "गर्दन अकड़ना, तेज़ रोशनी देखने पर दर्द",
+          "kn": "ಕುತ್ತಿಗೆ ಬಿಗಿತ, ಪ್ರಖರ ಬೆಳಕು ನೋಡಿದಾಗ ನೋವು"
+        },
+        {
+          "id": "sudden_head_belly",
+          "en": "A sudden severe headache or sudden severe tummy pain",
+          "hi": "अचानक बहुत तेज़ सिर दर्द या पेट दर्द",
+          "kn": "ಇದ್ದಕ್ಕಿದ್ದಂತೆ ತೀವ್ರ ತಲೆನೋವು ಅಥವಾ ಹೊಟ್ಟೆ ನೋವು"
+        },
+        {
+          "id": "blue_skin",
+          "en": "Blue, grey, pale or blotchy skin, lips or tongue",
+          "hi": "त्वचा, होंठ या जीभ नीली, स्लेटी, पीली या धब्बेदार",
+          "kn": "ಚರ್ಮ, ತುಟಿ ಅಥವಾ ನಾಲಿಗೆ ನೀಲಿ, ಬೂದು, ಬಿಳುಚು ಅಥವಾ ಕಲೆ"
+        },
+        {
+          "id": "breathing",
+          "en": "Severe difficulty breathing, or fast short breaths",
+          "hi": "साँस में बहुत दिक्कत, या तेज़-छोटी साँसें",
+          "kn": "ತೀವ್ರ ಉಸಿರಾಟದ ತೊಂದರೆ, ಅಥವಾ ವೇಗದ ಸಣ್ಣ ಉಸಿರು"
+        },
+        {
+          "id": "confused",
+          "en": "Confused or not responding as usual",
+          "hi": "उलझन, या सामान्य जवाब न देना",
+          "kn": "ಗೊಂದಲ, ಅಥವಾ ಎಂದಿನಂತೆ ಪ್ರತಿಕ್ರಿಯಿಸದಿರುವುದು"
+        }
+      ],
+      "urgent": [
+        {
+          "id": "no_fluids",
+          "en": "Vomiting again and again and cannot keep any fluid down",
+          "hi": "बार-बार उल्टी और कोई भी पानी नहीं रुकता",
+          "kn": "ಮತ್ತೆ ಮತ್ತೆ ವಾಂತಿ, ಯಾವ ದ್ರವವೂ ಉಳಿಯುತ್ತಿಲ್ಲ"
+        },
+        {
+          "id": "bloody",
+          "en": "Bloody diarrhoea, or bleeding from the bottom",
+          "hi": "खूनी दस्त, या मल द्वार से खून",
+          "kn": "ರಕ್ತದ ಭೇದಿ, ಅಥವಾ ಗುದದಿಂದ ರಕ್ತ"
+        },
+        {
+          "id": "still_dry",
+          "en": "Still dehydrated (little dark pee, dizzy) after oral rehydration solution",
+          "hi": "ORS के बाद भी पानी की कमी (कम गहरा पेशाब, चक्कर)",
+          "kn": "ORS ನಂತರವೂ ನಿರ್ಜಲೀಕರಣ (ಕಡಿಮೆ ಗಾಢ ಮೂತ್ರ, ತಲೆಸುತ್ತು)"
+        },
+        {
+          "id": "baby",
+          "en": "It is a baby under 12 months, or a child under 5 with fewer wet nappies",
+          "hi": "12 महीने से छोटा शिशु, या 5 साल से छोटा बच्चा जिसकी नैपी कम गीली हो",
+          "kn": "12 ತಿಂಗಳೊಳಗಿನ ಶಿಶು, ಅಥವಾ ಕಡಿಮೆ ಒದ್ದೆ ಡೈಪರ್ ಇರುವ 5 ವರ್ಷದೊಳಗಿನ ಮಗು"
+        }
+      ],
+      "self_care": [
+        {
+          "en": "Stay at home, rest, and drink lots of fluids in small sips.",
+          "hi": "घर पर आराम करें और थोड़ा-थोड़ा करके खूब पानी पिएँ।",
+          "kn": "ಮನೆಯಲ್ಲಿ ವಿಶ್ರಾಂತಿ, ಸ್ವಲ್ಪ ಸ್ವಲ್ಪವಾಗಿ ಸಾಕಷ್ಟು ನೀರು ಕುಡಿಯಿರಿ."
+        },
+        {
+          "en": "Eat when you can; avoid fatty or spicy food, fruit juice and fizzy drinks.",
+          "hi": "जब मन हो खाएँ; तला-मसालेदार खाना, फलों का जूस और कोल्ड ड्रिंक न लें।",
+          "kn": "ಸಾಧ್ಯವಾದಾಗ ತಿನ್ನಿ; ಎಣ್ಣೆ-ಖಾರದ ಆಹಾರ, ಹಣ್ಣಿನ ರಸ ಮತ್ತು ಸೋಡಾ ತಪ್ಪಿಸಿ."
+        },
+        {
+          "en": "Babies should keep feeding (smaller, more frequent feeds). Do not make formula weaker.",
+          "hi": "शिशु दूध पीते रहें (थोड़ा-थोड़ा, बार-बार)। फ़ॉर्मूला दूध पतला न करें।",
+          "kn": "ಶಿಶುಗಳಿಗೆ ಹಾಲು ಮುಂದುವರಿಸಿ (ಕಡಿಮೆ, ಆಗಾಗ). ಫಾರ್ಮುಲಾ ತೆಳು ಮಾಡಬೇಡಿ."
+        },
+        {
+          "en": "Wash your hands; do not share towels or cutlery. Stay off work or school until 2 days after the last episode.",
+          "hi": "हाथ धोएँ; तौलिया या बर्तन साझा न करें। आखिरी दस्त/उल्टी के 2 दिन बाद तक काम या स्कूल न जाएँ।",
+          "kn": "ಕೈ ತೊಳೆಯಿರಿ; ಟವೆಲ್/ಪಾತ್ರೆ ಹಂಚಬೇಡಿ. ಕೊನೆಯ ಬಾರಿಯ 2 ದಿನ ನಂತರದವರೆಗೆ ಕೆಲಸ/ಶಾಲೆಗೆ ಹೋಗಬೇಡಿ."
+        }
+      ],
+      "medicines": [
+        {
+          "en": "A pharmacist may suggest oral rehydration solution (ORS) mixed with water.",
+          "hi": "फार्मासिस्ट पानी में घोलकर ORS लेने की सलाह दे सकते हैं।",
+          "kn": "ಫಾರ್ಮಸಿಸ್ಟ್ ನೀರಿನಲ್ಲಿ ಕಲಸಿದ ORS ಸೂಚಿಸಬಹುದು."
+        },
+        {
+          "en": "Paracetamol can be taken for discomfort (check the leaflet before giving it to a child).",
+          "hi": "असहजता के लिए पैरासिटामोल ली जा सकती है (बच्चे को देने से पहले पर्चा देखें)।",
+          "kn": "ಅಸೌಖ್ಯಕ್ಕೆ ಪ್ಯಾರಾಸಿಟಮಾಲ್ ತೆಗೆದುಕೊಳ್ಳಬಹುದು (ಮಗುವಿಗೆ ಕೊಡುವ ಮೊದಲು ಚೀಟಿ ನೋಡಿ)."
+        },
+        {
+          "en": "Do not give medicine to stop diarrhoea to children under 12, and no aspirin to anyone under 16.",
+          "hi": "12 साल से छोटे बच्चों को दस्त रोकने की दवा न दें, और 16 से कम उम्र वालों को एस्पिरिन नहीं।",
+          "kn": "12 ವರ್ಷದೊಳಗಿನ ಮಕ್ಕಳಿಗೆ ಭೇದಿ ನಿಲ್ಲಿಸುವ ಔಷಧಿ ಬೇಡ, 16 ವರ್ಷದೊಳಗಿನವರಿಗೆ ಆಸ್ಪಿರಿನ್ ಬೇಡ."
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHS: Diarrhoea and vomiting",
+          "url": "https://www.nhs.uk/conditions/diarrhoea-and-vomiting/"
+        }
+      ]
+    },
+    {
+      "key": "cut_wound",
+      "icon": "bandage",
+      "name": {
+        "en": "Cut / wound",
+        "hi": "कटना / घाव",
+        "kn": "ಗಾಯ / ಕೊಯ್ತ"
+      },
+      "asks_body_part": true,
+      "photo": "injury",
+      "emergency": [
+        {
+          "id": "bleeding",
+          "en": "Bleeding that will not stop, or blood spurting out",
+          "hi": "खून जो रुक नहीं रहा, या तेज़ धार से निकल रहा",
+          "kn": "ನಿಲ್ಲದ ರಕ್ತಸ್ರಾವ, ಅಥವಾ ಚಿಮ್ಮುವ ರಕ್ತ"
+        },
+        {
+          "id": "numb",
+          "en": "Loss of feeling near the wound, or cannot move that part",
+          "hi": "घाव के पास सुन्नपन, या वह हिस्सा हिला न पाना",
+          "kn": "ಗಾಯದ ಹತ್ತಿರ ಸಂವೇದನೆ ಇಲ್ಲ, ಅಥವಾ ಆ ಭಾಗ ಚಲಿಸಲು ಆಗುತ್ತಿಲ್ಲ"
+        },
+        {
+          "id": "big_deep",
+          "en": "A bad cut on the face or palm, or a very large or deep wound",
+          "hi": "चेहरे या हथेली पर गहरा कट, या बहुत बड़ा/गहरा घाव",
+          "kn": "ಮುಖ ಅಥವಾ ಅಂಗೈಯಲ್ಲಿ ಆಳವಾದ ಕೊಯ್ತ, ಅಥವಾ ತುಂಬಾ ದೊಡ್ಡ/ಆಳ ಗಾಯ"
+        },
+        {
+          "id": "object",
+          "en": "Something stuck in the cut, such as glass",
+          "hi": "घाव में कुछ फँसा है, जैसे काँच",
+          "kn": "ಗಾಯದಲ್ಲಿ ಏನಾದರೂ ಸಿಕ್ಕಿದೆ, ಉದಾ: ಗಾಜು"
+        }
+      ],
+      "urgent": [
+        {
+          "id": "dirty",
+          "en": "Soil, pus or dirt in the wound, still dirty after cleaning",
+          "hi": "घाव में मिट्टी, मवाद या गंदगी, साफ़ करने के बाद भी",
+          "kn": "ತೊಳೆದ ನಂತರವೂ ಗಾಯದಲ್ಲಿ ಮಣ್ಣು, ಕೀವು ಅಥವಾ ಕೊಳೆ"
+        },
+        {
+          "id": "bite",
+          "en": "Bitten by a person, or by a stray or wild animal (for example a dog)",
+          "hi": "किसी इंसान, या आवारा/जंगली जानवर (जैसे कुत्ते) ने काटा",
+          "kn": "ಮನುಷ್ಯ, ಅಥವಾ ಬೀದಿ/ಕಾಡು ಪ್ರಾಣಿ (ಉದಾ: ನಾಯಿ) ಕಚ್ಚಿದೆ"
+        },
+        {
+          "id": "infected",
+          "en": "Swollen, red, more painful, or pus",
+          "hi": "सूजन, लाली, दर्द बढ़ना, या मवाद",
+          "kn": "ಊತ, ಕೆಂಪು, ಹೆಚ್ಚು ನೋವು, ಅಥವಾ ಕೀವು"
+        },
+        {
+          "id": "over_5cm",
+          "en": "The cut is longer than about 5 cm",
+          "hi": "कट लगभग 5 सेमी से लंबा है",
+          "kn": "ಕೊಯ್ತ ಸುಮಾರು 5 ಸೆಂ.ಮೀ.ಗಿಂತ ಉದ್ದ"
+        },
+        {
+          "id": "unwell",
+          "en": "Feeling generally unwell or a high temperature",
+          "hi": "आम तौर पर बीमार लगना या तेज़ बुखार",
+          "kn": "ಸಾಮಾನ್ಯವಾಗಿ ಅಸ್ವಸ್ಥ ಅಥವಾ ಹೆಚ್ಚಿನ ಜ್ವರ"
+        }
+      ],
+      "self_care": [
+        {
+          "en": "Stop the bleeding: wash your hands, press on the cut with a clean cloth or bandage, and raise the injured part.",
+          "hi": "खून रोकें: हाथ धोएँ, साफ़ कपड़े या पट्टी से घाव पर दबाएँ, और उस हिस्से को ऊपर उठाएँ।",
+          "kn": "ರಕ್ತ ನಿಲ್ಲಿಸಿ: ಕೈ ತೊಳೆಯಿರಿ, ಸ್ವಚ್ಛ ಬಟ್ಟೆ/ಬ್ಯಾಂಡೇಜ್‌ನಿಂದ ಒತ್ತಿ, ಆ ಭಾಗವನ್ನು ಮೇಲೆತ್ತಿ."
+        },
+        {
+          "en": "If blood comes through, add more cloth on top and keep pressing.",
+          "hi": "खून बाहर आए तो ऊपर और कपड़ा रखकर दबाते रहें।",
+          "kn": "ರಕ್ತ ಹೊರಬಂದರೆ ಮೇಲೆ ಇನ್ನಷ್ಟು ಬಟ್ಟೆ ಇಟ್ಟು ಒತ್ತುತ್ತಿರಿ."
+        },
+        {
+          "en": "When it stops, rinse with clean tap or bottled water and pat dry.",
+          "hi": "खून रुकने पर साफ़ नल या बोतल के पानी से धोकर थपथपाकर सुखाएँ।",
+          "kn": "ನಿಂತ ನಂತರ ಸ್ವಚ್ಛ ನಲ್ಲಿ/ಬಾಟಲ್ ನೀರಿನಿಂದ ತೊಳೆದು ಒರೆಸಿ."
+        },
+        {
+          "en": "Cover with a clean dressing or plaster; keep it clean and dry, and remove it after a few days when the cut has closed.",
+          "hi": "साफ़ पट्टी या प्लास्टर लगाएँ; साफ़ और सूखा रखें, घाव भरने पर कुछ दिन बाद हटाएँ।",
+          "kn": "ಸ್ವಚ್ಛ ಡ್ರೆಸ್ಸಿಂಗ್/ಪ್ಲಾಸ್ಟರ್ ಹಾಕಿ; ಒಣಗಿ ಸ್ವಚ್ಛವಾಗಿಡಿ, ಗಾಯ ಮುಚ್ಚಿದ ನಂತರ ತೆಗೆಯಿರಿ."
+        }
+      ],
+      "medicines": [
+        {
+          "en": "Paracetamol or ibuprofen can be taken if it hurts; no aspirin for anyone under 16.",
+          "hi": "दर्द हो तो पैरासिटामोल या आइबुप्रोफेन ली जा सकती है; 16 से कम उम्र वालों को एस्पिरिन नहीं।",
+          "kn": "ನೋವಿದ್ದರೆ ಪ್ಯಾರಾಸಿಟಮಾಲ್ ಅಥವಾ ಐಬುಪ್ರೊಫೆನ್; 16 ವರ್ಷದೊಳಗಿನವರಿಗೆ ಆಸ್ಪಿರಿನ್ ಬೇಡ."
+        },
+        {
+          "en": "A doctor may give a tetanus injection or antibiotics if infection is possible.",
+          "hi": "संक्रमण की आशंका हो तो डॉक्टर टिटनेस का इंजेक्शन या एंटीबायोटिक दे सकते हैं।",
+          "kn": "ಸೋಂಕಿನ ಸಾಧ್ಯತೆ ಇದ್ದರೆ ವೈದ್ಯರು ಟೆಟನಸ್ ಚುಚ್ಚುಮದ್ದು ಅಥವಾ ಆಂಟಿಬಯೋಟಿಕ್ ಕೊಡಬಹುದು."
+        }
+      ],
+      "do_not": [
+        {
+          "en": "Do not pull out anything stuck in the cut, and do not press directly on it.",
+          "hi": "घाव में फँसी चीज़ न निकालें, और उस पर सीधे न दबाएँ।",
+          "kn": "ಗಾಯದಲ್ಲಿ ಸಿಕ್ಕಿದ ವಸ್ತು ತೆಗೆಯಬೇಡಿ, ಅದರ ಮೇಲೆ ನೇರವಾಗಿ ಒತ್ತಬೇಡಿ."
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHS: Cuts and grazes",
+          "url": "https://www.nhs.uk/conditions/cuts-and-grazes/"
+        }
+      ]
+    },
+    {
+      "key": "burn",
+      "icon": "flame",
+      "name": {
+        "en": "Burn / scald",
+        "hi": "जलना",
+        "kn": "ಸುಟ್ಟ ಗಾಯ"
+      },
+      "asks_body_part": true,
+      "photo": "injury",
+      "emergency": [
+        {
+          "id": "large_deep",
+          "en": "A very large or deep burn",
+          "hi": "बहुत बड़ा या गहरा जला",
+          "kn": "ತುಂಬಾ ದೊಡ್ಡ ಅಥವಾ ಆಳವಾದ ಸುಟ್ಟ ಗಾಯ"
+        },
+        {
+          "id": "place",
+          "en": "A burn on the face, genitals or bottom",
+          "hi": "चेहरे, गुप्तांग या कूल्हों पर जला",
+          "kn": "ಮುಖ, ಜನನಾಂಗ ಅಥವಾ ಪೃಷ್ಠದ ಮೇಲೆ ಸುಟ್ಟ ಗಾಯ"
+        },
+        {
+          "id": "chemical",
+          "en": "Caused by acid, a chemical or electricity",
+          "hi": "तेज़ाब, केमिकल या बिजली से जला",
+          "kn": "ಆಮ್ಲ, ರಾಸಾಯನಿಕ ಅಥವಾ ವಿದ್ಯುತ್‌ನಿಂದ"
+        }
+      ],
+      "urgent": [
+        {
+          "id": "unsure",
+          "en": "I am not sure what to do",
+          "hi": "मुझे समझ नहीं आ रहा क्या करूँ",
+          "kn": "ಏನು ಮಾಡಬೇಕೆಂದು ಗೊತ್ತಿಲ್ಲ"
+        },
+        {
+          "id": "child",
+          "en": "It is a child under 5",
+          "hi": "5 साल से छोटा बच्चा है",
+          "kn": "5 ವರ್ಷದೊಳಗಿನ ಮಗು"
+        }
+      ],
+      "self_care": [
+        {
+          "en": "Cool the burn under cool running water for 20 minutes, as soon as possible (within 3 hours). No running water: use cool bottled water or a wet towel.",
+          "hi": "जले हिस्से को 20 मिनट ठंडे बहते पानी में रखें, जितनी जल्दी हो सके (3 घंटे के अंदर)। नल न हो तो ठंडी बोतल का पानी या गीला तौलिया।",
+          "kn": "ಸುಟ್ಟ ಭಾಗವನ್ನು 20 ನಿಮಿಷ ತಣ್ಣನೆಯ ಹರಿಯುವ ನೀರಿನಲ್ಲಿ ಇಡಿ, ಬೇಗ (3 ಗಂಟೆಯೊಳಗೆ). ನಲ್ಲಿ ಇಲ್ಲದಿದ್ದರೆ ತಣ್ಣನೆಯ ಬಾಟಲ್ ನೀರು ಅಥವಾ ಒದ್ದೆ ಟವೆಲ್."
+        },
+        {
+          "en": "Remove clothing or jewellery near the burn, but not anything stuck to it.",
+          "hi": "जले के पास के कपड़े या गहने उतारें, पर चिपकी हुई चीज़ नहीं।",
+          "kn": "ಸುಟ್ಟ ಭಾಗದ ಬಳಿ ಬಟ್ಟೆ/ಆಭರಣ ತೆಗೆಯಿರಿ, ಅಂಟಿದ್ದನ್ನು ಬೇಡ."
+        },
+        {
+          "en": "After cooling, lay cling film loosely over it (do not wrap it tightly).",
+          "hi": "ठंडा करने के बाद ऊपर से क्लिंग फ़िल्म ढीली रखें (कसकर न लपेटें)।",
+          "kn": "ತಣ್ಣಗಾದ ನಂತರ ಕ್ಲಿಂಗ್ ಫಿಲ್ಮ್ ಸಡಿಲವಾಗಿ ಹಾಕಿ (ಬಿಗಿಯಾಗಿ ಸುತ್ತಬೇಡಿ)."
+        },
+        {
+          "en": "A small burn usually heals in about 2 weeks.",
+          "hi": "छोटा जला आमतौर पर करीब 2 हफ़्ते में भरता है।",
+          "kn": "ಸಣ್ಣ ಸುಟ್ಟ ಗಾಯ ಸಾಮಾನ್ಯವಾಗಿ ಸುಮಾರು 2 ವಾರದಲ್ಲಿ ಗುಣವಾಗುತ್ತದೆ."
+        }
+      ],
+      "medicines": [
+        {
+          "en": "Paracetamol or ibuprofen can help with pain. If the healing skin gets itchy and dry, ask a pharmacist about a moisturising ointment.",
+          "hi": "दर्द के लिए पैरासिटामोल या आइबुप्रोफेन मदद कर सकती है। भरती त्वचा में खुजली या सूखापन हो तो मॉइस्चराइज़िंग मरहम के बारे में फार्मासिस्ट से पूछें।",
+          "kn": "ನೋವಿಗೆ ಪ್ಯಾರಾಸಿಟಮಾಲ್ ಅಥವಾ ಐಬುಪ್ರೊಫೆನ್. ಗುಣವಾಗುವ ಚರ್ಮ ತುರಿಕೆ/ಒಣಗಿದರೆ ತೇವಾಂಶ ಮುಲಾಮಿನ ಬಗ್ಗೆ ಫಾರ್ಮಸಿಸ್ಟ್ ಕೇಳಿ."
+        }
+      ],
+      "do_not": [
+        {
+          "en": "Do not put creams, oils, butter or anything similar on a burn.",
+          "hi": "जले पर क्रीम, तेल, मक्खन या ऐसी कोई चीज़ न लगाएँ।",
+          "kn": "ಸುಟ್ಟ ಗಾಯಕ್ಕೆ ಕ್ರೀಮ್, ಎಣ್ಣೆ, ಬೆಣ್ಣೆ ಅಥವಾ ಅಂಥದ್ದು ಹಚ್ಚಬೇಡಿ."
+        },
+        {
+          "en": "Do not use plasters or sticky dressings, and do not burst blisters.",
+          "hi": "प्लास्टर या चिपकने वाली पट्टी न लगाएँ, और छाले न फोड़ें।",
+          "kn": "ಪ್ಲಾಸ್ಟರ್/ಅಂಟು ಡ್ರೆಸ್ಸಿಂಗ್ ಬೇಡ, ಗುಳ್ಳೆ ಒಡೆಯಬೇಡಿ."
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHS: Burns and scalds",
+          "url": "https://www.nhs.uk/conditions/burns-and-scalds/"
+        }
+      ]
+    },
+    {
+      "key": "sprain",
+      "icon": "footprints",
+      "name": {
+        "en": "Sprain / twisted / fall injury",
+        "hi": "मोच / गिरने से चोट",
+        "kn": "ಉಳುಕು / ಬಿದ್ದ ಗಾಯ"
+      },
+      "asks_body_part": true,
+      "photo": "injury",
+      "emergency": [
+        {
+          "id": "crack",
+          "en": "Heard a crack when it happened",
+          "hi": "चोट लगते समय कड़क की आवाज़ आई",
+          "kn": "ಪೆಟ್ಟು ಬಿದ್ದಾಗ ಕಟ್ ಎಂಬ ಶಬ್ದ ಕೇಳಿತು"
+        },
+        {
+          "id": "shape",
+          "en": "The part has changed shape or points at an odd angle",
+          "hi": "हिस्से का आकार बदल गया या टेढ़ा मुड़ा है",
+          "kn": "ಭಾಗದ ಆಕಾರ ಬದಲಾಗಿದೆ ಅಥವಾ ವಿಚಿತ್ರ ಕೋನದಲ್ಲಿದೆ"
+        },
+        {
+          "id": "numb",
+          "en": "Numbness, tingling or pins and needles",
+          "hi": "सुन्नपन या झनझनाहट",
+          "kn": "ಮರಗಟ್ಟುವಿಕೆ ಅಥವಾ ಜುಮ್ಮೆನ್ನುವಿಕೆ"
+        },
+        {
+          "id": "blue_cold",
+          "en": "The skin is blue, grey or cold",
+          "hi": "त्वचा नीली, स्लेटी या ठंडी है",
+          "kn": "ಚರ್ಮ ನೀಲಿ, ಬೂದು ಅಥವಾ ತಣ್ಣಗಿದೆ"
+        }
+      ],
+      "urgent": [
+        {
+          "id": "very_painful",
+          "en": "Very painful, or the pain is getting worse",
+          "hi": "बहुत दर्द, या दर्द बढ़ रहा है",
+          "kn": "ತುಂಬಾ ನೋವು, ಅಥವಾ ನೋವು ಹೆಚ್ಚುತ್ತಿದೆ"
+        },
+        {
+          "id": "swelling",
+          "en": "Large or growing swelling or bruising",
+          "hi": "बड़ी या बढ़ती सूजन या नील",
+          "kn": "ದೊಡ್ಡ ಅಥವಾ ಹೆಚ್ಚುತ್ತಿರುವ ಊತ ಅಥವಾ ಕಲೆ"
+        },
+        {
+          "id": "no_weight",
+          "en": "Cannot put weight on it or walk more than a few steps",
+          "hi": "उस पर वज़न नहीं डाल पा रहे या कुछ कदम से ज़्यादा नहीं चल पा रहे",
+          "kn": "ಅದರ ಮೇಲೆ ಭಾರ ಹಾಕಲು ಅಥವಾ ಕೆಲವು ಹೆಜ್ಜೆಗಿಂತ ಹೆಚ್ಚು ನಡೆಯಲು ಆಗುತ್ತಿಲ್ಲ"
+        },
+        {
+          "id": "stiff",
+          "en": "Very stiff or hard to move",
+          "hi": "बहुत अकड़न या हिलाना मुश्किल",
+          "kn": "ತುಂಬಾ ಬಿಗಿತ ಅಥವಾ ಚಲಿಸಲು ಕಷ್ಟ"
+        },
+        {
+          "id": "fever",
+          "en": "A very high temperature, or feeling hot, cold or shivery",
+          "hi": "बहुत तेज़ बुखार, या गर्मी, ठंड या कँपकँपी",
+          "kn": "ಅತಿ ಹೆಚ್ಚು ಜ್ವರ, ಅಥವಾ ಬಿಸಿ, ಚಳಿ ಅಥವಾ ನಡುಕ"
+        }
+      ],
+      "see_doctor": [
+        {
+          "en": "It is not better, or is getting worse, after self-care. Most sprains improve within 2 weeks.",
+          "hi": "देखभाल के बाद भी ठीक नहीं या बढ़ रहा है। ज़्यादातर मोच 2 हफ़्ते में ठीक होती है।",
+          "kn": "ಆರೈಕೆಯ ನಂತರವೂ ಗುಣವಾಗಿಲ್ಲ ಅಥವಾ ಹೆಚ್ಚುತ್ತಿದೆ. ಹೆಚ್ಚಿನ ಉಳುಕು 2 ವಾರದಲ್ಲಿ ಸುಧಾರಿಸುತ್ತದೆ."
+        }
+      ],
+      "self_care": [
+        {
+          "en": "For the first 2-3 days: protect it, rest it, and keep it raised.",
+          "hi": "पहले 2-3 दिन: बचाकर रखें, आराम दें और ऊपर उठाकर रखें।",
+          "kn": "ಮೊದಲ 2-3 ದಿನ: ರಕ್ಷಿಸಿ, ವಿಶ್ರಾಂತಿ ನೀಡಿ, ಮೇಲೆತ್ತಿ ಇಡಿ."
+        },
+        {
+          "en": "Ice pack (or frozen peas) wrapped in a towel, up to 20 minutes every 2-3 hours.",
+          "hi": "तौलिये में लपेटा बर्फ़ (या जमी मटर), हर 2-3 घंटे में 20 मिनट तक।",
+          "kn": "ಟವೆಲ್‌ನಲ್ಲಿ ಸುತ್ತಿದ ಐಸ್ (ಅಥವಾ ಹೆಪ್ಪುಗಟ್ಟಿದ ಬಟಾಣಿ), ಪ್ರತಿ 2-3 ಗಂಟೆಗೆ 20 ನಿಮಿಷದವರೆಗೆ."
+        },
+        {
+          "en": "A bandage can support it; start moving it gently once the pain allows.",
+          "hi": "पट्टी सहारा दे सकती है; दर्द कम होते ही धीरे-धीरे हिलाना शुरू करें।",
+          "kn": "ಬ್ಯಾಂಡೇಜ್ ಆಧಾರ ನೀಡಬಹುದು; ನೋವು ಕಡಿಮೆಯಾದಂತೆ ನಿಧಾನವಾಗಿ ಚಲಿಸಿ."
+        }
+      ],
+      "medicines": [
+        {
+          "en": "A pharmacist can advise: paracetamol for pain, ibuprofen gel or spray for swelling, or ibuprofen tablets if needed.",
+          "hi": "फार्मासिस्ट सलाह दे सकते हैं: दर्द के लिए पैरासिटामोल, सूजन के लिए आइबुप्रोफेन जेल या स्प्रे, ज़रूरत हो तो आइबुप्रोफेन गोली।",
+          "kn": "ಫಾರ್ಮಸಿಸ್ಟ್ ಸಲಹೆ: ನೋವಿಗೆ ಪ್ಯಾರಾಸಿಟಮಾಲ್, ಊತಕ್ಕೆ ಐಬುಪ್ರೊಫೆನ್ ಜೆಲ್/ಸ್ಪ್ರೇ, ಬೇಕಾದರೆ ಐಬುಪ್ರೊಫೆನ್ ಮಾತ್ರೆ."
+        }
+      ],
+      "do_not": [
+        {
+          "en": "For the first couple of days avoid heat (hot baths, heat packs), alcohol and massage.",
+          "hi": "पहले दो दिन गर्मी (गर्म पानी से नहाना, सेंक), शराब और मालिश से बचें।",
+          "kn": "ಮೊದಲ ಎರಡು ದಿನ ಬಿಸಿ (ಬಿಸಿ ಸ್ನಾನ, ಶಾಖ), ಮದ್ಯ ಮತ್ತು ಮಸಾಜ್ ತಪ್ಪಿಸಿ."
+        },
+        {
+          "en": "Avoid hard exercise such as running for up to 8 weeks.",
+          "hi": "8 हफ़्ते तक दौड़ने जैसी भारी कसरत से बचें।",
+          "kn": "8 ವಾರಗಳವರೆಗೆ ಓಟದಂತಹ ಕಠಿಣ ವ್ಯಾಯಾಮ ತಪ್ಪಿಸಿ."
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHS: Sprains and strains",
+          "url": "https://www.nhs.uk/conditions/sprains-and-strains/"
+        }
+      ]
+    },
+    {
+      "key": "head_injury",
+      "icon": "hard-hat",
+      "name": {
+        "en": "Head injury",
+        "hi": "सिर पर चोट",
+        "kn": "ತಲೆಗೆ ಪೆಟ್ಟು"
+      },
+      "photo": "injury",
+      "emergency": [
+        {
+          "id": "knocked_out",
+          "en": "Was knocked out, or cannot stay awake",
+          "hi": "बेहोश हुए, या जागे नहीं रह पा रहे",
+          "kn": "ಪ್ರಜ್ಞೆ ತಪ್ಪಿತು, ಅಥವಾ ಎಚ್ಚರವಾಗಿರಲು ಆಗುತ್ತಿಲ್ಲ"
+        },
+        {
+          "id": "fit",
+          "en": "A fit (seizure)",
+          "hi": "दौरा पड़ा",
+          "kn": "ಸೆಳವು ಬಂತು"
+        },
+        {
+          "id": "fall_high",
+          "en": "Fell from more than 1 metre or 5 stairs, or a high-speed accident",
+          "hi": "1 मीटर या 5 सीढ़ियों से ज़्यादा ऊँचाई से गिरे, या तेज़ रफ़्तार दुर्घटना",
+          "kn": "1 ಮೀಟರ್ ಅಥವಾ 5 ಮೆಟ್ಟಿಲಿಗಿಂತ ಎತ್ತರದಿಂದ ಬಿದ್ದರು, ಅಥವಾ ವೇಗದ ಅಪಘಾತ"
+        },
+        {
+          "id": "vision_hearing",
+          "en": "Problems seeing or hearing",
+          "hi": "देखने या सुनने में दिक्कत",
+          "kn": "ನೋಡಲು ಅಥವಾ ಕೇಳಲು ತೊಂದರೆ"
+        },
+        {
+          "id": "fluid",
+          "en": "Clear fluid or blood from the ears or nose, or bruising behind the ears",
+          "hi": "कान या नाक से साफ़ पानी या खून, या कान के पीछे नील",
+          "kn": "ಕಿವಿ ಅಥವಾ ಮೂಗಿನಿಂದ ಸ್ಪಷ್ಟ ದ್ರವ ಅಥವಾ ರಕ್ತ, ಅಥವಾ ಕಿವಿಯ ಹಿಂದೆ ಕಲೆ"
+        },
+        {
+          "id": "weak_speech",
+          "en": "New numbness or weakness, or trouble walking, balancing, understanding or speaking",
+          "hi": "नया सुन्नपन या कमज़ोरी, या चलने, संतुलन, समझने या बोलने में दिक्कत",
+          "kn": "ಹೊಸ ಮರಗಟ್ಟುವಿಕೆ/ದೌರ್ಬಲ್ಯ, ಅಥವಾ ನಡೆಯಲು, ಸಮತೋಲನ, ತಿಳಿಯಲು ಅಥವಾ ಮಾತನಾಡಲು ತೊಂದರೆ"
+        },
+        {
+          "id": "dent",
+          "en": "A wound with something inside it, or a dent in the head",
+          "hi": "घाव में कुछ फँसा है, या सिर में गड्ढा",
+          "kn": "ಗಾಯದಲ್ಲಿ ಏನಾದರೂ ಸಿಕ್ಕಿದೆ, ಅಥವಾ ತಲೆಯಲ್ಲಿ ಗುಳಿ"
+        },
+        {
+          "id": "behaviour",
+          "en": "Change in behaviour: very irritable, distracted or not interested in things",
+          "hi": "व्यवहार में बदलाव: बहुत चिड़चिड़ापन, ध्यान न लगना या किसी चीज़ में रुचि न होना",
+          "kn": "ವರ್ತನೆಯಲ್ಲಿ ಬದಲಾವಣೆ: ತುಂಬಾ ಕಿರಿಕಿರಿ, ಗಮನವಿಲ್ಲ ಅಥವಾ ಆಸಕ್ತಿ ಇಲ್ಲ"
+        }
+      ],
+      "urgent": [
+        {
+          "id": "vomit_dizzy",
+          "en": "Vomiting or dizziness since the injury",
+          "hi": "चोट के बाद से उल्टी या चक्कर",
+          "kn": "ಪೆಟ್ಟಿನ ನಂತರ ವಾಂತಿ ಅಥವಾ ತಲೆಸುತ್ತು"
+        },
+        {
+          "id": "blood_thinner",
+          "en": "I take a blood-thinning medicine or have a bleeding problem",
+          "hi": "मैं खून पतला करने की दवा लेता/लेती हूँ या खून बहने की बीमारी है",
+          "kn": "ನಾನು ರಕ್ತ ತೆಳುಗೊಳಿಸುವ ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳುತ್ತೇನೆ ಅಥವಾ ರಕ್ತಸ್ರಾವ ಸಮಸ್ಯೆ ಇದೆ"
+        },
+        {
+          "id": "alcohol",
+          "en": "Had alcohol or drugs when it happened",
+          "hi": "चोट के समय शराब या नशा किया था",
+          "kn": "ಪೆಟ್ಟಿನ ಸಮಯದಲ್ಲಿ ಮದ್ಯ ಅಥವಾ ಮಾದಕ ವಸ್ತು ಸೇವಿಸಿದ್ದರು"
+        },
+        {
+          "id": "child",
+          "en": "It is a child under 5",
+          "hi": "5 साल से छोटा बच्चा है",
+          "kn": "5 ವರ್ಷದೊಳಗಿನ ಮಗು"
+        }
+      ],
+      "see_doctor": [
+        {
+          "en": "Symptoms still there after 2 weeks.",
+          "hi": "2 हफ़्ते बाद भी लक्षण हैं।",
+          "kn": "2 ವಾರದ ನಂತರವೂ ಲಕ್ಷಣಗಳಿವೆ."
+        }
+      ],
+      "self_care": [
+        {
+          "en": "Hold an ice pack (or frozen peas) wrapped in a towel to the area, for short periods, in the first few days.",
+          "hi": "पहले कुछ दिन तौलिये में लपेटा बर्फ़ (या जमी मटर) थोड़ी-थोड़ी देर लगाएँ।",
+          "kn": "ಮೊದಲ ಕೆಲವು ದಿನ ಟವೆಲ್‌ನಲ್ಲಿ ಸುತ್ತಿದ ಐಸ್ (ಅಥವಾ ಹೆಪ್ಪುಗಟ್ಟಿದ ಬಟಾಣಿ) ಸ್ವಲ್ಪ ಸಮಯ ಇಡಿ."
+        },
+        {
+          "en": "Rest and avoid stress.",
+          "hi": "आराम करें और तनाव से बचें।",
+          "kn": "ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ, ಒತ್ತಡ ತಪ್ಪಿಸಿ."
+        },
+        {
+          "en": "An adult should stay with you for at least the first 24 hours.",
+          "hi": "कम से कम पहले 24 घंटे कोई बड़ा व्यक्ति आपके साथ रहे।",
+          "kn": "ಕನಿಷ್ಠ ಮೊದಲ 24 ಗಂಟೆ ವಯಸ್ಕರೊಬ್ಬರು ನಿಮ್ಮ ಜೊತೆ ಇರಲಿ."
+        }
+      ],
+      "medicines": [
+        {
+          "en": "Paracetamol can be taken for a headache. Do not take sleeping pills unless a doctor says so.",
+          "hi": "सिर दर्द के लिए पैरासिटामोल ली जा सकती है। डॉक्टर के कहे बिना नींद की गोली न लें।",
+          "kn": "ತಲೆನೋವಿಗೆ ಪ್ಯಾರಾಸಿಟಮಾಲ್ ತೆಗೆದುಕೊಳ್ಳಬಹುದು. ವೈದ್ಯರು ಹೇಳದೆ ನಿದ್ರೆ ಮಾತ್ರೆ ಬೇಡ."
+        }
+      ],
+      "do_not": [
+        {
+          "en": "Do not drive until you have fully recovered, and no contact sports for at least 3 weeks.",
+          "hi": "पूरी तरह ठीक होने तक गाड़ी न चलाएँ, और कम से कम 3 हफ़्ते टकराव वाले खेल नहीं।",
+          "kn": "ಸಂಪೂರ್ಣ ಗುಣವಾಗುವವರೆಗೆ ವಾಹನ ಚಲಾಯಿಸಬೇಡಿ, ಕನಿಷ್ಠ 3 ವಾರ ಸಂಪರ್ಕ ಕ್ರೀಡೆ ಬೇಡ."
+        },
+        {
+          "en": "No alcohol until you feel better, and do not go back to work or school until you feel better.",
+          "hi": "ठीक लगने तक शराब नहीं, और ठीक लगने तक काम या स्कूल नहीं।",
+          "kn": "ಗುಣವಾಗುವವರೆಗೆ ಮದ್ಯ ಬೇಡ, ಕೆಲಸ/ಶಾಲೆಗೂ ಬೇಡ."
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHS: Head injury and concussion",
+          "url": "https://www.nhs.uk/conditions/head-injury-and-concussion/"
+        }
+      ]
+    },
+    {
+      "key": "other",
+      "icon": "help-circle",
+      "name": {
+        "en": "Something else",
+        "hi": "कुछ और",
+        "kn": "ಬೇರೆ ಏನಾದರೂ"
+      },
+      "asks_body_part": true,
+      "photo": "other",
+      "emergency": [
+        {
+          "id": "breathing",
+          "en": "Severe difficulty breathing",
+          "hi": "साँस लेने में बहुत ज़्यादा दिक्कत",
+          "kn": "ಉಸಿರಾಟದ ತೀವ್ರ ತೊಂದರೆ"
+        },
+        {
+          "id": "confused",
+          "en": "Confused, very drowsy or not responding as usual",
+          "hi": "उलझन, बहुत नींद, या सामान्य जवाब न देना",
+          "kn": "ಗೊಂದಲ, ತುಂಬಾ ನಿದ್ದೆ, ಅಥವಾ ಎಂದಿನಂತೆ ಪ್ರತಿಕ್ರಿಯಿಸದಿರುವುದು"
+        },
+        {
+          "id": "blue_skin",
+          "en": "Blue, grey or very pale lips or skin",
+          "hi": "होंठ या त्वचा नीली, स्लेटी या बहुत पीली",
+          "kn": "ತುಟಿ ಅಥವಾ ಚರ್ಮ ನೀಲಿ, ಬೂದು ಅಥವಾ ತುಂಬಾ ಬಿಳುಚು"
+        }
+      ],
+      "urgent": [
+        {
+          "id": "chest_pain",
+          "en": "Chest pain",
+          "hi": "छाती में दर्द",
+          "kn": "ಎದೆ ನೋವು"
+        },
+        {
+          "id": "worried",
+          "en": "I am worried, or it is getting worse",
+          "hi": "मुझे चिंता है, या तकलीफ़ बढ़ रही है",
+          "kn": "ನನಗೆ ಆತಂಕವಿದೆ, ಅಥವಾ ಹೆಚ್ಚುತ್ತಿದೆ"
+        }
+      ],
+      "self_care": [
+        {
+          "en": "MedTrail has no specific steps for this. Write what you feel here, so a doctor can see it, and ask a pharmacist or doctor.",
+          "hi": "इसके लिए MedTrail में खास कदम नहीं हैं। जो महसूस हो रहा है यहाँ लिखें, ताकि डॉक्टर देख सकें, और फार्मासिस्ट या डॉक्टर से पूछें।",
+          "kn": "ಇದಕ್ಕೆ MedTrail ನಲ್ಲಿ ನಿರ್ದಿಷ್ಟ ಹಂತಗಳಿಲ್ಲ. ವೈದ್ಯರು ನೋಡಲು ನಿಮ್ಮ ಅನುಭವ ಇಲ್ಲಿ ಬರೆಯಿರಿ, ಫಾರ್ಮಸಿಸ್ಟ್/ವೈದ್ಯರನ್ನು ಕೇಳಿ."
+        }
+      ],
+      "sources": [
+        {
+          "name": "NHS: Diarrhoea and vomiting (emergency signs)",
+          "url": "https://www.nhs.uk/conditions/diarrhoea-and-vomiting/"
+        },
+        {
+          "name": "NHS: Common cold (chest pain)",
+          "url": "https://www.nhs.uk/conditions/common-cold/"
+        }
+      ]
+    }
+  ]
+}

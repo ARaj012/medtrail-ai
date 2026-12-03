@@ -1,6 +1,6 @@
 // process-report: step 2 of the upload pipeline (owner: Member 2).
 //
-// Who:   a logged-in PATIENT, for one of THEIR OWN reports, or a family member allowed to upload
+// Who:   a logged-in PATIENT, for one of THEIR OWN reports, or a family member allowed to upload (or a VERIFIED DOCTOR with the patient's active consent, logged as doctor_*)
 //        for that patient ("patient_id").
 // Does:  reads the uploaded file from the private bucket, sends it to the OCR service
 //        (Member 4, POST /ocr/extract) and returns the extracted values for the
@@ -114,7 +114,7 @@ const textList = (v: unknown, max: number) =>
   Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, max).map((x) => (x as string).slice(0, 200)) : [];
 
 Deno.serve(handle(async (req) => {
-  const caller = await requireCaller(req, ["patient"]);
+  const caller = await requireCaller(req, ["patient", "doctor"]);
   const body = await readJson(req);
   const reportId = typeof body.report_id === "string" ? body.report_id.trim() : "";
   if (!/^R-[0-9a-f]{12}$/.test(reportId)) throw new HttpError(400, "invalid_input", "report_id is missing or invalid.");

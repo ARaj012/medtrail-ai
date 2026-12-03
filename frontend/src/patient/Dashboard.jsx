@@ -5,6 +5,7 @@ import { ErrorBox, ReportLinks, Spinner } from "../ui.jsx";
 import { EmptyState, Skeleton } from "../shell.jsx";
 import RecordsView from "../shared/RecordsView.jsx";
 import DoctorNotes from "../shared/DoctorNotes.jsx";
+import { FollowUpCountdown } from "./FollowUps.jsx";
 import RecordTiles from "../shared/RecordTiles.jsx";
 import AnalysisView, { SummaryText } from "../shared/AnalysisView.jsx";
 import TestChart from "../shared/TestChart.jsx";
@@ -230,6 +231,7 @@ export default function Dashboard({ goTo, userId, autoAnalyze }) {
           </div>
         </EmptyState>
       )}
+      <FollowUpCountdown followUps={records.follow_ups ?? []} goTo={goTo} />
       {missing.length > 0 && (
         <div className="callout">
           <Info size={18} aria-hidden="true" />

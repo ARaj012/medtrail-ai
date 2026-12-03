@@ -1,5 +1,5 @@
 // LIVE test of the doctor tools on the online project (doctor-profile, admin-doctors, doctor-dashboard,
-// add-doctor-note, get-records notes/last_visit, doctor-visits). Creates 3 SYNTHETIC accounts (@example.test, no email is
+// add-doctor-note, get-records notes/last_visit, doctor-visits, symptoms, follow-ups, reminders dry run, doctor upload). Creates 3 SYNTHETIC accounts (@example.test, no email is
 // sent) and deletes them at the end, together with their admins row, grants, notes and audit rows.
 // Run from backend/:   node tests/online-doctor-tools.test.mjs
 import { execSync } from "node:child_process";
@@ -82,6 +82,27 @@ try {
   r = await fn("doctor-visits", doctor.token, { action: "month" });
   check("month summary: 2 visits (1 MedTrail + 1 walk-in), 12-month trend", r.body?.summary?.total === 2 && r.body.summary.medtrail === 1 &&
     r.body.summary.walk_in === 1 && r.body.trend?.length === 12, JSON.stringify(r.body?.summary));
+  // symptom diary, follow-ups, reminders (dry run), doctor upload
+  r = await fn("manage-symptoms", patient.token, { action: "add", symptom: "fever", triage: "self_care", temperature_c: 38.2, severity: 5 });
+  check("patient saves a fever entry", r.status === 200 && r.body?.entry?.temperature_c == 38.2, JSON.stringify(r.body));
+  r = await fn("manage-symptoms", patient.token, { action: "add", symptom: "headache", triage: "self_care", flags: ["sudden_severe"] });
+  check("a warning sign cannot be saved as self-care (400)", r.status === 400);
+  r = await fn("manage-symptoms", doctor.token, { action: "list", patient_id: patient.id });
+  check("doctor with consent reads the symptom diary", r.status === 200 && r.body.entries.length === 1);
+  r = await fn("manage-follow-ups", doctor.token, { action: "add", patient_id: patient.id, days: 1, reason: "Synthetic review" });
+  check("doctor sets a follow-up for tomorrow", r.status === 200 && r.body?.follow_up?.set_by === "doctor", JSON.stringify(r.body));
+  r = await fn("get-records", patient.token, {});
+  check("patient's record has the diary and the follow-up", r.body?.symptom_entries?.length === 1 && r.body?.follow_ups?.[0]?.doctor_name === "Test Doctor");
+  const cronKey = (await (await fetch(`${API}/rest/v1/app_settings?name=eq.reminder_cron_key&select=value`, { headers: admin })).json())[0]?.value;
+  const rem = async (key, body) => { const x = await fetch(`${API}/functions/v1/send-reminders`, { method: "POST",
+    headers: { "Content-Type": "application/json", ...(key ? { "x-cron-key": key } : {}) }, body: JSON.stringify(body) }); return { status: x.status, body: await x.json().catch(() => null) }; };
+  r = await rem(null, {});
+  check("send-reminders refuses calls without the scheduler key (401)", r.status === 401);
+  r = await rem(cronKey, { dry_run: true });
+  check("scheduler key works; dry run finds the follow-up due tomorrow", r.status === 200 && r.body.due_tomorrow >= 1 && r.body.sent === 0, JSON.stringify(r.body));
+  r = await fn("create-upload", doctor.token, { content_type: "application/pdf", patient_id: patient.id });
+  check("doctor with consent can start an upload for the patient", r.status === 200 && r.body?.file_path?.startsWith(patient.id), JSON.stringify(r.body));
+  if (r.body?.report_id) await fetch(`${API}/rest/v1/reports?report_id=eq.${r.body.report_id}`, { method: "DELETE", headers: admin });
   r = await fn("admin-doctors", boss.token, { action: "unverify", doctor_id: doctor.id });
   r = await fn("get-records", doctor.token, { patient_id: patient.id });
   check("after withdrawal the doctor is refused (403 not_verified)", r.status === 403 && r.body?.error === "not_verified");

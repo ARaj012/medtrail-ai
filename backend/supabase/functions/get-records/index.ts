@@ -9,6 +9,7 @@
 //            "latest_summary" (newest summaries row, or null), "viewer": "patient" | "family" | "doctor",
 //            "doctor_notes" [newest first: id, note, created_at, mine, doctor_name, doctor_registration_number,
 //                            doctor_hospital; always [] for a family member],
+//            "symptom_entries" [symptom diary, newest first, has_photo], "follow_ups" [by due date, doctor_name],
 //            "last_visit" (doctor only: their last view before the current access began, or null) }
 // Errors:  400, 401, 403 not_verified / no_consent / no_family_access / audit_unavailable
 //
@@ -74,10 +75,10 @@ Deno.serve(handle(async (req) => {
 
   const q = (table: string, columns: string, order: string) =>
     db.from(table).select(columns).eq("patient_id", patientId).order(order, { ascending: false }).limit(2000);
-  const [profile, reports, tests, qualitative, conditions, medications, allergies, bps, summary, notes] = await Promise.all([
+  const [profile, reports, tests, qualitative, conditions, medications, allergies, bps, summary, notes, symptoms, followUps] = await Promise.all([
     db.from("patients").select("age, sex, pregnant, height_cm, weight_kg, systolic_bp, diastolic_bp, bp_date, blood_group, emergency_profile_on")
       .eq("id", patientId).maybeSingle(),
-    q("reports", "report_id, report_date, report_type, description, facility, status, file_path, created_at", "created_at"),
+    q("reports", "report_id, report_date, report_type, description, facility, status, file_path, created_at, added_by", "created_at"),
     q("test_results", "report_id, test_name, value, unit, ref_low, ref_high, test_date, lab_name", "test_date"),
     q("qualitative_results", "report_id, test_name, result, detail, test_date, lab_name", "test_date"),
     q("conditions", "report_id, name, onset_date, end_date, status", "onset_date"),
@@ -91,15 +92,20 @@ Deno.serve(handle(async (req) => {
     viewer === "family"
       ? Promise.resolve({ data: [], error: null })
       : q("doctor_notes", "id, doctor_id, note, created_at", "created_at"),
+    db.from("symptom_entries").select("id, symptom, body_part, severity, started_on, temperature_c, notes, triage, flags, photo_path, photo_kind, resolved_on, created_at")
+      .eq("patient_id", patientId).order("created_at", { ascending: false }).limit(300),
+    db.from("follow_ups").select("id, doctor_id, set_by, due_date, reason, status, email_reminder, created_at")
+      .eq("patient_id", patientId).order("due_date", { ascending: true }).limit(200),
   ]);
-  for (const r of [profile, reports, tests, qualitative, conditions, medications, allergies, bps, summary, notes]) {
+  for (const r of [profile, reports, tests, qualitative, conditions, medications, allergies, bps, summary, notes, symptoms, followUps]) {
     if (r.error) throw new Error("records_lookup_failed");
   }
   if (!profile.data) throw new HttpError(404, "patient_not_found", "Patient not found.");
 
   // who wrote each note: name, registration number and hospital (never the doctor's email)
   const noteRows = (notes.data ?? []) as { id: number; doctor_id: string | null; note: string; created_at: string }[];
-  const authorIds = [...new Set(noteRows.map((n) => n.doctor_id).filter((d): d is string => !!d))];
+  const fuRows = (followUps.data ?? []) as { doctor_id: string | null }[];
+  const authorIds = [...new Set([...noteRows, ...fuRows].map((n) => n.doctor_id).filter((d): d is string => !!d))];
   const authors = new Map<string, { display_name: string | null; registration_number: string | null; hospital: string | null }>();
   if (authorIds.length) {
     const { data: ds, error: dErr } = await db.from("doctors").select("id, display_name, registration_number, hospital").in("id", authorIds);
@@ -130,6 +136,13 @@ Deno.serve(handle(async (req) => {
     bp_readings: bps.data ?? [],
     latest_summary: summary.data ?? null,
     doctor_notes: doctorNotes,
+    symptom_entries: (symptoms.data ?? []).map(({ photo_path, ...e }: Record<string, unknown>) => ({ ...e, has_photo: !!photo_path })),
+    follow_ups: fuRows.map(({ doctor_id, ...f }) => ({
+      ...f,
+      doctor_name: doctor_id ? authors.get(doctor_id)?.display_name ?? null : null,
+      doctor_hospital: doctor_id ? authors.get(doctor_id)?.hospital ?? null : null,
+      mine: viewer === "doctor" && doctor_id === caller.userId,
+    })),
     ...(viewer === "doctor" ? { last_visit: lastVisit } : {}),
   });
 }));

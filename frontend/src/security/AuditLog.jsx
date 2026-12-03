@@ -31,6 +31,17 @@ const ACTIONS = {
   family_read_report: "Read an uploaded report (family)",
   family_confirm_values: "Saved report values (family)",
   note_added: "Doctor added a visit note",
+  doctor_upload: "Doctor started a report upload",
+  doctor_read_report: "Doctor read an uploaded report",
+  doctor_confirm_values: "Doctor saved report values",
+  doctor_view_symptoms: "Doctor viewed your symptom diary",
+  doctor_view_symptom_photo: "Doctor opened a symptom photo",
+  doctor_view_follow_ups: "Doctor viewed your follow-ups",
+  family_view_symptoms: "Viewed the symptom diary (family)",
+  family_view_symptom_photo: "Opened a symptom photo (family)",
+  family_view_follow_ups: "Viewed the follow-ups (family)",
+  follow_up_set: "Doctor set a follow-up visit",
+  follow_up_cancelled: "Doctor cancelled a follow-up visit",
   dashboard_summary: "Doctor saw a short summary on their dashboard",
 };
 const WHO = { you: "You", doctor: "Doctor", family: "Family member", nominee: "Emergency contact", system: "MedTrail" };

@@ -1,6 +1,6 @@
 // create-upload: step 1 of the upload pipeline (owner: Member 2).
 //
-// Who:   a logged-in PATIENT, or a family member allowed to upload for them ("patient_id").
+// Who:   a logged-in PATIENT, a family member allowed to upload for them, or a VERIFIED DOCTOR with the patient's active consent ("patient_id").
 // Does:  creates a row in `reports` (status 'uploaded') and returns a one-time signed
 //        upload link for the private "reports" bucket at <patient_id>/<report_id>.<ext>.
 // Why:   the website never gets write access to storage; it can only put ONE file in
@@ -29,7 +29,7 @@ const EXTENSIONS: Record<string, string> = {
 const REPORT_TYPES = ["lab report", "visit record"];
 
 Deno.serve(handle(async (req) => {
-  const caller = await requireCaller(req, ["patient"]);
+  const caller = await requireCaller(req, ["patient", "doctor"]);
   const body = await readJson(req);
 
   const ext = EXTENSIONS[String(body.content_type)];
@@ -40,7 +40,7 @@ Deno.serve(handle(async (req) => {
     throw new HttpError(400, "invalid_input", "report_type must be 'lab report' or 'visit record'.");
   }
 
-  const { patientId } = await resolvePatient(caller, body.patient_id, "upload", "family_upload");
+  const { patientId, via } = await resolvePatient(caller, body.patient_id, "upload", "family_upload");
   const db = adminClient();
 
   // 1. Create the report row; the database generates report_id.
@@ -53,6 +53,8 @@ Deno.serve(handle(async (req) => {
       facility: optionalText(body.facility, "facility"),
       description: optionalText(body.description, "description", 300),
       status: "uploaded",
+      added_by: via === "self" ? "patient" : via,
+      added_by_doctor: via === "doctor" ? caller.userId : null,
     })
     .select("report_id")
     .single();

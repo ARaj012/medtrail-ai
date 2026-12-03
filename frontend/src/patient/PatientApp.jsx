@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   BookOpen, CreditCard, FileText, HeartHandshake, LayoutDashboard, ListChecks, MessageCircleQuestion, ScrollText, Share2, Siren,
-  ShieldCheck, Stethoscope, Upload, UserRound, Users,
+  CalendarClock, ShieldCheck, Stethoscope, Thermometer, Upload, UserRound, Users,
 } from "lucide-react";
 import { AppShell, PageHeader } from "../shell.jsx";
 import { pick, useLang } from "../i18n.jsx";
@@ -21,6 +21,8 @@ import Emergency from "../security/Emergency.jsx";
 import AuditLog from "../security/AuditLog.jsx";
 import NomineePanel from "../security/NomineePanel.jsx";
 import AdminDoctors, { useIsAdmin } from "../shared/AdminDoctors.jsx";
+import Symptoms from "./Symptoms.jsx";
+import FollowUps from "./FollowUps.jsx";
 
 // Every page: menu label, icon, page title and ONE sentence that says what the page is for (en / hi / kn).
 export const PAGES = {
@@ -29,6 +31,18 @@ export const PAGES = {
     label: { en: "Dashboard", hi: "डैशबोर्ड", kn: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್" },
     title: { en: "My health dashboard", hi: "मेरा हेल्थ डैशबोर्ड", kn: "ನನ್ನ ಆರೋಗ್ಯ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್" },
     desc: { en: "Your test results over time, risk estimates and the latest summary, all in one place.", hi: "समय के साथ आपकी जांचें, जोखिम अनुमान और ताज़ा सारांश, सब एक जगह।", kn: "ಕಾಲಕ್ರಮದಲ್ಲಿ ನಿಮ್ಮ ಪರೀಕ್ಷೆಗಳು, ಅಪಾಯದ ಅಂದಾಜು ಮತ್ತು ಇತ್ತೀಚಿನ ಸಾರಾಂಶ, ಎಲ್ಲವೂ ಒಂದೇ ಕಡೆ." },
+  },
+  symptoms: {
+    icon: Thermometer,
+    label: { en: "Symptoms", hi: "तकलीफ़", kn: "ಲಕ್ಷಣಗಳು" },
+    title: { en: "What is bothering you today?", hi: "आज क्या तकलीफ़ है?", kn: "ಇಂದು ಏನು ತೊಂದರೆ?" },
+    desc: { en: "Write down a fever, pain or injury: see warning signs, self-care steps and keep a diary for your doctor.", hi: "बुखार, दर्द या चोट लिखें: खतरे के संकेत, घरेलू देखभाल देखें और डॉक्टर के लिए डायरी रखें।", kn: "ಜ್ವರ, ನೋವು ಅಥವಾ ಗಾಯ ಬರೆಯಿರಿ: ಅಪಾಯದ ಚಿಹ್ನೆ, ಮನೆ ಆರೈಕೆ ನೋಡಿ, ವೈದ್ಯರಿಗಾಗಿ ದಿನಚರಿ ಇಡಿ." },
+  },
+  followups: {
+    icon: CalendarClock,
+    label: { en: "Follow-ups", hi: "फ़ॉलो-अप", kn: "ಮರುಭೇಟಿ" },
+    title: { en: "Follow-up visits", hi: "फ़ॉलो-अप विज़िट", kn: "ಮರುಭೇಟಿಗಳು" },
+    desc: { en: "When your doctor wants to see you again: countdown, email reminders and a calendar file.", hi: "डॉक्टर कब दोबारा देखना चाहते हैं: उलटी गिनती, ईमेल रिमाइंडर और कैलेंडर फ़ाइल।", kn: "ವೈದ್ಯರು ಮತ್ತೆ ಯಾವಾಗ ನೋಡಬೇಕು: ಕೌಂಟ್‌ಡೌನ್, ಇಮೇಲ್ ಜ್ಞಾಪನೆ ಮತ್ತು ಕ್ಯಾಲೆಂಡರ್ ಫೈಲ್." },
   },
   upload: {
     icon: Upload,
@@ -117,7 +131,7 @@ export const PAGES = {
 };
 
 const GROUPS = [
-  { title: { en: "My health", hi: "मेरी सेहत", kn: "ನನ್ನ ಆರೋಗ್ಯ" }, ids: ["dashboard", "upload", "visit", "profile"] },
+  { title: { en: "My health", hi: "मेरी सेहत", kn: "ನನ್ನ ಆರೋಗ್ಯ" }, ids: ["dashboard", "symptoms", "followups", "upload", "visit", "profile"] },
   { title: { en: "Family, sharing and safety", hi: "परिवार, साझा और सुरक्षा", kn: "ಕುಟುಂಬ, ಹಂಚಿಕೆ ಮತ್ತು ಸುರಕ್ಷತೆ" }, ids: ["family", "share", "emergency", "contacts", "log"] },
   { title: { en: "Tools", hi: "टूल", kn: "ಸಾಧನಗಳು" }, ids: ["questions", "guides", "duplicates", "card", "summary"] },
 ];
@@ -165,6 +179,8 @@ export default function PatientApp({ email, userId }) {
       {page === "summary" && <DoctorSummaryPage goTo={goTo} />}
       {page === "guides" && <HealthGuidesPage goTo={goTo} />}
       {page === "admin" && isAdmin && <AdminDoctors />}
+      {page === "symptoms" && <Symptoms goTo={goTo} />}
+      {page === "followups" && <FollowUps />}
     </AppShell>
   );
 }

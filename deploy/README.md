@@ -32,6 +32,23 @@ emails a day. First emails from the new Gmail may land in Spam.
 Test by hand: `node backend/tests/try-online-login.mjs` (asks for your email and the code, then deletes the account).
 | `OCR_SERVICE_URL`, `ML_SERVICE_URL`, `USE_MOCK_OCR=false` | Supabase secrets |
 
+## Follow-up reminder emails
+
+The database job `medtrail-follow-up-reminders` (pg_cron, 08:00 India time) calls `send-reminders` with a key
+generated inside the database (`app_settings.reminder_cron_key`, never shown). It needs, once per project:
+
+1. `app_settings.functions_url` = `https://kmotcjgskbwdovseyzcz.supabase.co` (set with the service role).
+2. Function secrets for the Gmail account that already sends the login codes (port 465, TLS):
+   `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_SECURE=true`, `SMTP_USER=<that Gmail address>`,
+   `SMTP_FROM=MedTrail <that Gmail address>` and `SMTP_PASS` = its **app password**, typed by the owner only:
+
+```powershell
+$p = Read-Host "Gmail app password" -AsSecureString; $t = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($p)); npx supabase secrets set "SMTP_PASS=$t" --project-ref kmotcjgskbwdovseyzcz --yes; Remove-Variable p,t
+```
+
+Without the SMTP secrets `send-reminders` answers `skipped: smtp_not_configured` and sends nothing; the
+countdown and the calendar file (.ics) still work. Emails contain no health details.
+
 ## Release a new version of a service
 
 ```powershell

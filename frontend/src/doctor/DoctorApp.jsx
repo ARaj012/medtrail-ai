@@ -17,6 +17,7 @@ import DoctorDashboard from "./DoctorDashboard.jsx";
 import DoctorProfile from "./DoctorProfile.jsx";
 import ChangesSince from "./ChangesSince.jsx";
 import DoctorVisits from "./DoctorVisits.jsx";
+import { DoctorFollowUp, DoctorSymptoms, DoctorUpload } from "./DoctorPatientTools.jsx";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -160,6 +161,9 @@ export default function DoctorApp({ email }) {
             patientId={patientId}
             onAdded={(n) => setRecords((r) => ({ ...r, doctor_notes: [n, ...(r.doctor_notes ?? [])] }))}
           />
+          <DoctorFollowUp patientId={patientId} followUps={records.follow_ups ?? []} onChange={(list) => setRecords((r) => ({ ...r, follow_ups: list }))} />
+          <DoctorSymptoms patientId={patientId} entries={records.symptom_entries ?? []} />
+          <DoctorUpload patientId={patientId} onDone={() => open(patientId)} />
           {(records.test_results ?? []).length > 0 && <TestChart key={patientId} testResults={records.test_results} reports={records.reports} />}
           {latest?.analysis ? (
             <section className="card" aria-labelledby="doc-an">

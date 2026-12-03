@@ -82,8 +82,9 @@ r = await call(null, { content_type: "application/pdf" });
 check("no login -> 401", r.status === 401, `${r.status}`);
 r = await call("not-a-real-token", { content_type: "application/pdf" });
 check("fake token -> 401", r.status === 401, `${r.status}`);
-r = await call(doctor.token, { content_type: "application/pdf" });
-check("doctor cannot upload -> 403", r.status === 403, `${r.status}`);
+// Dec 2026: a doctor may upload only for a patient who gave consent (tests/symptoms-followups.test.mjs)
+r = await call(doctor.token, { content_type: "application/pdf", patient_id: patient.id });
+check("unverified doctor without consent cannot upload for a patient -> 403", r.status === 403, `${r.status}`);
 r = await call(patient.token, { content_type: "text/html" });
 check("wrong file type -> 400", r.status === 400, `${r.status}`);
 r = await call(patient.token, { content_type: "image/png", report_date: "20-10-2026" });

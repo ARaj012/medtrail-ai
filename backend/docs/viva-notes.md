@@ -91,3 +91,19 @@ Postman: 22 requests, 30/30 checks (Newman).
   doctors cannot match their lists, and it disappears if the patient deletes their account. Patients who do not
   use MedTrail are only counted (optional age group and sex), because storing their details would need their
   own consent (DPDP Act 2023). `tests/doctor-visits.test.mjs`: 34 checks.
+- *Does MedTrail tell people which medicine to take?* No, on purpose. The symptom page asks the warning-sign
+  questions from the NHS and WHO pages for that symptom (each source is linked). Any emergency sign -> "call
+  112 / 108"; any urgent sign, or lasting longer than the page's limit (e.g. fever over 3 days) -> "see a doctor
+  today"; otherwise the self-care steps from the same page. Medicines are mentioned only as those pages do (e.g.
+  WHO: avoid ibuprofen and aspirin if dengue is possible), never with a dose, and always "ask a pharmacist". The
+  server refuses to save a ticked warning sign as self-care. No ML is used: there is no trustworthy public data
+  that maps symptoms to medicines, and a wrong answer could hurt someone.
+- *Why does the injury or thermometer photo not decide anything?* Reading a 7-segment display or judging a wound
+  from a photo is not reliable, and sending body photos to an outside AI would break our privacy rule. The
+  photo is stored privately (5 MB images only, signed 5-minute links) for the doctor; the patient types the
+  reading, and the questions decide the advice.
+- *How do follow-up reminders work at Rs 0?* The doctor (with consent) or the patient saves a due date. The
+  dashboard shows a countdown and offers a calendar file (.ics) with an alarm. Every day at 08:00 India time
+  pg_cron calls send-reminders through pg_net with a key that was generated inside the database; it emails the
+  day before and on the day (Gmail SMTP, port 465), once each, without any health details.
+  `tests/symptoms-followups.test.mjs`: 57 checks, including real emails into the local test inbox.

@@ -65,7 +65,10 @@ export default function RecordsView({ records }) {
                   <tr key={r.report_id}>
                     <td>{r.has_file ? <ReportLink id={r.report_id} /> : <span title="Typed-in visit, no file">{r.report_id}</span>}</td>
                     <td>{r.report_date ?? "—"}</td>
-                    <td>{r.report_type ?? (r.has_file ? "lab report" : "visit")}</td>
+                    <td>
+                      {r.report_type ?? (r.has_file ? "lab report" : "visit")}
+                      {r.added_by && r.added_by !== "patient" && <div className="small muted">added by {r.added_by}</div>}
+                    </td>
                     <td>{r.facility ?? "—"}</td>
                     <td>
                       <span className={`badge ${r.status === "confirmed" ? "okb" : r.status === "failed" ? "bad" : "neutral"}`}>{r.status}</span>
