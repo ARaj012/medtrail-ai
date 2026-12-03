@@ -102,7 +102,9 @@ Deno.serve(handle(async (req) => {
       result.sent++;
     } catch (err) {
       result.failed++;
-      console.error("reminder_failed", err instanceof Error ? err.name : "unknown", (err as { code?: string })?.code ?? ""); // code only: no address, no content
+      // the SMTP server's reply (e.g. "535 Username and Password not accepted"), with any address masked
+      const msg = (err instanceof Error ? err.message : String(err)).replace(/[\w.+-]+@[\w.-]+/g, "<address>").slice(0, 120);
+      console.error("reminder_failed", err instanceof Error ? err.name : "unknown", (err as { code?: string })?.code ?? "", msg);
     }
   }
   try { await client.close(); } catch { /* already closed */ }
