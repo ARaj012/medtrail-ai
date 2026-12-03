@@ -81,6 +81,9 @@ export default function ShareAccess() {
           Show the doctor a QR code. It can be scanned <strong>once</strong>, within <strong>15 minutes</strong>, and
           gives that doctor access to your record for <strong>24 hours</strong>. You can end it at any time below.
         </p>
+        <p className="small muted">
+          The doctor&apos;s visit list keeps only the date, your age and your sex for this visit, never your name or your reports.
+        </p>
         <button type="button" onClick={createQr} disabled={busy}>
           {busy ? "Creating…" : qr ? "Create a new QR code" : "Create QR code"}
         </button>

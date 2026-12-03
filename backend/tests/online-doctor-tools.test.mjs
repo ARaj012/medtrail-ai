@@ -1,5 +1,5 @@
 // LIVE test of the doctor tools on the online project (doctor-profile, admin-doctors, doctor-dashboard,
-// add-doctor-note, get-records notes/last_visit). Creates 3 SYNTHETIC accounts (@example.test, no email is
+// add-doctor-note, get-records notes/last_visit, doctor-visits). Creates 3 SYNTHETIC accounts (@example.test, no email is
 // sent) and deletes them at the end, together with their admins row, grants, notes and audit rows.
 // Run from backend/:   node tests/online-doctor-tools.test.mjs
 import { execSync } from "node:child_process";
@@ -73,6 +73,15 @@ try {
     JSON.stringify(r.body?.doctor_notes));
   r = await fn("list-grants", patient.token, {});
   check("patient's access list shows the doctor's name", r.body?.grants?.some((g) => g.doctor_name === "Test Doctor"));
+  r = await fn("doctor-visits", doctor.token, { action: "month" });
+  const visit = r.body?.visits?.[0];
+  check("the QR scan is in the doctor's visit log (no name, note written)", r.status === 200 && r.body.visits.length === 1 && visit.source === "qr" &&
+    /^MT-[0-9a-f]{6}$/.test(visit.patient_code) && visit.note_written === true && !JSON.stringify(r.body).includes(patient.id), JSON.stringify(r.body?.visits));
+  r = await fn("doctor-visits", doctor.token, { action: "add_walk_in", age_group: "18-40", sex: "male" });
+  check("walk-in counted", r.status === 200 && Number.isInteger(r.body?.id), JSON.stringify(r.body));
+  r = await fn("doctor-visits", doctor.token, { action: "month" });
+  check("month summary: 2 visits (1 MedTrail + 1 walk-in), 12-month trend", r.body?.summary?.total === 2 && r.body.summary.medtrail === 1 &&
+    r.body.summary.walk_in === 1 && r.body.trend?.length === 12, JSON.stringify(r.body?.summary));
   r = await fn("admin-doctors", boss.token, { action: "unverify", doctor_id: doctor.id });
   r = await fn("get-records", doctor.token, { patient_id: patient.id });
   check("after withdrawal the doctor is refused (403 not_verified)", r.status === 403 && r.body?.error === "not_verified");

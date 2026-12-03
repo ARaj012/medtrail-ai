@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { FileText, FolderOpen, LayoutDashboard, ListChecks, Printer, QrCode, Search, ShieldCheck, Sparkles, UserRound, Users } from "lucide-react";
+import { CalendarCheck, FileText, FolderOpen, LayoutDashboard, ListChecks, Printer, QrCode, Search, ShieldCheck, Sparkles, UserRound, Users } from "lucide-react";
 import { call } from "../api.js";
 import { Disclaimer, ErrorBox } from "../ui.jsx";
 import { AppShell, EmptyState, PageHeader, Skeleton } from "../shell.jsx";
@@ -16,6 +16,7 @@ import AdminDoctors, { useIsAdmin } from "../shared/AdminDoctors.jsx";
 import DoctorDashboard from "./DoctorDashboard.jsx";
 import DoctorProfile from "./DoctorProfile.jsx";
 import ChangesSince from "./ChangesSince.jsx";
+import DoctorVisits from "./DoctorVisits.jsx";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -25,6 +26,7 @@ const PAGES = {
   record: { label: "Patient record", icon: FolderOpen, title: "Patient record", desc: "The open patient's results over time, latest analysis and full history." },
   summary: { label: "Doctor summary", icon: FileText, title: "Doctor summary", desc: "One printable A4 page with the open patient's latest values, history and risk estimates." },
   tests: { label: "Repeat-test check", icon: ListChecks, title: "Repeat-test check", desc: "Before ordering tests, see when the open patient last had each one." },
+  visits: { label: "My visits", icon: CalendarCheck, title: "My visits and monthly report", desc: "Every patient you saw, by month: MedTrail visits are added automatically, walk-ins you count yourself. No names, no health data." },
   profile: { label: "My profile", icon: UserRound, title: "My profile and verification", desc: "Your registration details and whether an admin has verified them." },
   admin: { label: "Verify doctors", icon: ShieldCheck, title: "Verify doctors (admin)", desc: "Check doctors' registration details and verify their accounts." },
   contacts: { label: "Contacts", icon: Users, title: "I am an emergency contact", desc: "Approve or deny emergency requests for people who chose you as their contact." },
@@ -59,7 +61,7 @@ export default function DoctorApp({ email }) {
   }, []);
 
   const groups = [
-    { title: "Patients", items: ["home", "find", "record", "summary"].map((id) => ({ id, ...PAGES[id], disabled: ["record", "summary"].includes(id) && !records, disabledHint: NEED_PATIENT })) },
+    { title: "Patients", items: ["home", "visits", "find", "record", "summary"].map((id) => ({ id, ...PAGES[id], disabled: ["record", "summary"].includes(id) && !records, disabledHint: NEED_PATIENT })) },
     { title: "Tools", items: [{ id: "tests", ...PAGES.tests, disabled: !records, disabledHint: NEED_PATIENT }] },
     { title: "Account and safety", items: [{ id: "profile", ...PAGES.profile }, { id: "contacts", ...PAGES.contacts }] },
     ...(isAdmin ? [{ title: "Admin", items: [{ id: "admin", ...PAGES.admin }] }] : []),
@@ -97,6 +99,7 @@ export default function DoctorApp({ email }) {
 
       {page === "contacts" && <NomineePanel />}
       {page === "profile" && <DoctorProfile />}
+      {page === "visits" && <DoctorVisits />}
       {page === "admin" && isAdmin && <AdminDoctors />}
       {page === "home" && (
         <>

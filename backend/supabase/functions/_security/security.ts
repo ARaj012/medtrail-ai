@@ -59,6 +59,12 @@ const DB_ERRORS: Record<string, [number, string]> = {
   no_consent: [403, "You need the patient's active consent to do this."],
   invalid_note: [400, "A note must be 1-1000 characters."],
   too_many_notes: [429, "At most 20 notes per patient per day."],
+  // doctor visits (doctor-visits)
+  invalid_date: [400, "visit_date must be a date in the last 365 days, not in the future."],
+  invalid_age_group: [400, "age_group must be 0-17, 18-40, 41-60 or 61+."],
+  invalid_sex: [400, "sex must be male or female."],
+  too_many_walk_ins: [429, "At most 300 walk-in visits per day."],
+  walk_in_not_found: [404, "This walk-in visit was not found (only your own, within 24 hours, can be removed)."],
 };
 
 /** Calls a security database function; known problems become HttpErrors, others a 500. */

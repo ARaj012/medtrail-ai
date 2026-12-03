@@ -480,6 +480,7 @@
     "doctor-profile": { "verify_jwt": false },
     "add-doctor-note": { "verify_jwt": false },
     "admin-doctors": { "verify_jwt": false },
+    "doctor-visits": { "verify_jwt": false },
     "create-consent-qr": { "verify_jwt": false },
     "redeem-consent-qr": { "verify_jwt": false },
     "list-grants": { "verify_jwt": false },

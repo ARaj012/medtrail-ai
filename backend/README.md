@@ -36,6 +36,7 @@ migrations in their own files in `supabase/migrations/`.
 | `family_links` | `id` | family mode: a patient lets a family member (own patient account) see, and if allowed upload, their records |
 | `doctor_notes` | `id` | visit notes by a doctor with consent; append-only (no edit or delete), shown to the patient and doctors with consent, not to family |
 | `admins` | `user_id` | MedTrail admins who verify doctors (added only with SQL) |
+| `doctor_visits` | `id` | doctor's visit log: MedTrail visits added automatically when access starts (date, how, age and sex that day; no name, no health data) and walk-in counts |
 | `summaries` | `id` | ML analysis (jsonb), patient and doctor summaries, source report ids, grounding status, `summary_status` |
 | `conditions`, `medications`, `allergies`, `bp_readings` | `id` | history items, each with its `report_id` (team proposal) |
 | `access_grants`, `audit_log`, `nominees` | — | designed by Member 3 |
@@ -84,6 +85,7 @@ Errors look like `{"error": "<code>", "message": "<readable text>"}`.
 | `doctor-profile` | doctor | `{}` or `display_name`, `registration_number`, `council`, `hospital` | `profile`, `verification_reset` | new (Dec 2026) |
 | `add-doctor-note` | verified doctor with consent | `patient_id`, `note` | `id`, `created_at` | new (Dec 2026) |
 | `admin-doctors` | admins (`status` for anyone) | `action` status / list / verify / unverify | `is_admin`, `doctors`, `verified` | new (Dec 2026) |
+| `doctor-visits` | verified doctor | `action` month / add_walk_in / remove_walk_in | `visits` (per-doctor code MT-xxxxxx), `summary`, 12-month `trend` | new (Dec 2026) |
 | `check-duplicates` | patient (own) / verified doctor with consent | `planned_tests`, `patient_id` (doctor) | checker answer, see `../ocr-service/README.md` | deployed; needs the hosted OCR service. Doctors need Member 3's `doctor_has_access(p_doctor, p_patient)`; refused until it exists |
 | `update-profile` | patient | profile fields (any subset; `{}` only reads) | `profile` | deployed |
 | `add-visit-record` | patient | `report_date`, `conditions`, `medications`, `allergies`, `bp_readings` | `report_id`, `saved` (all or nothing) | deployed |
@@ -119,7 +121,8 @@ Local tests (need `npx supabase start` and `npx supabase functions serve`):
 | `node tests/words.test.mjs` | 19 | Positive/Negative tests; `USE_MOCK_OCR=false` and the OCR container on port 8001 |
 | `node tests/family.test.mjs` | 33 | family mode; `USE_MOCK_OCR=false` and the OCR container on port 8001 |
 | `node tests/doctor-tools.test.mjs` | 57 | doctor dashboard, profile, notes, admin verification; `MEDTRAIL_DEMO_DATA=true` |
-| `node tests/online-doctor-tools.test.mjs` | 17 | the LIVE project: doctor tools (creates and deletes 3 synthetic accounts and a test admin row) |
+| `node tests/doctor-visits.test.mjs` | 34 | visit log, walk-ins, monthly report |
+| `node tests/online-doctor-tools.test.mjs` | 20 | the LIVE project: doctor tools (creates and deletes 3 synthetic accounts and a test admin row) |
 | `node tests/online.test.mjs` | 44 | the LIVE project (creates and deletes 4 synthetic accounts; includes family mode and Positive/Negative) |
 
 Local containers (from the repository root; the keys come from gitignored `.env` files):

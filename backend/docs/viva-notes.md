@@ -84,3 +84,10 @@ Postman: 22 requests, 30/30 checks (Newman).
   the database owner; the service role has no DELETE). A note needs active consent and is logged in the same
   transaction (`note_added`). The patient sees who wrote it (name, registration number, hospital, never the
   email); family members do not see notes. `tests/doctor-tools.test.mjs`: 57 checks.
+- *Does the doctor keep a list of patients? Isn't that a privacy risk?* The visit log keeps no name and no
+  health data: only the date, how the patient came (QR / emergency), and age and sex on that day. A trigger
+  records it when the doctor's access starts, so the doctor cannot invent or edit MedTrail visits. The patient
+  appears as a code (MT-xxxxxx = SHA-256 of doctor and patient) that is different for every doctor, so two
+  doctors cannot match their lists, and it disappears if the patient deletes their account. Patients who do not
+  use MedTrail are only counted (optional age group and sex), because storing their details would need their
+  own consent (DPDP Act 2023). `tests/doctor-visits.test.mjs`: 34 checks.

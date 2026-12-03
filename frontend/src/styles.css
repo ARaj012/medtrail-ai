@@ -591,3 +591,43 @@ ol.notes .note-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere;
   select.select-auto { min-width: 0; width: 100%; }
   .pc-facts { grid-template-columns: 1fr 1fr; }
 }
+
+/* ---------- Doctor visits and monthly report ---------- */
+.walk-form { align-items: flex-end; }
+.walk-form > div { flex: 1 1 160px; }
+.walk-form label { margin-top: 0; }
+.walk-form button { margin-top: 0; }
+.month-bar { margin: 0 0 0.75rem; }
+.month-bar button { margin-top: 0; }
+input.month-input { width: auto; min-width: 170px; margin: 0; }
+.report-month { margin: 0.25rem 0 0.75rem; }
+.report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 1rem; }
+.report-grid h3, .visit-report h3 { margin-top: 0; }
+.hbars { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+.hbars li { display: grid; grid-template-columns: 7.5rem 1fr 2.5rem; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+.hbar-track { height: 10px; border-radius: 99px; background: var(--neutral-bg); overflow: hidden; }
+.hbar-fill { display: block; height: 100%; background: var(--primary); border-radius: 99px; }
+.hbar-value { text-align: right; font-weight: 650; }
+.vbars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.35rem; align-items: end; height: 170px; }
+.vbar { display: flex; flex-direction: column; align-items: center; height: 100%; gap: 0.2rem; }
+.vbar-stack { flex: 1; width: 70%; max-width: 34px; display: flex; flex-direction: column; justify-content: flex-end; }
+.vbar-med { background: var(--primary); border-radius: 0 0 4px 4px; }
+.vbar-walk { background: var(--border-strong); border-radius: 4px 4px 0 0; }
+.vbar-value { font-size: 0.75rem; font-weight: 650; min-height: 1em; }
+.vbar-label { font-size: 0.72rem; color: var(--muted); }
+.vbar.is-current .vbar-label { color: var(--text); font-weight: 700; }
+.legend { display: flex; align-items: center; gap: 0.4rem; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.swatch.med { background: var(--primary); } .swatch.walk { background: var(--border-strong); margin-left: 0.6rem; }
+.report-head h1 { font-size: 16pt; margin: 0; }
+.report-head p { margin: 0.2rem 0 0.6rem; }
+@media print {
+  .visit-report .card { break-inside: avoid; border: 1px solid #ccc; box-shadow: none; }
+  .visit-report .report-month { display: none; }
+  .vbar-med, .hbar-fill, .swatch.med { background: #0f766e !important; }
+  .vbar-walk, .swatch.walk { background: #9aa4af !important; }
+}
+@media (max-width: 520px) {
+  .hbars li { grid-template-columns: 6rem 1fr 2rem; }
+  .vbars { gap: 0.15rem; }
+}
