@@ -39,3 +39,6 @@ ocr-service/test-data/kaggle_noisy/
 /render api*
 /*api*key*.txt
 /R-*.pdf
+
+# Supabase CLI cache (created when the CLI runs in any folder)
+**/supabase/.temp/
