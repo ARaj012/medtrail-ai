@@ -1,7 +1,7 @@
 // list-grants (owner: Member 3): who can see my record? / whose record can I see?
 //
 // PATIENT: Request {}  Response { "grants": [ { id, patient_id, source ('qr'|'break_glass'), status,
-//          doctor_id, doctor_registration_number, doctor_hospital, reason, created_at, redeemed_at,
+//          doctor_id, doctor_registration_number, doctor_hospital, doctor_name, reason, created_at, redeemed_at,
 //          approved_at, expires_at, revoked_at, scan_before (qr only) } ] }  newest first, max 200.
 //          status: 'waiting_for_scan' | 'waiting_for_nominee' | 'active' | 'expired' | 'revoked'
 // DOCTOR:  Request {}  Response { "grants": [...] }  only the doctor's ACTIVE grants (the patients
@@ -42,9 +42,9 @@ Deno.serve(handle(async (req) => {
   const rows = (data ?? []) as Row[];
 
   const doctorIds = [...new Set(rows.map((g) => g.doctor_id).filter((d): d is string => !!d))];
-  const doctors = new Map<string, { registration_number: string | null; hospital: string | null }>();
+  const doctors = new Map<string, { registration_number: string | null; hospital: string | null; display_name: string | null }>();
   if (doctorIds.length) {
-    const { data: ds, error: dErr } = await db.from("doctors").select("id, registration_number, hospital").in("id", doctorIds);
+    const { data: ds, error: dErr } = await db.from("doctors").select("id, registration_number, hospital, display_name").in("id", doctorIds);
     if (dErr) throw new Error("doctors_lookup_failed");
     for (const d of ds ?? []) doctors.set(d.id, d);
   }
@@ -59,6 +59,7 @@ Deno.serve(handle(async (req) => {
         status: statusOf(g, now),
         doctor_registration_number: doc?.registration_number ?? null,
         doctor_hospital: doc?.hospital ?? null,
+        doctor_name: doc?.display_name ?? null,
         ...(g.source === "qr" ? { scan_before: token_expires_at } : {}),
       };
     }),

@@ -32,7 +32,11 @@ with 400 (bad input, message names the field), 401 (log in again), 403 (not allo
 | `analyze-record` | patient | `language` | `summary_id`, `analysis` (risks, trends, screening) |
 | `summarize-record` | patient | `summary_id` | `patient_summary`, `doctor_summary`, `grounding_status` (can take ~2 min) |
 | `load-demo-data` | patient (empty account) | `{}` | synthetic demo history for demos; 409 if the account has reports |
-| `get-records` | patient / family† / doctor* | `patient_id` (doctor, family) | profile, reports, test results, `qualitative_results`, history, `latest_summary`, `viewer` |
+| `get-records` | patient / family† / doctor* | `patient_id` (doctor, family) | profile, reports, test results, `qualitative_results`, history, `latest_summary`, `viewer`, `doctor_notes` (empty for family), `last_visit` (doctor only) |
+| `doctor-dashboard` | doctor | `{}` | `verified`, `profile`, `patients` (one per patient the doctor may open now: access type and end, age/sex, reports, latest values outside the printed range, new reports since the last visit, notes), `requests` (own emergency requests, 48 h). Each patient summary is in that patient's access log (`dashboard_summary`); unverified → no patient data |
+| `doctor-profile` | doctor | `{}` (read) or `display_name`, `registration_number`, `council`, `hospital` | `profile` (+ `verified`), `verification_reset` — changing name, number or council of a verified doctor removes the verification |
+| `add-doctor-note` | doctor* | `patient_id`, `note` (1-1000) | `id`, `created_at`. Append-only, ≤ 20 per patient per day, logged `note_added` in the same transaction |
+| `admin-doctors` | patient / doctor (admins only, except `status`) | `action`: `status` · `list` · `verify {doctor_id}` · `unverify {doctor_id}` | `is_admin` / `doctors` / `verified`. Admins are rows in `public.admins` (SQL only); no self-verify; verify needs name + number + council; logged with the admin as actor |
 
 \* doctors: verified + patient's consent + audit log (Member 3, see `member3-interface.md`).
 † family mode: a patient sends `patient_id` of a parent who invited them and whose invitation they accepted

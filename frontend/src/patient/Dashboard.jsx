@@ -4,6 +4,7 @@ import { call } from "../api.js";
 import { ErrorBox, ReportLinks, Spinner } from "../ui.jsx";
 import { EmptyState, Skeleton } from "../shell.jsx";
 import RecordsView from "../shared/RecordsView.jsx";
+import DoctorNotes from "../shared/DoctorNotes.jsx";
 import RecordTiles from "../shared/RecordTiles.jsx";
 import AnalysisView, { SummaryText } from "../shared/AnalysisView.jsx";
 import TestChart from "../shared/TestChart.jsx";
@@ -259,6 +260,7 @@ export default function Dashboard({ goTo, userId, autoAnalyze }) {
           />
         </>
       )}
+      <DoctorNotes notes={records.doctor_notes ?? []} hideWhenEmpty />
       <RecordsView records={records} />
       {userId && (
         <p className="small muted">

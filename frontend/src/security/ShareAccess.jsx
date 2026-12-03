@@ -143,6 +143,7 @@ export default function ShareAccess() {
                       <td>
                         {g.doctor_registration_number ? (
                           <>
+                            {g.doctor_name && <div><strong>Dr. {g.doctor_name}</strong></div>}
                             Reg. no. {g.doctor_registration_number}
                             {g.doctor_hospital && <div className="small muted">{g.doctor_hospital}</div>}
                           </>

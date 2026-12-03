@@ -45,6 +45,20 @@ const DB_ERRORS: Record<string, [number, string]> = {
   not_nominee: [403, "You are not a verified nominee for this request."],
   request_not_pending: [409, "This request is no longer waiting (approved, denied or expired)."],
   invalid_input: [400, "approve must be true or false."],
+  // doctor tools (doctor-profile, admin-doctors, add-doctor-note)
+  not_a_doctor: [403, "Only a doctor account can do this."],
+  invalid_name: [400, "Name: 2-80 characters, as in the medical register."],
+  invalid_registration: [400, "Registration number: 2-30 letters, digits, spaces or / . -"],
+  invalid_council: [400, "Council: 2-80 characters, e.g. Karnataka Medical Council."],
+  invalid_hospital: [400, "Hospital: at most 120 characters."],
+  registration_taken: [409, "Another doctor account already uses this registration number."],
+  not_admin: [403, "Only a MedTrail admin can do this."],
+  self_verify: [403, "You cannot verify your own doctor account."],
+  doctor_not_found: [404, "Doctor not found."],
+  profile_incomplete: [409, "This doctor has not filled in name, registration number and council yet."],
+  no_consent: [403, "You need the patient's active consent to do this."],
+  invalid_note: [400, "A note must be 1-1000 characters."],
+  too_many_notes: [429, "At most 20 notes per patient per day."],
 };
 
 /** Calls a security database function; known problems become HttpErrors, others a 500. */

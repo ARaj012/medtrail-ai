@@ -71,3 +71,16 @@ Postman: 22 requests, 30/30 checks (Newman).
 - *Where do the doctor questions and test intervals come from?* `frontend/src/content/doctor-questions.json`:
   paraphrased from MedlinePlus "what to ask your doctor" pages and WHO fact sheets; only two cited intervals
   (ADA 2023 for HbA1c, MedlinePlus for cholesterol). Every other test shows only "last done". Questions, not advice.
+- *How is a doctor verified?* The doctor enters their name as registered, registration number and council
+  (the number is issued by the National Medical Commission or a State Medical Council, not by MedTrail).
+  An admin (a row in `public.admins`, added only with SQL) checks it in the official register and presses
+  Verify on the admin page. No self-verify; changing name, number or council removes the verification
+  until it is checked again; withdrawing it closes every patient record at once. All in the audit log.
+- *What does the doctor dashboard show, and is it logged?* Only patients who gave consent right now: time
+  left, new reports since the doctor's previous visit, and how many latest values are outside the range
+  PRINTED on the report (a plain comparison, not a diagnosis). Each patient summary is written to that
+  patient's access log (`dashboard_summary`); if the log fails, the numbers are not shown.
+- *Can a doctor change or delete a note?* No. `doctor_notes` is append-only (a trigger blocks UPDATE even for
+  the database owner; the service role has no DELETE). A note needs active consent and is logged in the same
+  transaction (`note_added`). The patient sees who wrote it (name, registration number, hospital, never the
+  email); family members do not see notes. `tests/doctor-tools.test.mjs`: 57 checks.

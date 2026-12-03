@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   BookOpen, CreditCard, FileText, HeartHandshake, LayoutDashboard, ListChecks, MessageCircleQuestion, ScrollText, Share2, Siren,
-  Stethoscope, Upload, UserRound, Users,
+  ShieldCheck, Stethoscope, Upload, UserRound, Users,
 } from "lucide-react";
 import { AppShell, PageHeader } from "../shell.jsx";
 import { pick, useLang } from "../i18n.jsx";
@@ -20,6 +20,7 @@ import ShareAccess from "../security/ShareAccess.jsx";
 import Emergency from "../security/Emergency.jsx";
 import AuditLog from "../security/AuditLog.jsx";
 import NomineePanel from "../security/NomineePanel.jsx";
+import AdminDoctors, { useIsAdmin } from "../shared/AdminDoctors.jsx";
 
 // Every page: menu label, icon, page title and ONE sentence that says what the page is for (en / hi / kn).
 export const PAGES = {
@@ -101,6 +102,12 @@ export const PAGES = {
     title: { en: "Health guides", hi: "हेल्थ गाइड", kn: "ಆರೋಗ್ಯ ಮಾರ್ಗದರ್ಶಿಗಳು" },
     desc: { en: "Food and habit tips that may help with the conditions in your records, with their sources.", hi: "आपके रिकॉर्ड की बीमारियों में मदद कर सकने वाले खाने और आदतों के सुझाव, स्रोतों के साथ।", kn: "ನಿಮ್ಮ ದಾಖಲೆಗಳ ಕಾಯಿಲೆಗಳಿಗೆ ಸಹಾಯ ಮಾಡಬಹುದಾದ ಆಹಾರ ಮತ್ತು ಅಭ್ಯಾಸ ಸಲಹೆಗಳು, ಮೂಲಗಳೊಂದಿಗೆ." },
   },
+  admin: {
+    icon: ShieldCheck,
+    label: { en: "Verify doctors", hi: "डॉक्टर सत्यापन", kn: "ವೈದ್ಯರ ಪರಿಶೀಲನೆ" },
+    title: { en: "Verify doctors (admin)", hi: "डॉक्टर सत्यापन (एडमिन)", kn: "ವೈದ್ಯರ ಪರಿಶೀಲನೆ (ಅಡ್ಮಿನ್)" },
+    desc: { en: "Check doctors' registration details and verify their accounts.", hi: "डॉक्टरों का रजिस्ट्रेशन जांचें और उनके खाते सत्यापित करें।", kn: "ವೈದ್ಯರ ನೋಂದಣಿ ವಿವರ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಖಾತೆಗಳನ್ನು ದೃಢೀಕರಿಸಿ." },
+  },
   summary: {
     icon: FileText,
     label: { en: "Doctor summary", hi: "डॉक्टर सारांश", kn: "ವೈದ್ಯರ ಸಾರಾಂಶ" },
@@ -126,8 +133,9 @@ export default function PatientApp({ email, userId }) {
     setViewing(null);
     setNav({ page: p, analyze: !!opts.analyze });
   };
+  const isAdmin = useIsAdmin();
   const meta = PAGES[page];
-  const groups = GROUPS.map((g) => ({
+  const groups = [...GROUPS, ...(isAdmin ? [{ title: { en: "Admin", hi: "एडमिन", kn: "ಅಡ್ಮಿನ್" }, ids: ["admin"] }] : [])].map((g) => ({
     title: pick(g.title, lang),
     items: g.ids.map((id) => ({ id, icon: PAGES[id].icon, label: pick(PAGES[id].label, lang) })),
   }));
@@ -156,6 +164,7 @@ export default function PatientApp({ email, userId }) {
       {page === "card" && <EmergencyCard userId={userId} goTo={goTo} />}
       {page === "summary" && <DoctorSummaryPage goTo={goTo} />}
       {page === "guides" && <HealthGuidesPage goTo={goTo} />}
+      {page === "admin" && isAdmin && <AdminDoctors />}
     </AppShell>
   );
 }

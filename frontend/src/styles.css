@@ -544,3 +544,50 @@ tr.review td:first-child { border-left: 4px solid var(--warn-line); }
 @media print {
   .reminder, .qset { break-inside: avoid; }
 }
+
+/* ---------- Doctor tools (dashboard, changes, notes, profile, admin) ---------- */
+.spacer { flex: 1; }
+select.select-auto { width: auto; min-width: 220px; max-width: 100%; margin: 0; }
+.inline-label { display: inline-block; margin: 0; }
+label.check { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 500; margin: 0; }
+.steps { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.steps li { margin: 0.25rem 0; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 1rem; }
+.form-grid .full { grid-column: 1 / -1; }
+.section-title .badge { margin-left: auto; font-size: 0.8rem; }
+.badge svg { vertical-align: -2px; }
+.verify-card.is-ok { border-left: 4px solid var(--ok); }
+.verify-card.is-wait { border-left: 4px solid var(--warn-line, var(--warn)); }
+
+.hello-card .hello-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
+.hello-card h2 { margin: 0; }
+.hello-card p { margin: 0.2rem 0 0; }
+
+.patient-cards { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.75rem; }
+.patient-card { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.85rem; display: flex; flex-direction: column; gap: 0.6rem; background: var(--surface); }
+.patient-card:hover { border-color: var(--primary); }
+.pc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+.pc-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.pc-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin: 0; }
+.pc-facts dt { color: var(--muted); font-size: 0.75rem; }
+.pc-facts dd { margin: 0; font-weight: 650; }
+.patient-card button { margin-top: auto; align-self: flex-start; }
+
+.changes-controls { margin: 0.25rem 0 0.5rem; }
+.changes-summary { margin: 0.5rem 0; }
+tr.row-flag td { background: var(--bad-bg); }
+.trend { display: inline-flex; align-items: center; gap: 0.2rem; white-space: nowrap; }
+.word-list { margin: 0.5rem 0; padding-left: 1.1rem; }
+.word-list li { margin: 0.3rem 0; }
+
+.note-form textarea { resize: vertical; }
+.note-actions { margin-top: 0.25rem; }
+.note-actions button { margin-top: 0; }
+ol.notes { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.6rem; }
+ol.notes .note-meta { margin: 0 0 0.25rem; }
+ol.notes .note-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 520px) {
+  select.select-auto { min-width: 0; width: 100%; }
+  .pc-facts { grid-template-columns: 1fr 1fr; }
+}

@@ -30,6 +30,8 @@ const ACTIONS = {
   family_upload: "Started a report upload (family)",
   family_read_report: "Read an uploaded report (family)",
   family_confirm_values: "Saved report values (family)",
+  note_added: "Doctor added a visit note",
+  dashboard_summary: "Doctor saw a short summary on their dashboard",
 };
 const WHO = { you: "You", doctor: "Doctor", family: "Family member", nominee: "Emergency contact", system: "MedTrail" };
 const PAGE = 50;

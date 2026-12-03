@@ -29,11 +29,13 @@ migrations in their own files in `supabase/migrations/`.
 | Table | Key | Purpose |
 |---|---|---|
 | `patients` | `id` = auth user id | age, sex, pregnant, height, weight, latest BP, blood group, emergency flag. No names/phones/addresses. |
-| `doctors` | `id` = auth user id | registration number, hospital, `verified` (false until checked) |
+| `doctors` | `id` = auth user id | name as registered, registration number, council, hospital, `verified` (false until an admin checks) |
 | `reports` | `report_id` (text, `R-xxxxxxxxxxxx`) | one uploaded document; `file_path` in the bucket; `status` uploaded → processing → extracted → confirmed / failed |
 | `test_results` | (`report_id`, `test_name`) | **exactly** the team data contract |
 | `qualitative_results` | (`report_id`, `test_name`) | Positive / Negative tests (Malaria, Dengue NS1, Widal …): `result` positive / negative / equivocal as printed, `detail` (titre, species) |
 | `family_links` | `id` | family mode: a patient lets a family member (own patient account) see, and if allowed upload, their records |
+| `doctor_notes` | `id` | visit notes by a doctor with consent; append-only (no edit or delete), shown to the patient and doctors with consent, not to family |
+| `admins` | `user_id` | MedTrail admins who verify doctors (added only with SQL) |
 | `summaries` | `id` | ML analysis (jsonb), patient and doctor summaries, source report ids, grounding status, `summary_status` |
 | `conditions`, `medications`, `allergies`, `bp_readings` | `id` | history items, each with its `report_id` (team proposal) |
 | `access_grants`, `audit_log`, `nominees` | — | designed by Member 3 |
@@ -78,6 +80,10 @@ Errors look like `{"error": "<code>", "message": "<readable text>"}`.
 | `process-report` | patient (own report) / family member with upload rights | `report_id`, `patient_id` (family) | `source` (`ocr`/`mock`), `method`, `report_date`, `lab_name`, `test_results` (+ `raw_name`, `confidence`, `needs_review`), `qualitative_results`, `diagnoses`, `unmatched_lines`, `warnings` (not saved yet) | deployed |
 | `confirm-values` | patient (own report) / family member with upload rights | `report_id`, `test_results` (edited list), optional `qualitative_results`, `conditions`, `patient_id` (family) | `saved`, `qualitative_saved`, `conditions_saved`, `status: confirmed` | deployed |
 | `manage-family` | patient | `action` list / invite / set_upload / end / accept / decline | `i_share`, `shared_with_me` | new (Dec 2026) |
+| `doctor-dashboard` | doctor | `{}` | `verified`, `profile`, `patients` (access left, values outside the printed range, new since last visit), `requests` | new (Dec 2026) |
+| `doctor-profile` | doctor | `{}` or `display_name`, `registration_number`, `council`, `hospital` | `profile`, `verification_reset` | new (Dec 2026) |
+| `add-doctor-note` | verified doctor with consent | `patient_id`, `note` | `id`, `created_at` | new (Dec 2026) |
+| `admin-doctors` | admins (`status` for anyone) | `action` status / list / verify / unverify | `is_admin`, `doctors`, `verified` | new (Dec 2026) |
 | `check-duplicates` | patient (own) / verified doctor with consent | `planned_tests`, `patient_id` (doctor) | checker answer, see `../ocr-service/README.md` | deployed; needs the hosted OCR service. Doctors need Member 3's `doctor_has_access(p_doctor, p_patient)`; refused until it exists |
 | `update-profile` | patient | profile fields (any subset; `{}` only reads) | `profile` | deployed |
 | `add-visit-record` | patient | `report_date`, `conditions`, `medications`, `allergies`, `bp_readings` | `report_id`, `saved` (all or nothing) | deployed |
@@ -112,6 +118,8 @@ Local tests (need `npx supabase start` and `npx supabase functions serve`):
 | `node tests/diagnosis.test.mjs` | 10 | `USE_MOCK_OCR=false` and the OCR container on port 8001 |
 | `node tests/words.test.mjs` | 19 | Positive/Negative tests; `USE_MOCK_OCR=false` and the OCR container on port 8001 |
 | `node tests/family.test.mjs` | 33 | family mode; `USE_MOCK_OCR=false` and the OCR container on port 8001 |
+| `node tests/doctor-tools.test.mjs` | 57 | doctor dashboard, profile, notes, admin verification; `MEDTRAIL_DEMO_DATA=true` |
+| `node tests/online-doctor-tools.test.mjs` | 17 | the LIVE project: doctor tools (creates and deletes 3 synthetic accounts and a test admin row) |
 | `node tests/online.test.mjs` | 44 | the LIVE project (creates and deletes 4 synthetic accounts; includes family mode and Positive/Negative) |
 
 Local containers (from the repository root; the keys come from gitignored `.env` files):

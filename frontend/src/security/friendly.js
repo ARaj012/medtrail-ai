@@ -27,6 +27,16 @@ export const FRIENDLY = {
   self_nominee: "You cannot add your own email as an emergency contact.",
   grant_not_found: "This access was not found (it may be gone already).",
   nominee_not_found: "This emergency contact was not found.",
+  // Doctor tools (doctor-profile, add-doctor-note, admin-doctors)
+  registration_taken: "Another doctor account already uses this registration number. Check the number, or contact the MedTrail admin.",
+  invalid_registration: "The registration number looks wrong: use only letters, digits, spaces and / . - (2-30 characters).",
+  invalid_name: "Enter your name as it appears in the medical register (2-80 characters).",
+  invalid_council: "Enter the council that registered you, e.g. Karnataka Medical Council.",
+  invalid_note: "A note must be between 1 and 1000 characters.",
+  too_many_notes: "You have added 20 notes for this patient today, which is the daily limit.",
+  not_admin: "Only a MedTrail admin can do this.",
+  self_verify: "You cannot verify your own doctor account. Another admin must do it.",
+  profile_incomplete: "This doctor has not filled in name, registration number and council yet, so they cannot be verified.",
   // Family mode (manage-family)
   no_family_access: "You do not have family access for this. The family member can change it on their Family page.",
   already_invited: "This person is already invited or already has access.",

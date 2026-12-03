@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { FileText, FolderOpen, ListChecks, Printer, QrCode, Search, Sparkles, Users } from "lucide-react";
+import { FileText, FolderOpen, LayoutDashboard, ListChecks, Printer, QrCode, Search, ShieldCheck, Sparkles, UserRound, Users } from "lucide-react";
 import { call } from "../api.js";
 import { Disclaimer, ErrorBox } from "../ui.jsx";
 import { AppShell, EmptyState, PageHeader, Skeleton } from "../shell.jsx";
@@ -11,20 +11,29 @@ import PrintSummary from "../shared/PrintSummary.jsx";
 import AnalysisView, { SummaryText } from "../shared/AnalysisView.jsx";
 import DoctorConsent from "../security/DoctorConsent.jsx";
 import NomineePanel from "../security/NomineePanel.jsx";
+import DoctorNotes from "../shared/DoctorNotes.jsx";
+import AdminDoctors, { useIsAdmin } from "../shared/AdminDoctors.jsx";
+import DoctorDashboard from "./DoctorDashboard.jsx";
+import DoctorProfile from "./DoctorProfile.jsx";
+import ChangesSince from "./ChangesSince.jsx";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const PAGES = {
+  home: { label: "Dashboard", icon: LayoutDashboard, title: "Doctor dashboard", desc: "Patients you can open now, how long your access lasts, what is new and what is outside the lab range." },
   find: { label: "Find a patient", icon: QrCode, title: "Find a patient", desc: "Scan the patient's QR code, pick a patient you can open now, or type a patient ID." },
   record: { label: "Patient record", icon: FolderOpen, title: "Patient record", desc: "The open patient's results over time, latest analysis and full history." },
   summary: { label: "Doctor summary", icon: FileText, title: "Doctor summary", desc: "One printable A4 page with the open patient's latest values, history and risk estimates." },
   tests: { label: "Repeat-test check", icon: ListChecks, title: "Repeat-test check", desc: "Before ordering tests, see when the open patient last had each one." },
+  profile: { label: "My profile", icon: UserRound, title: "My profile and verification", desc: "Your registration details and whether an admin has verified them." },
+  admin: { label: "Verify doctors", icon: ShieldCheck, title: "Verify doctors (admin)", desc: "Check doctors' registration details and verify their accounts." },
   contacts: { label: "Contacts", icon: Users, title: "I am an emergency contact", desc: "Approve or deny emergency requests for people who chose you as their contact." },
 };
 const NEED_PATIENT = "Open a patient's record first";
 
 export default function DoctorApp({ email }) {
-  const [page, setPage] = useState("find");
+  const [page, setPage] = useState("home");
+  const isAdmin = useIsAdmin();
   const [input, setInput] = useState("");
   const [patientId, setPatientId] = useState(null);
   const [records, setRecords] = useState(null);
@@ -50,9 +59,10 @@ export default function DoctorApp({ email }) {
   }, []);
 
   const groups = [
-    { title: "Patients", items: ["find", "record", "summary"].map((id) => ({ id, ...PAGES[id], disabled: id !== "find" && !records, disabledHint: NEED_PATIENT })) },
+    { title: "Patients", items: ["home", "find", "record", "summary"].map((id) => ({ id, ...PAGES[id], disabled: ["record", "summary"].includes(id) && !records, disabledHint: NEED_PATIENT })) },
     { title: "Tools", items: [{ id: "tests", ...PAGES.tests, disabled: !records, disabledHint: NEED_PATIENT }] },
-    { title: "Safety", items: [{ id: "contacts", ...PAGES.contacts }] },
+    { title: "Account and safety", items: [{ id: "profile", ...PAGES.profile }, { id: "contacts", ...PAGES.contacts }] },
+    ...(isAdmin ? [{ title: "Admin", items: [{ id: "admin", ...PAGES.admin }] }] : []),
   ];
   const meta = PAGES[page];
   const latest = records?.latest_summary;
@@ -86,6 +96,14 @@ export default function DoctorApp({ email }) {
       </PageHeader>
 
       {page === "contacts" && <NomineePanel />}
+      {page === "profile" && <DoctorProfile />}
+      {page === "admin" && isAdmin && <AdminDoctors />}
+      {page === "home" && (
+        <>
+          <DoctorDashboard onOpen={open} goTo={setPage} opening={busy} />
+          <ErrorBox error={error} />
+        </>
+      )}
 
       {page === "find" && (
         <>
@@ -115,7 +133,7 @@ export default function DoctorApp({ email }) {
         </>
       )}
 
-      {page !== "find" && page !== "contacts" && !records && (
+      {["record", "summary", "tests"].includes(page) && !records && (
         <EmptyState
           icon={FolderOpen}
           title="No patient open"
@@ -133,6 +151,12 @@ export default function DoctorApp({ email }) {
         <>
           {patientBar}
           <RecordTiles records={records} />
+          <ChangesSince key={`changes-${patientId}`} records={records} />
+          <DoctorNotes
+            notes={records.doctor_notes ?? []}
+            patientId={patientId}
+            onAdded={(n) => setRecords((r) => ({ ...r, doctor_notes: [n, ...(r.doctor_notes ?? [])] }))}
+          />
           {(records.test_results ?? []).length > 0 && <TestChart key={patientId} testResults={records.test_results} reports={records.reports} />}
           {latest?.analysis ? (
             <section className="card" aria-labelledby="doc-an">
