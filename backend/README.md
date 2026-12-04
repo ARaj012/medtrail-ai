@@ -131,7 +131,7 @@ Local tests (need `npx supabase start` and `npx supabase functions serve`):
 | `node tests/doctor-visits.test.mjs` | 34 | visit log, walk-ins, monthly report |
 | `node tests/symptoms-followups.test.mjs` | 57 | symptom diary and photos, follow-ups, reminder emails (local Mailpit), doctor upload with consent |
 | `node tests/my-data.test.mjs` | 26 | download my data, delete my account (patient and doctor), nothing left behind |
-| `node tests/online-doctor-tools.test.mjs` | 28 | the LIVE project: doctor tools (creates and deletes 3 synthetic accounts and a test admin row) |
+| `node tests/online-doctor-tools.test.mjs` | 31 | the LIVE project: doctor tools (creates and deletes 3 synthetic accounts and a test admin row) |
 | `node tests/online.test.mjs` | 44 | the LIVE project (creates and deletes 4 synthetic accounts; includes family mode and Positive/Negative) |
 
 Local containers (from the repository root; the keys come from gitignored `.env` files):
