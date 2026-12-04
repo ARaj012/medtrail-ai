@@ -38,6 +38,7 @@ export const FRIENDLY = {
   self_verify: "You cannot verify your own doctor account. Another admin must do it.",
   profile_incomplete: "This doctor has not filled in name, registration number and council yet, so they cannot be verified.",
   too_many_follow_ups: "There are already 20 upcoming follow-ups. Mark some as done or cancel them first.",
+  confirm_required: "Type DELETE in the box to confirm.",
   not_pending: "This follow-up is already done or cancelled.",
   // Family mode (manage-family)
   no_family_access: "You do not have family access for this. The family member can change it on their Family page.",

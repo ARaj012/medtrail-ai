@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { CalendarCheck, FileText, FolderOpen, LayoutDashboard, ListChecks, Printer, QrCode, Search, ShieldCheck, Sparkles, UserRound, Users } from "lucide-react";
+import { CalendarCheck, Database, FileText, FolderOpen, LayoutDashboard, ListChecks, Printer, QrCode, Search, ShieldCheck, Sparkles, UserRound, Users } from "lucide-react";
 import { call } from "../api.js";
 import { Disclaimer, ErrorBox } from "../ui.jsx";
 import { AppShell, EmptyState, PageHeader, Skeleton } from "../shell.jsx";
@@ -17,6 +17,7 @@ import DoctorDashboard from "./DoctorDashboard.jsx";
 import DoctorProfile from "./DoctorProfile.jsx";
 import ChangesSince from "./ChangesSince.jsx";
 import DoctorVisits from "./DoctorVisits.jsx";
+import MyData from "../shared/MyData.jsx";
 import { DoctorFollowUp, DoctorSymptoms, DoctorUpload } from "./DoctorPatientTools.jsx";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -30,6 +31,7 @@ const PAGES = {
   visits: { label: "My visits", icon: CalendarCheck, title: "My visits and monthly report", desc: "Every patient you saw, by month: MedTrail visits are added automatically, walk-ins you count yourself. No names, no health data." },
   profile: { label: "My profile", icon: UserRound, title: "My profile and verification", desc: "Your registration details and whether an admin has verified them." },
   admin: { label: "Verify doctors", icon: ShieldCheck, title: "Verify doctors (admin)", desc: "Check doctors' registration details and verify their accounts." },
+  mydata: { label: "My data", icon: Database, title: "My data", desc: "Download everything MedTrail keeps about you, or delete your doctor account." },
   contacts: { label: "Contacts", icon: Users, title: "I am an emergency contact", desc: "Approve or deny emergency requests for people who chose you as their contact." },
 };
 const NEED_PATIENT = "Open a patient's record first";
@@ -64,7 +66,7 @@ export default function DoctorApp({ email }) {
   const groups = [
     { title: "Patients", items: ["home", "visits", "find", "record", "summary"].map((id) => ({ id, ...PAGES[id], disabled: ["record", "summary"].includes(id) && !records, disabledHint: NEED_PATIENT })) },
     { title: "Tools", items: [{ id: "tests", ...PAGES.tests, disabled: !records, disabledHint: NEED_PATIENT }] },
-    { title: "Account and safety", items: [{ id: "profile", ...PAGES.profile }, { id: "contacts", ...PAGES.contacts }] },
+    { title: "Account and safety", items: [{ id: "profile", ...PAGES.profile }, { id: "contacts", ...PAGES.contacts }, { id: "mydata", ...PAGES.mydata }] },
     ...(isAdmin ? [{ title: "Admin", items: [{ id: "admin", ...PAGES.admin }] }] : []),
   ];
   const meta = PAGES[page];
@@ -101,6 +103,7 @@ export default function DoctorApp({ email }) {
       {page === "contacts" && <NomineePanel />}
       {page === "profile" && <DoctorProfile />}
       {page === "visits" && <DoctorVisits />}
+      {page === "mydata" && <MyData role="doctor" />}
       {page === "admin" && isAdmin && <AdminDoctors />}
       {page === "home" && (
         <>

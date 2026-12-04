@@ -107,3 +107,10 @@ Postman: 22 requests, 30/30 checks (Newman).
   pg_cron calls send-reminders through pg_net with a key that was generated inside the database; it emails the
   day before and on the day (Gmail SMTP, port 465), once each, without any health details.
   `tests/symptoms-followups.test.mjs`: 57 checks, including real emails into the local test inbox.
+- *Can a user get or delete their data (DPDP Act 2023)?* Yes, on the "My data" page. Download: one JSON file
+  with every table about them plus 1-hour links to their files (QR token hashes and doctors' emails left out),
+  logged as `data_exported`. Delete: type DELETE, then the files are removed and the login account is deleted;
+  every linked row goes with it through ON DELETE CASCADE, including their own append-only access log (the
+  trigger allows exactly this case). Kept on purpose: a doctor's notes stay with the patient after the doctor
+  leaves, a doctor's visit stays as a count without a code, and one anonymous `account_erased` line.
+  `tests/my-data.test.mjs`: 26 checks, including "no row about the patient is left in any table".

@@ -92,6 +92,7 @@ Errors look like `{"error": "<code>", "message": "<readable text>"}`.
 | `manage-symptoms` | patient (write); family / doctor with consent (read, logged) | `action` list / add / photo_upload / photo_link / resolve / delete | `entries`, `entry`, upload token, 5-minute photo link | new (Dec 2026) |
 | `manage-follow-ups` | doctor with consent (set, cancel own); patient (own); family (read) | `action` list / add (`days` or `due_date`) / done / cancel / set_email | `follow_ups` (doctor name) | new (Dec 2026) |
 | `send-reminders` | the database scheduler only (`x-cron-key`) | `{}` or `{dry_run: true}` | counts; emails have no health details | new (Dec 2026); needs SMTP secrets |
+| `my-data` | patient / doctor (own data only) | `action` export / delete (`confirm: "DELETE"`) | export: everything about you + 1-hour file links; delete: files, then the login account (database cascade) | new (Dec 2026, DPDP right to access and erasure) |
 | `check-duplicates` | patient (own) / verified doctor with consent | `planned_tests`, `patient_id` (doctor) | checker answer, see `../ocr-service/README.md` | deployed; needs the hosted OCR service. Doctors need Member 3's `doctor_has_access(p_doctor, p_patient)`; refused until it exists |
 | `update-profile` | patient | profile fields (any subset; `{}` only reads) | `profile` | deployed |
 | `add-visit-record` | patient | `report_date`, `conditions`, `medications`, `allergies`, `bp_readings` | `report_id`, `saved` (all or nothing) | deployed |
@@ -129,6 +130,7 @@ Local tests (need `npx supabase start` and `npx supabase functions serve`):
 | `node tests/doctor-tools.test.mjs` | 57 | doctor dashboard, profile, notes, admin verification; `MEDTRAIL_DEMO_DATA=true` |
 | `node tests/doctor-visits.test.mjs` | 34 | visit log, walk-ins, monthly report |
 | `node tests/symptoms-followups.test.mjs` | 57 | symptom diary and photos, follow-ups, reminder emails (local Mailpit), doctor upload with consent |
+| `node tests/my-data.test.mjs` | 26 | download my data, delete my account (patient and doctor), nothing left behind |
 | `node tests/online-doctor-tools.test.mjs` | 28 | the LIVE project: doctor tools (creates and deletes 3 synthetic accounts and a test admin row) |
 | `node tests/online.test.mjs` | 44 | the LIVE project (creates and deletes 4 synthetic accounts; includes family mode and Positive/Negative) |
 

@@ -41,6 +41,7 @@ const ACTIONS = {
   family_view_symptom_photo: "Opened a symptom photo (family)",
   family_view_follow_ups: "Viewed the follow-ups (family)",
   follow_up_set: "Doctor set a follow-up visit",
+  data_exported: "You downloaded your data",
   follow_up_cancelled: "Doctor cancelled a follow-up visit",
   dashboard_summary: "Doctor saw a short summary on their dashboard",
 };

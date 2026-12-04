@@ -103,6 +103,19 @@ try {
   r = await fn("create-upload", doctor.token, { content_type: "application/pdf", patient_id: patient.id });
   check("doctor with consent can start an upload for the patient", r.status === 200 && r.body?.file_path?.startsWith(patient.id), JSON.stringify(r.body));
   if (r.body?.report_id) await fetch(`${API}/rest/v1/reports?report_id=eq.${r.body.report_id}`, { method: "DELETE", headers: admin });
+  // My data: download, then a throwaway patient deletes their own account
+  r = await fn("my-data", patient.token, { action: "export" });
+  check("patient downloads their data (reports, notes, symptoms, follow-ups)", r.status === 200 && r.body.account?.id === patient.id &&
+    r.body.data?.reports?.length >= 12 && r.body.data?.doctor_notes?.length === 1 && r.body.data?.symptom_entries?.length === 1, JSON.stringify(r.body).slice(0, 200));
+  const gone = await makeUser("patient");
+  await fn("load-demo-data", gone.token, {});
+  r = await fn("my-data", gone.token, { action: "delete" });
+  check("delete without typing DELETE is refused (400)", r.status === 400);
+  r = await fn("my-data", gone.token, { action: "delete", confirm: "DELETE" });
+  const still = await (await fetch(`${API}/rest/v1/reports?patient_id=eq.${gone.id}&select=report_id`, { headers: admin })).json();
+  const acct = await fetch(`${API}/auth/v1/admin/users/${gone.id}`, { headers: admin });
+  check("throwaway patient deletes the account: login and all reports gone", r.status === 200 && r.body.deleted === true && still.length === 0 && acct.status === 404,
+    `${r.status} ${still.length} ${acct.status}`);
   r = await fn("admin-doctors", boss.token, { action: "unverify", doctor_id: doctor.id });
   r = await fn("get-records", doctor.token, { patient_id: patient.id });
   check("after withdrawal the doctor is refused (403 not_verified)", r.status === 403 && r.body?.error === "not_verified");

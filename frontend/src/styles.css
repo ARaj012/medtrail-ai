@@ -695,3 +695,12 @@ input.days-input { width: 80px; margin: 0; }
   .countdown-num { width: 58px; height: 58px; font-size: 1.6rem; }
   .quick-days { flex-wrap: wrap; }
 }
+
+/* ---------- My data ---------- */
+.danger-card { border-left: 5px solid var(--bad); }
+.del-form { align-items: flex-end; }
+.del-form label { margin-top: 0; }
+.del-form input { margin: 0; }
+.del-form button { margin-top: 0; }
+ul.file-links { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+ul.file-links li { margin: 0.2rem 0; overflow-wrap: anywhere; }

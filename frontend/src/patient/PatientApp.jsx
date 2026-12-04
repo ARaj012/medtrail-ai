@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   BookOpen, CreditCard, FileText, HeartHandshake, LayoutDashboard, ListChecks, MessageCircleQuestion, ScrollText, Share2, Siren,
-  CalendarClock, ShieldCheck, Stethoscope, Thermometer, Upload, UserRound, Users,
+  CalendarClock, Database, ShieldCheck, Stethoscope, Thermometer, Upload, UserRound, Users,
 } from "lucide-react";
 import { AppShell, PageHeader } from "../shell.jsx";
 import { pick, useLang } from "../i18n.jsx";
@@ -23,6 +23,7 @@ import NomineePanel from "../security/NomineePanel.jsx";
 import AdminDoctors, { useIsAdmin } from "../shared/AdminDoctors.jsx";
 import Symptoms from "./Symptoms.jsx";
 import FollowUps from "./FollowUps.jsx";
+import MyData from "../shared/MyData.jsx";
 
 // Every page: menu label, icon, page title and ONE sentence that says what the page is for (en / hi / kn).
 export const PAGES = {
@@ -116,6 +117,12 @@ export const PAGES = {
     title: { en: "Health guides", hi: "हेल्थ गाइड", kn: "ಆರೋಗ್ಯ ಮಾರ್ಗದರ್ಶಿಗಳು" },
     desc: { en: "Food and habit tips that may help with the conditions in your records, with their sources.", hi: "आपके रिकॉर्ड की बीमारियों में मदद कर सकने वाले खाने और आदतों के सुझाव, स्रोतों के साथ।", kn: "ನಿಮ್ಮ ದಾಖಲೆಗಳ ಕಾಯಿಲೆಗಳಿಗೆ ಸಹಾಯ ಮಾಡಬಹುದಾದ ಆಹಾರ ಮತ್ತು ಅಭ್ಯಾಸ ಸಲಹೆಗಳು, ಮೂಲಗಳೊಂದಿಗೆ." },
   },
+  mydata: {
+    icon: Database,
+    label: { en: "My data", hi: "मेरा डेटा", kn: "ನನ್ನ ಡೇಟಾ" },
+    title: { en: "My data", hi: "मेरा डेटा", kn: "ನನ್ನ ಡೇಟಾ" },
+    desc: { en: "Download everything MedTrail keeps about you, or delete your account and all your data.", hi: "MedTrail में आपकी सारी जानकारी डाउनलोड करें, या खाता और सारा डेटा मिटाएँ।", kn: "MedTrail ನಿಮ್ಮ ಬಗ್ಗೆ ಇಟ್ಟಿರುವುದನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ, ಅಥವಾ ಖಾತೆ ಮತ್ತು ಎಲ್ಲಾ ಡೇಟಾ ಅಳಿಸಿ." },
+  },
   admin: {
     icon: ShieldCheck,
     label: { en: "Verify doctors", hi: "डॉक्टर सत्यापन", kn: "ವೈದ್ಯರ ಪರಿಶೀಲನೆ" },
@@ -132,7 +139,7 @@ export const PAGES = {
 
 const GROUPS = [
   { title: { en: "My health", hi: "मेरी सेहत", kn: "ನನ್ನ ಆರೋಗ್ಯ" }, ids: ["dashboard", "symptoms", "followups", "upload", "visit", "profile"] },
-  { title: { en: "Family, sharing and safety", hi: "परिवार, साझा और सुरक्षा", kn: "ಕುಟುಂಬ, ಹಂಚಿಕೆ ಮತ್ತು ಸುರಕ್ಷತೆ" }, ids: ["family", "share", "emergency", "contacts", "log"] },
+  { title: { en: "Family, sharing and safety", hi: "परिवार, साझा और सुरक्षा", kn: "ಕುಟುಂಬ, ಹಂಚಿಕೆ ಮತ್ತು ಸುರಕ್ಷತೆ" }, ids: ["family", "share", "emergency", "contacts", "log", "mydata"] },
   { title: { en: "Tools", hi: "टूल", kn: "ಸಾಧನಗಳು" }, ids: ["questions", "guides", "duplicates", "card", "summary"] },
 ];
 
@@ -181,6 +188,7 @@ export default function PatientApp({ email, userId }) {
       {page === "admin" && isAdmin && <AdminDoctors />}
       {page === "symptoms" && <Symptoms goTo={goTo} />}
       {page === "followups" && <FollowUps />}
+      {page === "mydata" && <MyData role="patient" />}
     </AppShell>
   );
 }
