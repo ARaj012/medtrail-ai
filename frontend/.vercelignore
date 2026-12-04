@@ -1,0 +1,8 @@
+# Never upload secrets, local builds or large docs to Vercel (it builds from source itself)
+.env
+.env.*
+*.env.local
+node_modules
+dist
+docs
+supabase
