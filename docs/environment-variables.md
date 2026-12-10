@@ -1,6 +1,6 @@
 # Shared environment-variable list (all components)
 
-Maintained by Member 2. **Names only, never values.** Real values live in gitignored `.env` files or in the
+**Names only, never values.** Real values live in gitignored `.env` files or in the
 platform secret stores. `.env.example` files hold placeholders.
 
 | Variable | Used by | Local (gitignored file) | Online (secret store) |

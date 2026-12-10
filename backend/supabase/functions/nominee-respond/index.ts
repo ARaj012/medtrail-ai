@@ -1,4 +1,4 @@
-// nominee-respond (owner: Member 3): used by a NOMINEE after logging in with an email code.
+// nominee-respond: used by a NOMINEE after logging in with an email code.
 // Any MedTrail account works (a nominee who logs in for the first time gets an empty patient
 // account); what counts is that the login proves they own the nominee email address.
 //

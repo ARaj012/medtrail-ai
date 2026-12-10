@@ -1,4 +1,4 @@
-// Positive / Negative ("qualitative") test results (owner: Member 2).
+// Positive / Negative ("qualitative") test results.
 // The SAME list of test names is used by the OCR service (ocr-service/app/qualitative.py) and the
 // website (frontend/src/content/test-groups.json, group "infection"). Change all three together.
 

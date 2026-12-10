@@ -42,3 +42,6 @@ ocr-service/test-data/kaggle_noisy/
 
 # Supabase CLI cache (created when the CLI runs in any folder)
 **/supabase/.temp/
+
+# Team presentation material: kept locally, not published
+docs/member-guides/

@@ -1,4 +1,4 @@
-# Member 3 module: security, consent, emergency access, audit
+# Security module: security, consent, emergency access, audit
 
 Status: **built, tested on the LOCAL stack, and live online** (migrations pushed, functions deployed). The backend's doctor path now
 works: a verified doctor with the patient's QR consent (or an approved emergency session) sees the record,
@@ -87,7 +87,7 @@ Codes the website should handle: `not_verified`, `invalid_token`, `too_many_pend
 `no_nominee`, `already_pending`, `already_has_access`, `not_nominee`, `request_not_pending`,
 `too_many_nominees`, `already_added`, `self_nominee`, `grant_not_found`, `nominee_not_found`.
 
-Audit actions: `view_records`, `view_file`, `check_duplicates` (written by Member 2's functions),
+Audit actions: `view_records`, `view_file`, `check_duplicates` (written by the backend functions),
 `grant_created`, `grant_redeemed`, `grant_revoked`, `nominee_added`, `nominee_removed`, `nominee_verified`,
 `break_glass_requested`, `break_glass` (approved), `break_glass_denied`, `doctor_verified`, `doctor_unverified`.
 

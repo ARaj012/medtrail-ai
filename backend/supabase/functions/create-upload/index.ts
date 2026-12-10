@@ -1,4 +1,4 @@
-// create-upload: step 1 of the upload pipeline (owner: Member 2).
+// create-upload: step 1 of the upload pipeline.
 //
 // Who:   a logged-in PATIENT, a family member allowed to upload for them, or a VERIFIED DOCTOR with the patient's active consent ("patient_id").
 // Does:  creates a row in `reports` (status 'uploaded') and returns a one-time signed

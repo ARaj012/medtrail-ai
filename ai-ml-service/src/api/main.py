@@ -1,5 +1,5 @@
 """
-MedTrail ML/AI service (Member 5): risk estimates, trends, screening and AI summaries over HTTP.
+MedTrail ML/AI service: risk estimates, trends, screening and AI summaries over HTTP.
 
 Start it from the project folder:
     uvicorn src.api.main:app --reload
@@ -52,12 +52,12 @@ app = FastAPI(
                500: {"model": ErrorResponse, "description": "Unexpected error (no patient data is returned)"}},
 )
 
-# The frontend (Member 4) and backend (Member 2) may run on other ports during development
+# The frontend and backend may run on other ports during development
 origins = os.getenv("MEDTRAIL_CORS_ORIGINS", "http://localhost:3000,http://localhost:5173,http://127.0.0.1:5500")
 app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in origins.split(",") if o.strip()],
                    allow_methods=["GET", "POST"], allow_headers=["*"])
 
-# Service key (agreed with Member 2): when MEDTRAIL_SERVICE_KEY is set (always on the deployed service),
+# Service key (agreed with the backend): when MEDTRAIL_SERVICE_KEY is set (always on the deployed service),
 # every analysis endpoint needs the header X-Service-Key with that value. /health and /docs stay open.
 # When it is not set (local development, tests) the endpoints stay open; /health shows which mode is on.
 PROTECTED_PREFIXES = ("/ml/", "/ai/", "/analyze")

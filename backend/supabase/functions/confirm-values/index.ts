@@ -1,4 +1,4 @@
-// confirm-values: step 3 of the upload pipeline (owner: Member 2).
+// confirm-values: step 3 of the upload pipeline.
 //
 // Who:   a logged-in PATIENT, for one of THEIR OWN reports, or a family member allowed to upload (or a VERIFIED DOCTOR with the patient's active consent, logged as doctor_*)
 //        for that patient ("patient_id", see _shared/patient-access.ts).

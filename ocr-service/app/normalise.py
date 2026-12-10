@@ -1,4 +1,4 @@
-"""Test-name and unit normalisation (Member 4).
+"""Test-name and unit normalisation.
 
 match_test_name("Haemoglobin") -> ("Hemoglobin", 1.0)
 match_test_name("Hemoglobn")   -> ("Hemoglobin", 0.9x)   (OCR typo, fuzzy match)
@@ -25,7 +25,7 @@ from .standard_tests import ALL_UNITS, DIPSTICK_TESTS
 
 # ---------------------------------------------------------------------------
 # Aliases. The first four groups (Hb/HGB/Haemoglobin, ALT, AST) come from the project
-# document; the rest are common spellings on Indian lab reports added by Member 4.
+# document; the rest are common spellings on Indian lab reports added for this project.
 # Keys are written in the normalised form produced by _clean().
 # ---------------------------------------------------------------------------
 _ALIASES: dict[str, list[str]] = {
@@ -268,8 +268,8 @@ def normalise_unit(raw_unit: str | None, standard: str) -> tuple[str | None, str
     return unit, None
 
 
-# Urine dipstick grades -> numbers (the convention of the CKD dataset Member 5's model uses).
-# ASSUMPTION to confirm with Member 5: Nil/Negative = 0, + = 1, ++ = 2, +++ = 3, ++++ = 4.
+# Urine dipstick grades -> numbers (the convention of the CKD dataset the ML service's model uses).
+# ASSUMPTION (matches the CKD dataset convention): Nil/Negative = 0, + = 1, ++ = 2, +++ = 3, ++++ = 4.
 # "Trace" has no agreed number, so it is NOT converted (left for the patient to check).
 _DIPSTICK = {"nil": 0, "negative": 0, "neg": 0, "absent": 0, "+": 1, "1+": 1, "++": 2, "2+": 2,
              "+++": 3, "3+": 3, "++++": 4, "4+": 4}

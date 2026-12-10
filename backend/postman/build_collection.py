@@ -1,4 +1,4 @@
-"""Builds the MedTrail Postman collection and environments (Member 2, integration lead).
+"""Builds the MedTrail Postman collection and environments.
 Run from backend/postman:  python build_collection.py
 Writes medtrail.postman_collection.json, medtrail-local.postman_environment.json,
 medtrail-online.postman_environment.json. Environments hold PLACEHOLDERS only, never keys.
@@ -110,7 +110,7 @@ analysis = {"name": "3. Analysis and summaries", "item": [
     request("check-duplicates", "POST", fn("check-duplicates"), {"planned_tests": ["HbA1c", "Serum Creatinine"]},
             events=tests(status(200),
                          "pm.test('doctor decides', () => pm.expect(pm.response.json().note).to.eql('The doctor decides whether to reuse a result.'));"),
-            description="Doctors also send patient_id; they need the patient's consent (Member 3)."),
+            description="Doctors also send patient_id; they need the patient's consent."),
     request("analyze-record (fast)", "POST", fn("analyze-record"), {"language": "en"},
             events=tests(status(200), "pm.environment.set('summary_id', pm.response.json().summary_id);")),
     request("summarize-record (Gemini, up to ~2 min)", "POST", fn("summarize-record"), body={},
@@ -118,7 +118,7 @@ analysis = {"name": "3. Analysis and summaries", "item": [
             events=tests(status(200), "pm.test('done', () => pm.expect(pm.response.json().summary_status).to.eql('done'));")),
     request("get-records (dashboard)", "POST", fn("get-records"), {},
             events=tests(status(200), "pm.test('has the summary', () => pm.expect(pm.response.json().latest_summary.summary_status).to.eql('done'));"),
-            description="Doctors send {\"patient_id\": \"...\"} and need consent (Member 3)."),
+            description="Doctors send {\"patient_id\": \"...\"} and need consent."),
 ]}
 
 locked = {"name": "4. Locked doors (must fail)", "item": [

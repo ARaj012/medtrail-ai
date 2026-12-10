@@ -1,4 +1,4 @@
-"""OCR accuracy on the labelled synthetic test set (Member 4).
+"""OCR accuracy on the labelled synthetic test set.
 
 Run (inside the Docker image, from ocr-service/), after make_synthetic_reports:
     python -m tools.evaluate

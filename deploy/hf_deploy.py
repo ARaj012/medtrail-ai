@@ -1,4 +1,4 @@
-"""Deploys the OCR and ML services to Hugging Face Spaces (free CPU, Docker) - Member 2.
+"""Deploys the OCR and ML services to Hugging Face Spaces (free CPU, Docker).
 
 Run from the repository root, after `.venv\\Scripts\\hf.exe auth login` (Write token):
     .venv\\Scripts\\python deploy\\hf_deploy.py upload     # create the Spaces (if needed) and upload code

@@ -1,4 +1,4 @@
-"""MedTrail OCR + duplicate-checker service (Member 4).
+"""MedTrail OCR + duplicate-checker service.
 
 GET  /health             open, no data
 POST /ocr/extract        X-Service-Key required. multipart: file (PDF/JPG/PNG), optional report_date

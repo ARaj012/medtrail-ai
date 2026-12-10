@@ -1,4 +1,4 @@
-// Wake every online MedTrail service before a demo (Member 2). No secrets needed.
+// Wake every online MedTrail service before a demo. No secrets needed.
 // Run from the repository root:   node deploy/wake-up.mjs
 // - Render free services sleep after 15 minutes idle; the first request wakes them (about a minute).
 // - Supabase free pauses after 1 week without activity; this request counts as activity, and the

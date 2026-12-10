@@ -1,5 +1,5 @@
 -- confirm_test_results() now also saves the diagnoses the patient confirmed from the same report
--- (owner: Member 2). Diagnoses come only from what the doctor wrote on the report (OCR), and only
+-- Diagnoses come only from what the doctor wrote on the report (OCR), and only
 -- after the patient ticks them. Same rules as before: one transaction, report must belong to the
 -- patient and must not be confirmed yet; report_id and patient_id come from the SERVER.
 

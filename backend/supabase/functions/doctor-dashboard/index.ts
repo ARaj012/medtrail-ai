@@ -1,4 +1,4 @@
-// doctor-dashboard (owner: Member 2): the doctor's home page in one call.
+// doctor-dashboard: the doctor's home page in one call.
 //
 // Who:      a DOCTOR. An unverified doctor gets only their own profile (no patient data).
 // Request   {}

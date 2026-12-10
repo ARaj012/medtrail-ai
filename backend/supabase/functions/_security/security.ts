@@ -1,4 +1,4 @@
-// Shared helpers for Member 3's security functions (consent, nominees, break-the-glass, audit).
+// Shared helpers for the security module functions (consent, nominees, break-the-glass, audit).
 // Rule: never log request bodies, tokens or emails. Log only short error codes.
 
 import { HttpError } from "../_shared/http.ts";

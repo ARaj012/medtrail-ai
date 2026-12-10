@@ -1,4 +1,4 @@
-// send-reminders (owner: Member 2): follow-up reminder emails, run once a day by a scheduler.
+// send-reminders: follow-up reminder emails, run once a day by a scheduler.
 //
 // Who:      the scheduler only (pg_cron, migration 20261204000300): header "x-cron-key" must equal
 //           app_settings.reminder_cron_key, a random value generated inside the database (no user login).

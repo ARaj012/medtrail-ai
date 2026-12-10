@@ -1,4 +1,4 @@
-// manage-nominees (owner: Member 3): a PATIENT manages emergency contacts (max 3).
+// manage-nominees: a PATIENT manages emergency contacts (max 3).
 // A nominee can approve break-the-glass emergency access only after they VERIFY their email:
 // they log in to MedTrail with an email code (any account type) and call nominee-respond
 // with { "action": "confirm" }.

@@ -1,4 +1,4 @@
-// redeem-consent-qr (owner: Member 3): a VERIFIED DOCTOR scans a patient's QR code.
+// redeem-consent-qr: a VERIFIED DOCTOR scans a patient's QR code.
 //
 // Request  { "token": "<the text from the QR code>" }
 // Response { "patient_id", "grant_id", "expires_at" }   then call get-records with that patient_id

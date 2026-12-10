@@ -1,6 +1,6 @@
-// Friendly text for Member 3's (security) error codes. The backend's own message is shown below it.
+// Friendly text for backend and security error codes. The backend's own message is shown below it.
 export const FRIENDLY = {
-  // Member 2 (backend) codes
+  // Backend codes
   ml_failed: "The analysis service had a problem. Please try again in a minute.",
   ml_timeout: "The analysis service took too long (it may be waking up). Please try again.",
   ocr_failed: "The report reader had a problem. Please try again in a minute.",
@@ -10,7 +10,7 @@ export const FRIENDLY = {
   file_missing: "The file for this report is missing.",
   already_has_records: "Demo data can only be added to an empty account. This account already has reports, so nothing was changed.",
   demo_disabled: "Demo data is switched off on this server, so nothing was changed.",
-  // Member 3 (security) codes
+  // Security codes
   no_consent: "No consent yet: the patient must share their record with you (QR code, valid 24 hours) before you can see it.",
   not_verified: "Your doctor account is not verified yet. An administrator must verify your registration number first.",
   audit_unavailable: "This view cannot be recorded in the audit log right now, so it is not allowed.",

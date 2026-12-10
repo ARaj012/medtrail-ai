@@ -1,5 +1,5 @@
 -- confirm_test_results(): saves the values a patient confirmed, in ONE transaction
--- (owner: Member 2). Called only by the confirm-values Edge Function (service role).
+-- Called only by the confirm-values Edge Function (service role).
 --
 -- 1. Checks the report belongs to the patient and is not already confirmed.
 -- 2. Replaces any earlier rows for that report (a patient may correct and re-confirm

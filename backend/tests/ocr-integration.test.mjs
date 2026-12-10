@@ -57,7 +57,7 @@ check("no invented validity (still_valid = null)", hba1c?.still_valid === null &
 check("unknown test reported, not guessed", vitd?.standard_name === null);
 check("answer says the doctor decides", r.body?.note === "The doctor decides whether to reuse a result.");
 
-// 5. Doctors need verification + consent (Member 3) -> refused for now
+// 5. Doctors need verification + consent -> refused for now
 r = await fn("check-duplicates", doctor.token, { planned_tests: ["HbA1c"], patient_id: patient.id });
 check("unverified doctor -> 403", r.status === 403, JSON.stringify(r.body));
 r = await fn("check-duplicates", patient.token, { planned_tests: [] });

@@ -1,4 +1,4 @@
-"""Spelling fix for diagnoses misread by OCR (Member 4).
+"""Spelling fix for diagnoses misread by OCR.
 
 OCR on a noisy scan can turn "Hyperlipidemia" into "hypertipidemia". When the WHOLE diagnosis text is
 one or two letters away from exactly ONE well-known diagnosis name below, the known spelling is used.

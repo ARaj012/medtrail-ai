@@ -1,4 +1,4 @@
-// list-grants (owner: Member 3): who can see my record? / whose record can I see?
+// list-grants: who can see my record? / whose record can I see?
 //
 // PATIENT: Request {}  Response { "grants": [ { id, patient_id, source ('qr'|'break_glass'), status,
 //          doctor_id, doctor_registration_number, doctor_hospital, doctor_name, reason, created_at, redeemed_at,

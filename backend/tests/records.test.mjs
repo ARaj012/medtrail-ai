@@ -1,6 +1,6 @@
 // Local test: update-profile, add-visit-record, get-records (patient + doctor paths). Synthetic only.
 // Run from backend/:   node tests/records.test.mjs
-// The doctor path uses Member 3's REAL doctor_has_access(), log_access() and QR consent
+// The doctor path uses the security module's REAL doctor_has_access(), log_access() and QR consent
 // (migrations 20261202000100/0200). Nothing is created or dropped by this test.
 import { execSync } from "node:child_process";
 import { adminSelect, check, finish, fn, makeUser } from "./helpers.mjs";
@@ -77,7 +77,7 @@ r = await fn("get-records", other.token, {});
 check("...and still gets only their own (empty) record without patient_id",
   r.status === 200 && r.body.reports.length === 0 && r.body.conditions.length === 0);
 
-// ---------- get-records: doctor (uses Member 3's REAL doctor_has_access, log_access, QR consent)
+// ---------- get-records: doctor (uses the security module's REAL doctor_has_access, log_access, QR consent)
 r = await fn("get-records", doctor.token, { patient_id: patient.id });
 check("unverified doctor refused (403 not_verified)", r.status === 403 && r.body?.error === "not_verified", JSON.stringify(r.body));
 psql(`select public.verify_doctor('${doctor.id}');`); // admin-only verification (service role / SQL)

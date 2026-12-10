@@ -1,6 +1,6 @@
 # MedTrail – Medical-history input format (proposal, version 0.1)
 
-Proposed by Member 5 (ML and AI summaries) for review by Member 2 (backend) and Member 4 (OCR).
+The agreed patient-history format between the backend, the OCR service and the ML service.
 
 ## Why this is needed
 
@@ -61,12 +61,12 @@ reject any statement that has no source.
 
 ## What each team member would do
 
-- **Member 4 (OCR):** nothing new for lab reports; keep producing the agreed test-result format.
+- **OCR service:** nothing new for lab reports; keep producing the agreed test-result format.
   Use the standard test names (for example `Serum Creatinine`, `SGPT`, `Hemoglobin`).
-- **Member 2 (backend):** assemble this object from the `patients`, `reports` and `test_results`
+- **Backend:** assemble this object from the `patients`, `reports` and `test_results`
   tables when calling `/ai/summary` and `/analyze`. Conditions, medicines and allergies come from
   the patient profile and any visit records.
-- **Member 5 (ML/AI):** reads this object, analyses it and returns both summaries with source ids.
+- **ML/AI service:** reads this object, analyses it and returns both summaries with source ids.
 
 ## Privacy
 

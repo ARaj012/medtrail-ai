@@ -1,10 +1,10 @@
--- Private storage bucket for uploaded reports (owner: Member 2).
+-- Private storage bucket for uploaded reports.
 --
 -- public = false: there is no public URL. Files are opened only through short-lived
 -- signed links created by Edge Functions (service role).
 -- Path convention: <patient_id>/<report_id>.<ext>
 -- Uploads also go through a signed UPLOAD link created by an Edge Function, so the
--- website never needs a storage policy to write. Any storage.objects policy is Member 3's.
+-- website never needs a storage policy to write. Any storage.objects policy is the security module's.
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (

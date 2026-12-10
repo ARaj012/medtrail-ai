@@ -1,4 +1,4 @@
--- MedTrail history tables (owner: Member 2). STATUS: PROPOSAL, to be agreed by the team.
+-- MedTrail history tables. STATUS: PROPOSAL, to be agreed by the team.
 --
 -- Why: the ML service's history format (ai-ml-service/docs/history_format.md) needs the
 -- patient's conditions, medicines, allergies and BP readings, and EVERY item must carry the
@@ -8,7 +8,7 @@
 -- These four tables are NOT in the fixed list of eight. If the team prefers jsonb on
 -- patients, this file is replaced and only the history builder in analyze-record changes.
 --
--- RLS is enabled on every table; policies come from Member 3.
+-- RLS is enabled on every table; policies come from the security module.
 
 create table public.conditions (
   id          bigint generated always as identity primary key,

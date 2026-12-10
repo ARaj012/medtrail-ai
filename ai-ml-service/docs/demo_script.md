@@ -15,7 +15,7 @@ All commands run inside `ai-ml-service` (VS Code terminal: `cd ai-ml-service`).
    uvicorn src.api.main:app --reload
    ```
 5. Open three browser tabs:
-   - `https://github.com/ARaj012/medtrail-ai` (the team README and the `ai-ml-service` README)
+   - `https://github.com/ARaj012/medtrail-ai` (the main README and the `ai-ml-service` README)
    - `http://127.0.0.1:8000/docs`
    - `ai-ml-service/docs/evaluation/issues_found.md` on GitHub
 6. Open a second terminal: `cd ai-ml-service`.
@@ -24,7 +24,7 @@ All commands run inside `ai-ml-service` (VS Code terminal: `cd ai-ml-service`).
 
 | Time | Show | Say (key points) |
 |---|---|---|
-| 0:00–1:00 | GitHub: team README (folder layout), then `ai-ml-service` README (the diagram) | "My part turns a patient's reports into risk screening, trends and two summaries. Code decides *what* matters; Gemini only decides *how to say it*; every sentence is checked against the records." |
+| 0:00–1:00 | GitHub: main README (folder layout), then `ai-ml-service` README (the diagram) | "The ML/AI service turns a patient's reports into risk screening, trends and two summaries. Code decides *what* matters; Gemini only decides *how to say it*; every sentence is checked against the records." |
 | 1:00–2:00 | `/docs` → **POST /ml/predict-risk** → example *Patient A* → Execute | Diabetes: *Low, 0.255*, with `already_documented`: "Diabetes is already documented, so an estimate of *undiagnosed* risk is not meaningful." Kidney: `needs_more_data`: "We never guess missing values." Point at `explanation.contributions` (SHAP). |
 | 2:00–3:00 | **POST /ml/trends** → *Patient B* | Top alerts: eGFR falling (43.5 → 34.5 → 32.8), creatinine rising. "Only the last 3 reports, same unit only, and not every increase is bad: for some tests only one side matters." |
 | 3:00–5:00 | **POST /ai/summary** → *Patient B (kidney), Hindi* | Scroll the response: `patient_summary` (Hindi, calm, no advice), `doctor_summary` (fixed sections; ML only in section 6), `source_report_ids`, `grounding_status`. "If Gemini fails the check twice or is unavailable, the template summary is returned, so the user never sees an unchecked sentence." |

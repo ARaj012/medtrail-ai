@@ -1,4 +1,4 @@
-// Calls to the team's Python services (OCR: Member 4, ML/AI: Member 5).
+// Calls to the team's Python services (OCR and ML/AI).
 // Every call sends the shared secret in the X-Service-Key header, has a time limit,
 // and never logs request or response bodies.
 
@@ -52,7 +52,7 @@ export async function callService(
   if (!res.ok) {
     console.error(`${service}_error`, res.status); // status only, no body
     if (res.status === 422) {
-      // Member 5's service returns {"error","message","details"}: safe to pass on (no patient data).
+      // the ML service returns {"error","message","details"}: safe to pass on (no patient data).
       throw new HttpError(422, `${service}_invalid_input`, String(data.message ?? "The service rejected the data."));
     }
     throw new HttpError(502, `${service}_failed`, `The ${service.toUpperCase()} service failed (HTTP ${res.status}).`);

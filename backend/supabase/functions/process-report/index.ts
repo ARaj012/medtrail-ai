@@ -1,9 +1,9 @@
-// process-report: step 2 of the upload pipeline (owner: Member 2).
+// process-report: step 2 of the upload pipeline.
 //
 // Who:   a logged-in PATIENT, for one of THEIR OWN reports, or a family member allowed to upload (or a VERIFIED DOCTOR with the patient's active consent, logged as doctor_*)
 //        for that patient ("patient_id").
 // Does:  reads the uploaded file from the private bucket, sends it to the OCR service
-//        (Member 4, POST /ocr/extract) and returns the extracted values for the
+//        (POST /ocr/extract) and returns the extracted values for the
 //        "check your values" screen. NOTHING is saved to test_results here: values are
 //        saved only after the patient confirms them (confirm-values).
 //

@@ -1,7 +1,7 @@
 import { Activity, BellRing, ShieldCheck, Gauge } from "lucide-react";
 import { Disclaimer, GroupTag, ReportLinks, TestName, TextWithSources, rangeText } from "../ui.jsx";
 
-// Shows Member 5's analysis (analyze-record → `analysis`): ML risk estimates with SHAP reasons,
+// Shows the ML service's analysis (analyze-record → `analysis`): ML risk estimates with SHAP reasons,
 // trends over time, WHO rule-based screening and data notes. Display rules (ai-ml-service/docs/api.md §7):
 // always the disclaimer; needs_more_data → its message; already_documented → the diagnosis, not the estimate;
 // source report ids → links that open the file. Nothing medical is written here: only what the backend returns.

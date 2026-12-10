@@ -1,6 +1,6 @@
 # ocr-service
 
-MedTrail **Document AI and duplicate test checker** (Member 4). Python FastAPI in Docker, with
+MedTrail **Document AI and duplicate test checker**. Python FastAPI in Docker, with
 Tesseract OCR. Called only by the Supabase Edge Functions `process-report` and `check-duplicates`.
 
 ## Run it (Docker, no local Python or Tesseract needed)
@@ -65,7 +65,7 @@ Interactive docs: `http://127.0.0.1:8001/docs`.
 - Errors: `401 unauthorised`, `503 not_configured` (no key on the server: fails closed), `400 empty_file`,
   `413 file_too_large`, `415 unsupported_file`, `422 invalid_input`, `500 internal_error`. Format
   `{"error": "...", "message": "..."}`. Request bodies and files are never logged or stored.
-- Decision (Member 4): only the multipart file is accepted, not a `file_url`. Fetching URLs given in a request
+- Decision: only the multipart file is accepted, not a `file_url`. Fetching URLs given in a request
   would let the service be pointed at internal addresses (SSRF); the backend sends the bytes instead.
 
 ### `/duplicates/check` answer
@@ -98,7 +98,7 @@ invented. A doctor must fill in `validity_days`, `source` and `reviewed_by` (kno
    Blood Urea ≠ Blood Urea Nitrogen, Albumin ≠ Urine Albumin, Total ≠ Direct Bilirubin, HbA1c ≠ Hemoglobin.
 6. Units: notation tidied only (mg/dl → mg/dL, IU/L → U/L, mEq/L → mmol/L for Na/K, gm% → g/dL for Hb).
    Anything else is kept and flagged.
-7. Urine dipstick grades: Nil/Negative = 0, + = 1 … ++++ = 4 (**assumption, to confirm with Member 5**);
+7. Urine dipstick grades: Nil/Negative = 0, + = 1 … ++++ = 4 (**assumption, to confirm with the ML model's dataset**);
    "Trace" is not converted.
 
 ## Tests and accuracy

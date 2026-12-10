@@ -1,6 +1,6 @@
 # MedTrail Postman collection
 
-Shared API collection for the whole team (Member 2 keeps it up to date). Synthetic data only.
+Shared API collection for the project. Synthetic data only.
 
 | File | What |
 |---|---|
@@ -45,7 +45,7 @@ Last local run (1 Dec 2026): 19 requests, **25/25 checks passed**. This run foun
 (HTTP 500) writing the summary for a new patient with no age/sex yet. Fixed in ML 1.1 (`src/summaries/facts.py`),
 with a regression test.
 
-## For the website (Member 1)
+## For the website
 
 Each request's description shows the matching supabase-js call. All function errors look like
 `{"error": "<code>", "message": "<text to show>"}`.

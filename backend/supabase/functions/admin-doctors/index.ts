@@ -1,4 +1,4 @@
-// admin-doctors (owner: Member 2 / Member 3): MedTrail admins check and verify doctor accounts.
+// admin-doctors: MedTrail admins check and verify doctor accounts.
 //
 // Who:      any logged-in patient or doctor; everything except "status" needs a row in public.admins
 //           (added with SQL by the project owner, never from the website).

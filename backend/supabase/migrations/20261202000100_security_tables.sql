@@ -1,4 +1,4 @@
--- MedTrail security module (owner: Member 3): consent grants, nominees, audit log,
+-- MedTrail security module: consent grants, nominees, audit log,
 -- and the two functions the backend already calls: doctor_has_access() and log_access().
 --
 -- Creates: access_grants, nominees, audit_log

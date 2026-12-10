@@ -1,6 +1,6 @@
 # MedTrail ML/AI service: integration guide
 
-For **Member 2 (backend)** and **Member 4 (OCR / frontend)**. Owner: Member 5 (ML and AI summaries).
+For the backend and the website.
 
 The service turns a patient's records into ML screening estimates, trend alerts, rule-based screening and two
 grounded summaries (patient and doctor). **All outputs are decision aids, not diagnoses. Use synthetic data only.**

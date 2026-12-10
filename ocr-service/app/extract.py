@@ -1,4 +1,4 @@
-"""File -> text lines (Member 4).
+"""File -> text lines.
 
 Digital PDF  -> pdfplumber copies the text (exact, confidence 1.0).
 Scanned PDF  -> each page is rendered as an image, then handled like a photo.

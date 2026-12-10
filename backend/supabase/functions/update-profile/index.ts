@@ -1,4 +1,4 @@
-// update-profile (owner: Member 2): read or update the logged-in PATIENT's health profile.
+// update-profile: read or update the logged-in PATIENT's health profile.
 //
 // The ML service needs age, sex, height, weight and the latest blood pressure; without them it
 // answers "needs_more_data" instead of a risk estimate.

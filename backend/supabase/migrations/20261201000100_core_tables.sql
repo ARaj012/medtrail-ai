@@ -1,4 +1,4 @@
--- MedTrail core tables (owner: Member 2, backend).
+-- MedTrail core tables.
 --
 -- Creates: patients, doctors, reports, test_results, summaries
 -- and a trigger that creates the patient/doctor row when someone signs up.
@@ -6,7 +6,7 @@
 -- Row Level Security (RLS) is ENABLED on every table here and must never be disabled.
 -- With RLS on and no policy, the website (anon/authenticated keys) can read nothing.
 -- Edge Functions use the service-role key, which bypasses RLS, after checking the caller's login.
--- All policies are written by Member 3 in separate migration files.
+-- All policies are written by the security module in separate migration files.
 --
 -- ASSUMPTIONS (marked so the team can confirm):
 --   A1. patient_id is the Supabase auth user id (uuid). In JSON it is sent as a string,
@@ -175,7 +175,7 @@ create trigger on_auth_user_created
   for each row execute function public.handle_new_user();
 
 -- ---------------------------------------------------------------------------
--- Role helper for Edge Functions and for Member 3's policies.
+-- Role helper for Edge Functions and for the security module's policies.
 -- Returns 'patient', 'doctor' or null for the given user id.
 -- ---------------------------------------------------------------------------
 create or replace function public.user_role(uid uuid)
@@ -190,7 +190,7 @@ as $$
     when exists (select 1 from public.patients p where p.id = uid) then 'patient'
   end;
 $$;
--- Only the service role (Edge Functions) may call it for now; Member 3 decides whether
+-- Only the service role (Edge Functions) may call it for now; the security module decides whether
 -- policies need it for 'authenticated'.
 revoke execute on function public.user_role(uuid) from public, anon, authenticated;
 grant execute on function public.user_role(uuid) to service_role;

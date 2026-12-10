@@ -119,7 +119,7 @@ try {
   r = await fn("get-records", doctor.token, { patient_id: patient.id });
   check("get-records: doctor without consent refused", r.status === 403, `${r.status}`);
 
-  // 4b. Member 3: QR consent -> doctor access -> audit log -> revoke
+  // 4b. Security: QR consent -> doctor access -> audit log -> revoke
   await fetch(`${API}/rest/v1/rpc/verify_doctor`, { method: "POST", headers: { ...admin, "Content-Type": "application/json" },
     body: JSON.stringify({ p_doctor: doctor.id }) });
   r = await fn("create-consent-qr", patient.token, {});
@@ -194,7 +194,7 @@ try {
   check("no login -> 401", r.status === 401, `${r.status}`);
   r = await fetch(`${API}/rest/v1/test_results?select=*`, { headers: { apikey: ANON, Authorization: `Bearer ${patient.token}` } });
   const direct = await r.json();
-  check("RLS: direct table read returns nothing (until Member 3's policies)", Array.isArray(direct) && direct.length === 0, JSON.stringify(direct));
+  check("RLS: direct table read returns nothing (until the security policies exist)", Array.isArray(direct) && direct.length === 0, JSON.stringify(direct));
 } finally {
   // CLEAN-UP: files, then accounts (rows cascade)
   if (files.length) {

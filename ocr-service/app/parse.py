@@ -1,4 +1,4 @@
-"""Turns text lines of a lab report into data-contract test results (Member 4).
+"""Turns text lines of a lab report into data-contract test results.
 
 A typical line:   "Hemoglobin   11.2   g/dL   L   12.0 - 15.5"
                    name         value  unit  flag  reference range

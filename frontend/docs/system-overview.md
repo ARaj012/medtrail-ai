@@ -1,22 +1,22 @@
 # MedTrail: how the whole system works (seen from the website)
 
-Plain-language overview for Member 1. Synthetic data only. Every result is a decision aid, not a diagnosis.
+Plain-language overview of the system. Synthetic data only. Every result is a decision aid, not a diagnosis.
 
 ## 1. The five parts
 
 ```
  Patient / doctor (browser)
-        │  React website (Member 1)  ─ only talks to Supabase, with the user's login
+        │  React website  ─ only talks to Supabase, with the user's login
         ▼
- Supabase (Member 2 backend)
+ Supabase (backend)
    ├─ Auth: email + 6-digit code (no passwords)
    ├─ Postgres database (Row Level Security on every table)
    ├─ private "reports" bucket (files only through 5-minute signed links)
-   └─ Edge Functions (TypeScript): check the login, check consent (Member 3), log every view
+   └─ Edge Functions (TypeScript): check the login, check consent, log every view
         │  secret X-Service-Key (never in the browser)
-        ├──► OCR service (Member 4, Python + Tesseract): reads reports, duplicate-test check
-        └──► ML service (Member 5, Python + scikit-learn + Gemini): risks, trends, summaries
- Security layer (Member 3): consent grants (QR), emergency access, nominees, audit log
+        ├──► OCR service (Python + Tesseract): reads reports, duplicate-test check
+        └──► ML service (Python + scikit-learn + Gemini): risks, trends, summaries
+ Security layer: consent grants (QR), emergency access, nominees, audit log
 ```
 
 **Why the website never calls the Python services itself:** they need a secret service key. Anything in the
@@ -27,19 +27,19 @@ browser can be read by anyone, so the key stays in the Edge Functions. The websi
 
 | Step | Website does | Backend does | Where |
 |---|---|---|---|
-| 1 | `create-upload` with the file type | makes a `reports` row (`R-` + 12 hex) and a one-time upload link | Member 2 |
+| 1 | `create-upload` with the file type | makes a `reports` row (`R-` + 12 hex) and a one-time upload link | |
 | 2 | `storage.uploadToSignedUrl(...)` sends the file | stores it in the private bucket | Supabase Storage |
-| 3 | `process-report` | sends the file bytes to the OCR service; **saves nothing yet** | Member 2 → 4 |
-| 4 | shows the **Check your values** table | — | Member 1 |
-| 5 | patient corrects, presses save → `confirm-values` | saves rows into `test_results` (the team data contract) | Member 2 |
+| 3 | `process-report` | sends the file bytes to the OCR service; **saves nothing yet** | backend → OCR |
+| 4 | shows the **Check your values** table | — | |
+| 5 | patient corrects, presses save → `confirm-values` | saves rows into `test_results` (the team data contract) | |
 
-**How the OCR reads (Member 4):** it checks the real file type from its first bytes. A digital PDF's text is
+**How the OCR reads:** it checks the real file type from its first bytes. A digital PDF's text is
 copied exactly (`pdf_text`). A scan or phone photo is cleaned with OpenCV (straighten, even out the light,
 black-and-white), then read by Tesseract (`pdf_ocr` / `image_ocr`). Each line is split into name → value →
 unit → range. Names are matched to standard names (aliases, then fuzzy matching with guard rules so look-alikes
 such as Blood Urea and Blood Urea Nitrogen stay apart). Values are **never corrected or guessed**; anything
 doubtful gets `needs_review: true` (low confidence, fuzzy name, unusual unit, value far outside the printed range,
-decimal comma, likely lost decimal point) and often a warning. Accuracy on Member 4's synthetic test set: 100%
+decimal comma, likely lost decimal point) and often a warning. Accuracy on the OCR service's synthetic test set: 100%
 of values correct for digital PDFs, 94% for photos, 85% for blurry photos (`ocr-service/docs/ocr_accuracy.md`).
 
 **What the website adds:** flagged rows are highlighted yellow with "Please check"; the patient either edits the
@@ -59,7 +59,7 @@ OCR design relies on.
 
 Why two steps: free Supabase Edge Functions stop after 150 seconds.
 
-**What the ML service returns (Member 5):**
+**What the ML service returns:**
 
 | Part | How it works | What the website shows |
 |---|---|---|
@@ -71,7 +71,7 @@ Why two steps: free Supabase Edge Functions stop after 150 seconds.
 | Screening | WHO rules: anaemia (haemoglobin cut-offs) and high BP (≥140/90 on two different days) | status, reason, rule |
 | Summaries | code picks the facts; Gemini only words them; a **grounding check** verifies every sentence's numbers, dates, report ids; one retry, else a template | patient summary (English or Hindi), doctor summary (English), with `[R-…]` source links and "checked against your records" |
 
-## 4. Doctors and consent (Member 3)
+## 4. Doctors and consent
 
 - A doctor signs up with a registration number; the account is **unverified** until an admin runs
   `verify_doctor`. Unverified doctors get `403 not_verified`.
@@ -84,7 +84,7 @@ Why two steps: free Supabase Edge Functions stop after 150 seconds.
 - **Audit log:** every doctor view (record, file, planned-test check) is logged; if logging fails the doctor is
   refused. The patient sees it all in **Access log**.
 
-## 5. Duplicate test check (Member 4)
+## 5. Duplicate test check
 
 The patient or doctor lists planned tests. The OCR service finds the latest confirmed result for each and how
 many days ago it was done. "Still valid" is only decided when the validity-rules file has a period **and** a

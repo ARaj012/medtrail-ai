@@ -1,4 +1,4 @@
-// get-report-file (owner: Member 2): a SHORT-LIVED link to open an uploaded report (PDF/photo).
+// get-report-file: a SHORT-LIVED link to open an uploaded report (PDF/photo).
 //
 // Who:   a PATIENT for their own report, a FAMILY MEMBER with an active family link to that
 //        patient, or a VERIFIED DOCTOR with the patient's active consent.
@@ -9,8 +9,8 @@
 // Response { "report_id", "signed_url", "expires_in": 300, "file_name" }
 // Errors:  400 invalid_input, 401, 403 not_verified / no_consent, 404 report_not_found, 409 file_missing
 //
-// CONSENT (Member 3): a doctor needs public.doctor_has_access(p_doctor, p_patient) = true; until it
-// exists, doctors are refused (fail closed). Member 3 also writes the view into audit_log.
+// CONSENT: a doctor needs public.doctor_has_access(p_doctor, p_patient) = true; until it
+// exists, doctors are refused (fail closed). The security module also writes the view into audit_log.
 
 import { handle, HttpError, json, readJson } from "../_shared/http.ts";
 import { adminClient, requireCaller } from "../_shared/auth.ts";
@@ -56,7 +56,7 @@ Deno.serve(handle(async (req) => {
   }
   if (!report.file_path) throw new HttpError(409, "file_missing", "This report has no uploaded file.");
 
-  // Every view is audit-logged (Member 3's log_access). A doctor is refused if it cannot be logged.
+  // Every view is audit-logged (the security module's log_access). A doctor is refused if it cannot be logged.
   // (a family member's view was already logged by resolvePatient)
   const { error: logError } = viaFamily ? { error: null } : await db.rpc("log_access", {
     p_actor: caller.userId, p_patient: report.patient_id, p_action: "view_file", p_detail: { report_id: reportId },

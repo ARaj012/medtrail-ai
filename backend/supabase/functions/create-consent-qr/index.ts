@@ -1,4 +1,4 @@
-// create-consent-qr (owner: Member 3): a PATIENT gives a doctor 24-hour access by showing a QR code.
+// create-consent-qr: a PATIENT gives a doctor 24-hour access by showing a QR code.
 //
 // Request  {}
 // Response { "token": "<43 characters>", "grant_id", "expires_at", "token_expires_at" }

@@ -1,6 +1,6 @@
 # backend
 
-MedTrail cloud backend (Member 2): Supabase database, login roles, storage, the upload pipeline
+MedTrail cloud backend: Supabase database, login roles, storage, the upload pipeline
 (Edge Functions) and the calls to the OCR and ML/AI services.
 
 The ML/AI service is in [`../ai-ml-service`](../ai-ml-service). How to call it:
@@ -21,7 +21,7 @@ backend/
     functions/                      Edge Functions (TypeScript, Deno)
 ```
 
-Member 3 adds Row Level Security policies, encryption, consent, emergency and audit
+The security module adds Row Level Security policies, encryption, consent, emergency and audit
 migrations in their own files in `supabase/migrations/`.
 
 ## Tables
@@ -42,7 +42,7 @@ migrations in their own files in `supabase/migrations/`.
 | `doctor_visits` | `id` | doctor's visit log: MedTrail visits added automatically when access starts (date, how, age and sex that day; no name, no health data) and walk-in counts |
 | `summaries` | `id` | ML analysis (jsonb), patient and doctor summaries, source report ids, grounding status, `summary_status` |
 | `conditions`, `medications`, `allergies`, `bp_readings` | `id` | history items, each with its `report_id` (team proposal) |
-| `access_grants`, `audit_log`, `nominees` | — | designed by Member 3 |
+| `access_grants`, `audit_log`, `nominees` | — | designed by the security module |
 
 Every table has RLS enabled. Edge Functions check the caller's login and then use the
 service role.
@@ -56,7 +56,7 @@ service role.
   [Supabase limits](https://supabase.com/docs/guides/functions/limits)). `/analyze` with Gemini can take
   about 2 minutes, so the work is split: `analyze-record` calls `/analyze` with `include_summary: false`
   (fast) and saves the analysis with `summary_status = 'pending'`; `summarize-record` then calls
-  `/ai/summary` and fills in the summaries. The website polls `summary_status`. (To agree with Member 5.)
+  `/ai/summary` and fills in the summaries. The website polls `summary_status`.
 - **Files:** the `reports` bucket is private. Uploads and downloads use short-lived signed links made by
   Edge Functions.
 
@@ -65,9 +65,8 @@ service role.
 | Document | For |
 |---|---|
 | [`../docs/system-api.md`](../docs/system-api.md) | the whole system's API (website, functions, services) |
-| [`../docs/member3-interface.md`](../docs/member3-interface.md) | what Member 3 must provide (`doctor_has_access`, `log_access`, grants) |
+| [`../docs/security-interface.md`](../docs/security-interface.md) | what the security module must provide (`doctor_has_access`, `log_access`, grants) |
 | [`../docs/environment-variables.md`](../docs/environment-variables.md) | the shared variable list (names only) |
-| [`../docs/integration-plan.md`](../docs/integration-plan.md) | 7–13 Dec plan to the milestone |
 | [`../docs/demo-checklist.md`](../docs/demo-checklist.md) | before and during a demo (`node deploy/wake-up.mjs`) |
 | [`docs/viva-notes.md`](docs/viva-notes.md) | explaining the backend in the viva |
 | [`postman/README.md`](postman/README.md) | the team's Postman collection |
@@ -93,7 +92,7 @@ Errors look like `{"error": "<code>", "message": "<readable text>"}`.
 | `manage-follow-ups` | doctor with consent (set, cancel own); patient (own); family (read) | `action` list / add (`days` or `due_date`) / done / cancel / set_email | `follow_ups` (doctor name) | new (Dec 2026) |
 | `send-reminders` | the database scheduler only (`x-cron-key`) | `{}` or `{dry_run: true}` | counts; emails have no health details | new (Dec 2026); needs SMTP secrets |
 | `my-data` | patient / doctor (own data only) | `action` export / delete (`confirm: "DELETE"`) | export: everything about you + 1-hour file links; delete: files, then the login account (database cascade) | new (Dec 2026, DPDP right to access and erasure) |
-| `check-duplicates` | patient (own) / verified doctor with consent | `planned_tests`, `patient_id` (doctor) | checker answer, see `../ocr-service/README.md` | deployed; needs the hosted OCR service. Doctors need Member 3's `doctor_has_access(p_doctor, p_patient)`; refused until it exists |
+| `check-duplicates` | patient (own) / verified doctor with consent | `planned_tests`, `patient_id` (doctor) | checker answer, see `../ocr-service/README.md` | deployed; needs the hosted OCR service. Doctors need the security module's `doctor_has_access(p_doctor, p_patient)`; refused until it exists |
 | `update-profile` | patient | profile fields (any subset; `{}` only reads) | `profile` | deployed |
 | `add-visit-record` | patient | `report_date`, `conditions`, `medications`, `allergies`, `bp_readings` | `report_id`, `saved` (all or nothing) | deployed |
 | `get-records` | patient (own) / family member (active link) / verified doctor with consent + audit log | `patient_id` (doctor, family) | profile, reports (`has_file`), test results, `qualitative_results`, history, `latest_summary`, `viewer` | deployed |
@@ -121,8 +120,8 @@ Local tests (need `npx supabase start` and `npx supabase functions serve`):
 | `node tests/ml-integration.test.mjs` | 19 | the ML container on port 8000 (loads synthetic Patient B) |
 | `node tests/otp-login.test.mjs` | 12 | local Mailpit inbox (reads the code from the email) |
 | `node tests/file-viewer.test.mjs` | 13 | `MEDTRAIL_PUBLIC_API_URL` in `supabase/functions/.env` |
-| `node tests/records.test.mjs` | 35 | local DB with Member 3's real security functions |
-| `node tests/security.test.mjs` | 73 | Member 3's consent, nominees, break-the-glass and audit log |
+| `node tests/records.test.mjs` | 35 | local DB with the real security functions |
+| `node tests/security.test.mjs` | 73 | consent, nominees, break-the-glass and audit log |
 | `node tests/demo-data.test.mjs` | 11 | `MEDTRAIL_DEMO_DATA=true` in `supabase/functions/.env` |
 | `node tests/diagnosis.test.mjs` | 10 | `USE_MOCK_OCR=false` and the OCR container on port 8001 |
 | `node tests/words.test.mjs` | 19 | Positive/Negative tests; `USE_MOCK_OCR=false` and the OCR container on port 8001 |
@@ -149,7 +148,7 @@ offer "Try again" (the ML service caches checked answers, so a retry is fast).
 and the login id is replaced by a pseudonym `MT-` + 10 hex characters of SHA-256 (stable, not reversible).
 Items missing a required date are left out with a note, never given a guessed date.
 
-**OCR contract (agreed, Member 4 = ocr-service):** `POST /ocr/extract`, header `X-Service-Key`, multipart
+**OCR contract (agreed with ocr-service):** `POST /ocr/extract`, header `X-Service-Key`, multipart
 `file`, `report_id`, `report_date`. The backend sends the file bytes, so the OCR service needs no storage access.
 `USE_MOCK_OCR=true` returns fixed synthetic values without the OCR service.
 

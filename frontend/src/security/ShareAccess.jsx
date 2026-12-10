@@ -3,7 +3,7 @@ import { call } from "../api.js";
 import { ErrorBox } from "../ui.jsx";
 import { Skeleton } from "../shell.jsx";
 
-// Patient: share the record with a doctor through a one-time QR code (Member 3's create-consent-qr),
+// Patient: share the record with a doctor through a one-time QR code (the security module's create-consent-qr),
 // see every access (list-grants) and end any of them (revoke-grant).
 
 const STATUS = {

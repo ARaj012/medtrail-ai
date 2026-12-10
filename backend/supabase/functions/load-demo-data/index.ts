@@ -1,4 +1,4 @@
-// load-demo-data (owner: Member 2): fills an EMPTY patient account with SYNTHETIC demo history,
+// load-demo-data: fills an EMPTY patient account with SYNTHETIC demo history,
 // so the dashboard, charts, trends, risk estimates and summaries can be shown in a demo.
 //
 // Data: synthetic Patient B (Synthea-based, no real person), see demo-history.json `source`.

@@ -1,7 +1,7 @@
 # MedTrail – ML and AI service (`ai-ml-service/`)
 
 **MedTrail – An AI-Powered Cloud Platform for Secure Personal Health Records and Duplicate Test Reduction.**
-This folder is the ML/AI part of MedTrail (Member 5): disease risk screening with explanations, rule-based
+This folder is the ML/AI part of MedTrail: disease risk screening with explanations, rule-based
 screening, trend analysis over a patient's reports, and patient and doctor summaries that are checked against
 the records before anyone sees them.
 

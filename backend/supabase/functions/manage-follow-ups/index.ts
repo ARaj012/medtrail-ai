@@ -1,4 +1,4 @@
-// manage-follow-ups (owner: Member 2): "come back after N days".
+// manage-follow-ups: "come back after N days".
 //
 // Who:      DOCTOR with the patient's active consent sets a follow-up for that patient (logged 'follow_up_set');
 //           PATIENT sees their follow-ups, notes their own, marks them done or cancels them;

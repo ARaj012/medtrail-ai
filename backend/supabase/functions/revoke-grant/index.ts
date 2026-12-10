@@ -1,4 +1,4 @@
-// revoke-grant (owner: Member 3): a PATIENT ends a doctor's access at once
+// revoke-grant: a PATIENT ends a doctor's access at once
 // (an active or unscanned QR consent, or an emergency session).
 //
 // Request  { "grant_id": "<uuid from list-grants>" }

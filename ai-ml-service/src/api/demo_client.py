@@ -1,5 +1,5 @@
 """
-Calls the running MedTrail API with a synthetic patient, the same way Member 2's backend will.
+Calls the running MedTrail API with a synthetic patient, the same way the backend does.
 
 1. In one terminal, start the server:   uvicorn src.api.main:app --reload
 2. In a second terminal, run:            python -m src.api.demo_client patient_B_kidney en

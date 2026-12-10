@@ -1,4 +1,4 @@
-"""Builds a LABELLED synthetic test set of lab reports (Member 4).
+"""Builds a LABELLED synthetic test set of lab reports.
 
 Source: the synthetic patients A, B, C in ai-ml-service/datasets/synthetic_patients/
 (built from Synthea synthetic data, no real people). For every lab report of those patients:

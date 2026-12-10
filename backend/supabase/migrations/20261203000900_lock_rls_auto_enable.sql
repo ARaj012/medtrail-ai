@@ -1,4 +1,4 @@
--- Security Advisor fix (owner: Member 3).
+-- Security Advisor fix.
 -- Supabase created public.rls_auto_enable() (a SECURITY DEFINER helper that switches RLS on for new
 -- tables). The advisor warns that the website roles (anon, authenticated) may call it through
 -- /rest/v1/rpc. Nobody needs to call it by hand, so only the database itself keeps that right.

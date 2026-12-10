@@ -1,4 +1,4 @@
-// summarize-record: step 2 of the analysis (owner: Member 2). Calls Member 5's POST /ai/summary.
+// summarize-record: step 2 of the analysis. Calls the ML service's POST /ai/summary.
 //
 // Who:   a logged-in PATIENT, for one of their own summaries rows (made by analyze-record).
 // Does:  rebuilds the history, asks for the two grounded summaries (patient: en/hi; doctor: en)

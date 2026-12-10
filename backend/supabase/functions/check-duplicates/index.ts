@@ -1,4 +1,4 @@
-// check-duplicates (owner: Member 2). Calls the OCR service's POST /duplicates/check (Member 4).
+// check-duplicates: calls the OCR service's POST /duplicates/check.
 //
 // Who:   a PATIENT for their own record, or a VERIFIED DOCTOR with the patient's active consent.
 // Does:  loads the patient's confirmed test_results and asks the checker, for each planned
@@ -9,9 +9,9 @@
 //            validity_days, still_valid, rule_source, message} ], "note": "The doctor decides …" }
 // Errors:  400 invalid_input, 401, 403 not_allowed / no_consent, 502/504 ocr_failed / ocr_timeout
 //
-// CONSENT (Member 3): a doctor is allowed only if public.doctor_has_access(p_doctor uuid,
-// p_patient uuid) returns true. Until Member 3 creates that function, doctors are REFUSED
-// (fail closed). Member 3 also logs the view in audit_log.
+// CONSENT: a doctor is allowed only if public.doctor_has_access(p_doctor uuid,
+// p_patient uuid) returns true. Until the security module creates that function, doctors are REFUSED
+// (fail closed). The security module also logs the view in audit_log.
 
 import { handle, HttpError, json, readJson } from "../_shared/http.ts";
 import { adminClient, requireCaller } from "../_shared/auth.ts";
@@ -44,7 +44,7 @@ Deno.serve(handle(async (req) => {
     }
   }
 
-  // Every view is audit-logged (Member 3's log_access). A doctor is refused if it cannot be logged.
+  // Every view is audit-logged (the security module's log_access). A doctor is refused if it cannot be logged.
   const { error: logError } = await db.rpc("log_access", {
     p_actor: caller.userId, p_patient: patientId, p_action: "check_duplicates", p_detail: { planned_tests: planned.length },
   });

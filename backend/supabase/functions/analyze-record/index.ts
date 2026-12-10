@@ -1,4 +1,4 @@
-// analyze-record: step 1 of the analysis (owner: Member 2). Calls Member 5's POST /analyze.
+// analyze-record: step 1 of the analysis. Calls the ML service's POST /analyze.
 //
 // Who:   a logged-in PATIENT, for their own record.
 // Does:  builds the history from the database, asks the ML service for the analysis WITHOUT

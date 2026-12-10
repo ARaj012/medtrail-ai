@@ -1,4 +1,4 @@
-# MedTrail OCR + duplicate-checker service (Member 4).
+# MedTrail OCR + duplicate-checker service.
 # Runs locally with Docker and on Hugging Face Spaces (Docker SDK, port 7860).
 FROM python:3.12-slim
 

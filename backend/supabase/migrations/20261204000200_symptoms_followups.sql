@@ -1,4 +1,4 @@
--- Symptom diary, symptom photos, follow-up visits and who added a report (Dec 2026, Member 2).
+-- Symptom diary, symptom photos, follow-up visits and who added a report (Dec 2026).
 --
 -- symptom_entries: what the patient felt (symptom, where, how bad, since when, temperature) and the result of
 --   the red-flag questions. The advice shown comes from frontend/src/content/symptoms.json (NHS / WHO sources);

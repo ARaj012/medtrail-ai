@@ -1,4 +1,4 @@
-// doctor-profile (owner: Member 2): a doctor reads or edits their own profile and sees their verification.
+// doctor-profile: a doctor reads or edits their own profile and sees their verification.
 //
 // Who:      a DOCTOR (own profile only).
 // Request   {}  -> read only

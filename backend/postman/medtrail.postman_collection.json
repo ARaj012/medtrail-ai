@@ -449,7 +449,7 @@
               }
             ],
             "url": "{{supabase_url}}/functions/v1/check-duplicates",
-            "description": "Doctors also send patient_id; they need the patient's consent (Member 3).",
+            "description": "Doctors also send patient_id; they need the patient's consent.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"planned_tests\": [\n    \"HbA1c\",\n    \"Serum Creatinine\"\n  ]\n}",
@@ -578,7 +578,7 @@
               }
             ],
             "url": "{{supabase_url}}/functions/v1/get-records",
-            "description": "Doctors send {\"patient_id\": \"...\"} and need consent (Member 3).",
+            "description": "Doctors send {\"patient_id\": \"...\"} and need consent.",
             "body": {
               "mode": "raw",
               "raw": "{}",

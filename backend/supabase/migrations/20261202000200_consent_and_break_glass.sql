@@ -1,4 +1,4 @@
--- MedTrail security module (owner: Member 3): QR consent, nominees and break-the-glass.
+-- MedTrail security module: QR consent, nominees and break-the-glass.
 --
 -- Each operation is ONE database function so the change and its audit_log row are written
 -- together (both or neither). They are called only by Edge Functions (service role), which

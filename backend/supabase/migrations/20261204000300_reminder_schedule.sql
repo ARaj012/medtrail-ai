@@ -1,4 +1,4 @@
--- Daily follow-up reminder emails (Dec 2026, Member 2).
+-- Daily follow-up reminder emails (Dec 2026).
 --
 -- pg_cron runs public.run_follow_up_reminders() every day at 02:30 UTC (08:00 India time). It calls the
 -- send-reminders Edge Function with pg_net, using:

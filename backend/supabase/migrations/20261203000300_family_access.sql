@@ -1,4 +1,4 @@
--- Family mode (owner: Member 2, built on Member 3's audit log).
+-- Family mode (built on the security module's audit log).
 -- In India a son or daughter often keeps the reports of their parents. A PATIENT (the parent) can
 -- invite a family member by email. The family member must have their own MedTrail patient
 -- account with that email, log in with an email code and ACCEPT. From then on they can:

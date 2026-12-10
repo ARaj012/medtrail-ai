@@ -1,4 +1,4 @@
--- Positive / Negative test results (owner: Member 2).
+-- Positive / Negative test results.
 -- Tests such as Malaria smear, Dengue NS1, Widal or HBsAg give a WORD (Positive / Negative /
 -- Reactive ...), not a number, so they cannot go into test_results (value numeric not null,
 -- the frozen data contract). They get their own table with the same keys.

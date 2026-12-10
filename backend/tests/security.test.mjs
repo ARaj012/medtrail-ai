@@ -1,4 +1,4 @@
-// Local test of Member 3's security module: QR consent, revoke, nominees, break-the-glass, audit log.
+// Local test of the security module: QR consent, revoke, nominees, break-the-glass, audit log.
 // LOCAL STACK ONLY, synthetic users only. Emails go to the local Mailpit inbox (nothing is sent).
 // Run from backend/:   node tests/security.test.mjs
 import { execSync } from "node:child_process";

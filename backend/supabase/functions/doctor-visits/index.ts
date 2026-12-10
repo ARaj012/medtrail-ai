@@ -1,4 +1,4 @@
-// doctor-visits (owner: Member 2): a doctor's visit log and monthly report.
+// doctor-visits: a doctor's visit log and monthly report.
 //
 // Who:      a VERIFIED DOCTOR (own visits only). Unverified: 403 not_verified.
 // MedTrail visits are recorded automatically when access starts (QR scanned / emergency approved) and keep only

@@ -1,4 +1,4 @@
-"""Deploys the OCR and ML services to Render (FREE web services, Singapore) - Member 2.
+"""Deploys the OCR and ML services to Render (FREE web services, Singapore).
 
 Images (public, no secrets inside) are on Docker Hub:
     docker.io/anupamraj012/medtrail-ocr:<tag>, docker.io/anupamraj012/medtrail-ml:<tag>

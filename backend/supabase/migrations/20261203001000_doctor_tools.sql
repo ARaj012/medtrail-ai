@@ -1,4 +1,4 @@
--- Doctor tools (Dec 2026, Member 2 with Member 3's security rules):
+-- Doctor tools (Dec 2026, with the security module's rules):
 --   1. doctor profile fields (name as registered, council) + self-service profile with a safe verification reset
 --   2. admins + admin verification of doctors (actor recorded in the audit log)
 --   3. doctor visit notes: written by a doctor WITH the patient's active consent, read by the patient and by

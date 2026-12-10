@@ -1,4 +1,4 @@
-// manage-symptoms (owner: Member 2): the patient's symptom diary ("What is bothering you today?").
+// manage-symptoms: the patient's symptom diary ("What is bothering you today?").
 //
 // The advice (red flags, self-care) is in the website (frontend/src/content/symptoms.json, NHS / WHO sources);
 // this function only stores what the patient entered and the result of the red-flag questions. Not a diagnosis.

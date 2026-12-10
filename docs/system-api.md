@@ -1,15 +1,15 @@
 # MedTrail system API (all components)
 
-Maintained by Member 2 (integration lead). Synthetic data only. Outputs are decision aids, not diagnoses.
+Synthetic data only. Outputs are decision aids, not diagnoses.
 
 ```
-Website (Member 1, Vercel)
+Website (Vercel)
    │  supabase-js: auth.signInWithOtp / verifyOtp, functions.invoke(...), storage.uploadToSignedUrl
    ▼
-Supabase (Member 2) ── Auth (email OTP) · Postgres (RLS on every table) · private "reports" bucket
+Supabase ── Auth (email OTP) · Postgres (RLS on every table) · private "reports" bucket
    │  Edge Functions (TypeScript). Check the login, filter by patient, never log bodies.
-   │  X-Service-Key ──► OCR service (Member 4, Render)  POST /ocr/extract, /duplicates/check
-   └─ X-Service-Key ──► ML service  (Member 5, Render)  POST /analyze, /ai/summary
+   │  X-Service-Key ──► OCR service (Render)  POST /ocr/extract, /duplicates/check
+   └─ X-Service-Key ──► ML service  (Render)  POST /analyze, /ai/summary
 ```
 
 ## Website → Edge Functions
@@ -42,7 +42,7 @@ with 400 (bad input, message names the field), 401 (log in again), 403 (not allo
 | `my-data` | patient / doctor | `action`: `export` · `delete {confirm: "DELETE"}` | export: `account`, `data` (every table about you), `files` (links valid 1 hour); delete: `deleted`, `files_removed`. Kept on purpose: a doctor's notes stay in the patient's record without the doctor; visit counts without a patient code; one anonymous `account_erased` line |
 | `admin-doctors` | patient / doctor (admins only, except `status`) | `action`: `status` · `list` · `verify {doctor_id}` · `unverify {doctor_id}` | `is_admin` / `doctors` / `verified`. Admins are rows in `public.admins` (SQL only); no self-verify; verify needs name + number + council; logged with the admin as actor |
 
-\* doctors: verified + patient's consent + audit log (Member 3, see `member3-interface.md`).
+\* doctors: verified + patient's consent + audit log (see `security-interface.md`).
 † family mode: a patient sends `patient_id` of a parent who invited them and whose invitation they accepted
 (`manage-family`). Viewing needs an active link; uploading also needs `can_upload`. Every family action is
 written to the parent's access log (`family_*` actions) or refused. Without `patient_id` the caller's own record is used.
@@ -52,7 +52,7 @@ Positive/Negative tests (Malaria, Dengue NS1/IgM/IgG, Widal, Typhidot, HBsAg, �
 The allowed names are one list in `backend/supabase/functions/_shared/qualitative.ts`, `ocr-service/app/qualitative.py`
 and `frontend/src/content/test-groups.json` (group `infection`).
 
-Screens (Member 1): highlight `needs_review` rows; show `already_documented` diagnoses instead of estimates;
+Screens: highlight `needs_review` rows; show `already_documented` diagnoses instead of estimates;
 show `needs_more_data` messages; always show "screening estimates, not diagnoses"; show `source_report_ids`
 as links (open with `get-report-file`).
 

@@ -1,4 +1,4 @@
-// Builds a patient's history in the ML service's format (owner: Member 2).
+// Builds a patient's history in the ML service's format.
 // Format: ai-ml-service/docs/history_format.md  ("medtrail-history-0.1")
 //
 // Rules:

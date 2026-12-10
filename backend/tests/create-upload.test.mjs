@@ -72,7 +72,7 @@ const [row] = await r.json();
 check("reports row saved (owner, path, status=uploaded)",
   row?.patient_id === patient.id && row?.file_path === out.file_path && row?.status === "uploaded", JSON.stringify(row));
 
-// 5. RLS: the patient cannot read reports directly yet (no policy until Member 3 adds one)
+// 5. RLS: the patient cannot read reports directly yet (no policy until the security module adds one)
 r = await fetch(`${API}/rest/v1/reports?select=report_id`, { headers: { apikey: ANON, Authorization: `Bearer ${patient.token}` } });
 const direct = await r.json();
 check("RLS blocks direct table reads (empty list)", Array.isArray(direct) && direct.length === 0, JSON.stringify(direct));

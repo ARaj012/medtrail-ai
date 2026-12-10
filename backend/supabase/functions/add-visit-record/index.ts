@@ -1,4 +1,4 @@
-// add-visit-record (owner: Member 2): the PATIENT types in a doctor's visit (prescription,
+// add-visit-record: the PATIENT types in a doctor's visit (prescription,
 // discharge summary): diagnoses, medicines, allergies and BP readings. Saved as one
 // "visit record" report so every item carries its report_id (history format rule).
 //

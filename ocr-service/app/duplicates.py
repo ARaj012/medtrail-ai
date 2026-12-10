@@ -1,4 +1,4 @@
-"""Duplicate test checker (Member 4).
+"""Duplicate test checker.
 
 When a doctor types the tests they plan to order, this lists the patient's most recent
 result of each test and how many days ago it was done. MedTrail NEVER decides that a test

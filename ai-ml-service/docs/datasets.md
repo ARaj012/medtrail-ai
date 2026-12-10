@@ -1,4 +1,4 @@
-# MedTrail – Member 5 Dataset Notes
+# MedTrail – ML Dataset Notes
 
 Last updated: 24 November 2026. Every dataset below is public or synthetic. No real patient records are used anywhere in this module.
 
@@ -84,7 +84,7 @@ All three will be clearly labelled synthetic demonstration cases, not real patie
 
 ### Notes and limitations
 
-- Synthea test names are long standard (LOINC-style) names. They must be mapped to MedTrail's standard test names from Member 4 (for example, Alanine aminotransferase → SGPT).
+- Synthea test names are long standard (LOINC-style) names. They must be mapped to MedTrail's standard test names from the OCR service (for example, Alanine aminotransferase → SGPT).
 - Synthea's glucose is not labelled fasting, random or post-meal, so feeding it into the diabetes model's glucose input is an approximation.
 - The population is synthetic and American (Massachusetts by default), not Indian.
 - Synthetic records are complete and tidy. Real records have gaps and errors, so results on Synthea will look cleaner than real use.

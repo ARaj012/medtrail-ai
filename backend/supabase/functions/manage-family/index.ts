@@ -1,4 +1,4 @@
-// manage-family (owner: Member 2): family mode, both sides, for a logged-in PATIENT account.
+// manage-family: family mode, both sides, for a logged-in PATIENT account.
 //
 // Parent side (the patient whose records are shared):
 //   { "action": "invite", "email": "son@example.com", "can_upload": false }

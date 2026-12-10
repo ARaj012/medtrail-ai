@@ -1,6 +1,6 @@
 # frontend
 
-MedTrail website (Member 1): patients and doctors. React 19 + Vite 8 + `@supabase/supabase-js` 2.120.0,
+MedTrail website: patients and doctors. React 19 + Vite 8 + `@supabase/supabase-js` 2.120.0,
 `qrcode` (make QR codes) and `jsqr` (read them), exact versions in `package.json`; one plain CSS file, no UI kit.
 
 Documents: [how the whole system works](docs/system-overview.md) · [test report](docs/test-report.md) ·
@@ -67,7 +67,7 @@ src/doctor/DoctorApp.jsx         doctor view
 src/shared/RecordsView.jsx       records tables (patient and doctor)
 src/shared/AnalysisView.jsx      risks, trends, screening, summaries
 src/shared/DuplicateCheck.jsx    planned-tests box
-src/security/ShareAccess.jsx     patient QR consent + access list (Member 3's functions)
+src/security/ShareAccess.jsx     patient QR consent + access list (the security module functions)
 src/security/Emergency.jsx       emergency access switch + emergency contacts
 src/security/AuditLog.jsx        patient access log
 src/security/NomineePanel.jsx    emergency contact: confirm, approve / deny
@@ -81,7 +81,7 @@ vercel.json                      Vercel settings (SPA routing)
 ## Waiting on others
 
 - **Doctor verification:** new doctors get 403 `not_verified` until an admin runs
-  `select public.verify_doctor('<doctor uuid>');` (see [`../docs/member3-interface.md`](../docs/member3-interface.md)).
+  `select public.verify_doctor('<doctor uuid>');` (see [`../docs/security-interface.md`](../docs/security-interface.md)).
 - **Vercel:** not deployed. After creating a Vercel account: import the repository, set *Root Directory* to
   `frontend`, add the two `VITE_*` variables (online values), deploy, then add the Vercel URL to the
   Supabase Auth *Site URL / Redirect URLs*. Then test "Scan with camera" on a phone (camera needs https).

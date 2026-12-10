@@ -1,4 +1,4 @@
-// get-audit-log (owner: Member 3): a PATIENT sees who looked at, or changed access to, their record.
+// get-audit-log: a PATIENT sees who looked at, or changed access to, their record.
 //
 // Request  {}  or  { "limit": 50, "before": "<'at' of the last entry, for the next page>" }
 //          limit 1-200, default 100

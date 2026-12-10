@@ -1,4 +1,4 @@
-# Viva notes: MedTrail backend (Member 2)
+# Viva notes: MedTrail backend
 
 ## In one sentence
 
@@ -16,7 +16,7 @@ privately, runs the upload → OCR → confirm → ML → summary pipeline, and 
    View = signed link valid **5 minutes** for one file. No public URLs.
 5. **Edge Functions (11, TypeScript/Deno):** each one checks the token, checks the role, validates input
    (400 names the field), calls services with **X-Service-Key** and a **timeout**, never logs bodies.
-6. **Services:** OCR (Member 4) and ML (Member 5) are Docker containers on **Render free** (Singapore).
+6. **Services:** OCR and ML are Docker containers on **Render free** (Singapore).
 
 ## The pipeline
 
@@ -55,7 +55,7 @@ Postman: 22 requests, 30/30 checks (Newman).
 ## Likely questions
 
 - *Where is the data encrypted?* In transit (HTTPS only) and at rest (Supabase); column encryption with
-  pgcrypto/Vault is Member 3's part. The bucket is private; links expire in 5 minutes.
+  pgcrypto/Vault is the security module's part. The bucket is private; links expire in 5 minutes.
 - *Can a patient see another patient's data?* No: functions filter by the logged-in id, RLS blocks direct reads,
   and asking for someone else's report returns 404 (no hint it exists). All tested.
 - *What if the OCR/ML service is down?* The function returns 502/504 with a readable message; the report goes to

@@ -23,7 +23,7 @@ MODELS_DIR = ROOT / "models"
 DISCLAIMER = "Screening estimate from a small public dataset. Not a diagnosis."
 
 # A few common alternative names -> MedTrail standard test name.
-# (Member 4's OCR service does the full normalisation; this is a safety net.)
+# (the OCR service does the full normalisation; this is a safety net.)
 ALIASES = {
     "hb": "Hemoglobin", "hgb": "Hemoglobin", "haemoglobin": "Hemoglobin",
     "creatinine": "Serum Creatinine", "s. creatinine": "Serum Creatinine",

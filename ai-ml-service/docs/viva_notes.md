@@ -1,4 +1,4 @@
-# Viva notes: MedTrail ML/AI service (Member 5)
+# Viva notes: MedTrail ML/AI service
 
 Short, honest answers to the questions examiners usually ask. Numbers come from `docs/results.md` (generated
 from the saved result files); check them there before the viva.

@@ -1,4 +1,4 @@
-# MedTrail ML/AI service (Member 5). Runs locally with Docker and on Hugging Face Spaces
+# MedTrail ML/AI service. Runs locally with Docker and on Hugging Face Spaces
 # (Docker SDK, port 7860). Secrets (GEMINI_API_KEY, MEDTRAIL_SERVICE_KEY) come from the
 # environment / Space secrets, never from the image.
 FROM python:3.14-slim

@@ -1,4 +1,4 @@
-// add-doctor-note (owner: Member 2): a doctor writes a visit note in a patient's record.
+// add-doctor-note: a doctor writes a visit note in a patient's record.
 //
 // Who:      a VERIFIED DOCTOR with the patient's ACTIVE consent (QR or approved emergency access).
 // Request   { "patient_id": "<uuid>", "note": "BP medicine continue, HbA1c after 3 months" }  (1-1000 characters)

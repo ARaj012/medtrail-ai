@@ -1,5 +1,5 @@
 {
-  "about": "Plain group names for lab tests, using the usual lab panel groupings. Test names match the OCR standard names (ocr-service/app/standard_tests.py); the 'infection' group (word_result) matches ocr-service/app/qualitative.py and backend _shared/qualitative.ts. Kannada (kn) needs review by a native speaker. Owner: Member 2.",
+  "about": "Plain group names for lab tests, using the usual lab panel groupings. Test names match the OCR standard names (ocr-service/app/standard_tests.py); the 'infection' group (word_result) matches ocr-service/app/qualitative.py and backend _shared/qualitative.ts. Kannada (kn) needs review by a native speaker.",
   "groups": [
     {
       "id": "sugar",

@@ -1,4 +1,4 @@
-"""Privacy and false-reading test on a PUBLIC synthetic dataset (Member 4).
+"""Privacy and false-reading test on a PUBLIC synthetic dataset.
 
 Dataset: "Noisy Medical Document Images (OCR)" by Devkumar Patel, Kaggle, 2026, CC BY-SA 4.0,
 https://www.kaggle.com/datasets/devp1866/noisy-medical-document-images-ocr  (100% synthetic).

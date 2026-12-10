@@ -1,13 +1,13 @@
-# Deployment (Member 2)
+# Deployment
 
 All hosting is on free plans with no payment method (budget Rs 0).
 
 | Part | Where | Address |
 |---|---|---|
 | Database, login, storage, Edge Functions | Supabase Free (project `kmotcjgskbwdovseyzcz`, Mumbai) | `https://kmotcjgskbwdovseyzcz.supabase.co` |
-| OCR + duplicate checker (Member 4) | Render Free web service, Singapore | `https://medtrail-ocr.onrender.com` |
-| ML + AI summaries (Member 5) | Render Free web service, Singapore | `https://medtrail-ml.onrender.com` |
-| Website (Member 1) | Vercel (with Member 1) | — |
+| OCR + duplicate checker | Render Free web service, Singapore | `https://medtrail-ocr.onrender.com` |
+| ML + AI summaries | Render Free web service, Singapore | `https://medtrail-ml.onrender.com` |
+| Website | Vercel | — |
 
 Why Render and not Hugging Face Spaces: since 2026, Hugging Face requires a PRO subscription for Docker and
 Gradio Spaces on free CPU (the API answered 402). Render's free web services need no card.
@@ -70,7 +70,7 @@ patient without age/sex; found by the Postman run).
 
 `node backend/tests/online.test.mjs` (run from `backend/`): creates 2 synthetic accounts, runs upload → OCR →
 confirm → duplicates → analysis → summaries on the LIVE project, then deletes the accounts and files.
-Last run (1 Dec 2026): 32/32 passed (file links, profile, visits, dashboards, and Member 3's QR consent →
+Last run (1 Dec 2026): 32/32 passed (file links, profile, visits, dashboards, and the security module's QR consent →
 doctor access → audit log → revoke). Timings: digital PDF OCR 1.5 s,
 **phone photo OCR 37–55 s** (Render free has 0.1 CPU; the function allows 90 s), analysis 0.9 s, summaries 8 s.
 

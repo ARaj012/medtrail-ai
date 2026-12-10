@@ -1,4 +1,4 @@
-// my-data (owner: Member 2): "Download my data" and "Delete my account" (DPDP Act 2023: right to access and
+// my-data: "Download my data" and "Delete my account" (DPDP Act 2023: right to access and
 // right to erasure of the data principal).
 //
 // Who:      the logged-in PATIENT or DOCTOR, for their OWN data only.

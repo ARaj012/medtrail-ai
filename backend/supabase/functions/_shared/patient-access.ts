@@ -1,4 +1,4 @@
-// Whose record is this request about? (owner: Member 2)
+// Whose record is this request about?
 //
 // A patient normally works on their OWN record. In family mode a patient may also send
 // "patient_id" of a parent who invited them and whose invitation they accepted:

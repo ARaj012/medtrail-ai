@@ -1,4 +1,4 @@
-# Viva notes: the MedTrail website (Member 1)
+# Viva notes: the MedTrail website
 
 Short answers to likely questions. Details: [`system-overview.md`](system-overview.md), tests:
 [`test-report.md`](test-report.md).
@@ -10,7 +10,7 @@ contact) and a doctor screen (scan QR, patients I can open, record, planned test
 
 **How does it talk to the backend?**
 Only through Supabase: `supabase.auth` for the email code, `supabase.functions.invoke(...)` for the 18 Edge
-Functions (10 by Member 2, 8 by Member 3), and `storage.uploadToSignedUrl` for the file. Never directly to the OCR or ML services, because they
+Functions, and `storage.uploadToSignedUrl` for the file. Never directly to the OCR or ML services, because they
 need a secret key that must not be in a browser.
 
 **Is the key in the website a security risk?**

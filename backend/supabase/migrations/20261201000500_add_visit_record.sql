@@ -1,5 +1,5 @@
 -- add_visit_record(): saves a doctor's visit (prescription / discharge summary) that the PATIENT
--- types in, in ONE transaction (owner: Member 2). Called only by the add-visit-record Edge Function.
+-- types in, in ONE transaction. Called only by the add-visit-record Edge Function.
 --
 -- Creates a reports row (report_type 'visit record', status 'confirmed') and its conditions,
 -- medications, allergies and BP readings, all carrying that report_id (history format rule).

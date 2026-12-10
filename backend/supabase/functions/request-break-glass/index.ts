@@ -1,4 +1,4 @@
-// request-break-glass (owner: Member 3): emergency access for a VERIFIED DOCTOR.
+// request-break-glass: emergency access for a VERIFIED DOCTOR.
 //
 // Works only if the patient turned on emergency access (update-profile: emergency_profile_on = true)
 // and has at least one VERIFIED nominee. Each verified nominee is emailed a MedTrail login code;

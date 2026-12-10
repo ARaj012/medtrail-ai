@@ -1,4 +1,4 @@
-"""Standard test names and units, copied from Member 5's ML service.
+"""Standard test names and units, copied from the ML service.
 
 Source: ai-ml-service/src/prediction/predict.py (model inputs) and
 ai-ml-service/src/history_analysis/build_history.py (trend/summary tests).

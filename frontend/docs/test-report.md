@@ -1,4 +1,4 @@
-# Website test report (Member 1)
+# Website test report
 
 Date: 1 December 2026. Local Supabase stack, Edge Functions served locally, OCR container (port 8001) and ML
 container (port 8000). Built-in browser of the Claude desktop app, `npm run dev` on port 5173.
@@ -42,8 +42,8 @@ Login codes read from Mailpit (http://127.0.0.1:54324).
   uses the backend's exact error answer, and the retry is real.
 - **Online (Vercel + live Supabase).** Not deployed yet (needs a Vercel account).
 
-## Found for other members
+## Found in other parts
 
-- **Member 4 (OCR):** in `A-R09_photo.jpg` the HbA1c range was read as 4–56 (printed 4–5.6) and was **not**
+- **OCR service:** in `A-R09_photo.jpg` the HbA1c range was read as 4–56 (printed 4–5.6) and was **not**
   flagged. The patient can correct it on the confirm screen, but a range high that is 10× the value could be
   flagged like the lost-decimal check on values.

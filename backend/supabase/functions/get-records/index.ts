@@ -1,4 +1,4 @@
-// get-records (owner: Member 2): everything a dashboard shows, in one call.
+// get-records: everything a dashboard shows, in one call.
 //
 // Who:   a PATIENT (own record), a FAMILY MEMBER with an active family link (patient_id of the
 //        parent), or a VERIFIED DOCTOR with the patient's active consent.
@@ -13,7 +13,7 @@
 //            "last_visit" (doctor only: their last view before the current access began, or null) }
 // Errors:  400, 401, 403 not_verified / no_consent / no_family_access / audit_unavailable
 //
-// Member 3 (security) provides, in their migrations:
+// The security module provides, in its migrations:
 //   public.doctor_has_access(p_doctor uuid, p_patient uuid) returns boolean   -- active, unrevoked grant
 //   public.log_access(p_actor uuid, p_patient uuid, p_action text, p_detail jsonb) returns void
 // Every doctor view MUST be logged: if log_access fails or does not exist, the doctor is refused.
